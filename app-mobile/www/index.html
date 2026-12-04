@@ -1642,6 +1642,7 @@ function schedaRAWG(g){
   const img = g.background_image || null;
   return {
     tmdbId:g.id, titolo:g.name || '', anno:String(g.released || '').slice(0,4),
+    rawgSlug:g.slug || null,      // serve a riconoscere il gioco nelle librerie dei servizi
     uscita:g.released || null, collezione:null, collezioneNome:null,
     stagioni:null, stato:null,
     durata:ore, oreGioco:ore,
@@ -1817,8 +1818,9 @@ async function giocoRAWGPer(voce){
 // stato, date) com'era. Il Q di Wikidata resta: non costa niente e dice da dove viene.
 function voceConvertita(voce, d){
   const nuova = {...voce};
-  for (const [k, v] of Object.entries(d)) if (k !== 'stato') nuova[k] = v;
+  // prima si tolgono i segni del provvisorio, poi arriva la scheda RAWG (col suo slug)
   delete nuova.provvisorio; delete nuova.rawgSlug; delete nuova.titoloEn; delete nuova._noPoster;
+  for (const [k, v] of Object.entries(d)) if (k !== 'stato') nuova[k] = v;
   return nuova;
 }
 // Le voci provvisorie di una lista, convertite. Torna la mappa id provvisorio → scheda RAWG
@@ -3610,6 +3612,14 @@ const ERRORI = {
               rimedio:'Controlla la connessione e riprova.'},
   'RETE-03': {cosa:'La libreria ha rifiutato la chiave.',
               rimedio:'Ricontrolla la chiave in ⚙ Impostazioni: spazi in più la invalidano.'},
+
+  // ── servizi di gioco (Steam e compagnia) ──
+  'SERV-01': {cosa:'Il profilo Steam non mostra i giochi.',
+              rimedio:'Su Steam: Profilo → Modifica profilo → Privacy → «Dettagli dei giochi» su Pubblico.'},
+  'SERV-02': {cosa:'Profilo Steam non trovato.',
+              rimedio:'Incolla l\'indirizzo del profilo, come appare nel browser.'},
+  'SERV-03': {cosa:'Steam si legge solo dall\'app installata.',
+              rimedio:'Apri Movienaitor sul PC, non la pagina nel browser.'},
 
   // ── cartella condivisa ──
   'CART-01': {cosa:'Scrittura nella cartella condivisa non riuscita.',

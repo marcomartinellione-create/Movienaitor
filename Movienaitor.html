@@ -570,6 +570,20 @@ header .spazio{flex:1; min-width:0}
   border:1px solid var(--oro-dim); border-radius:12px; overflow:hidden; box-shadow:var(--ombra); max-height:420px; overflow-y:auto}
 .risultato{display:flex; gap:12px; padding:10px 14px; cursor:pointer; align-items:center}
 .risultato.avviso-wd{cursor:default; font-size:12px; color:var(--dim); line-height:1.4}
+/* servizi di gioco: la libreria, le righe delle ore */
+.servizi-riga{font-size:12px; color:var(--dim)}
+.compl-servizi{font-size:13px; color:var(--dim); margin-bottom:10px; display:flex; flex-wrap:wrap; align-items:center; gap:8px}
+.compl-servizi .aiuto{flex-basis:100%}
+.m-meta .pallino{display:inline-block; width:10px; height:10px; border-radius:50%; vertical-align:middle}
+.lib-filtri{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:10px 0}
+.lib-filtri input{flex:1; min-width:160px}
+.lib-elenco{max-height:52vh; overflow:auto}
+.lib-riga{padding:8px 4px; border-bottom:1px solid rgba(255,255,255,.07)}
+.lib-tit{font-weight:600}
+.lib-srv{font-size:11px; font-weight:400; color:var(--dim2); margin-left:6px}
+.lib-num{font-size:12px; color:var(--dim)}
+.lib-az{font-size:12px; margin-top:2px; display:flex; flex-wrap:wrap; gap:4px 10px; align-items:center}
+.lib-stato{color:var(--dim2)}
 .risultato:hover{background:var(--velluto2)}
 .risultato img,.risultato .mini{width:40px; height:60px; object-fit:cover; border-radius:6px; background:var(--velluto3); flex:none}
 .risultato .r-anno{color:var(--dim2); font-size:13px}
@@ -1265,7 +1279,16 @@ header .spazio{flex:1; min-width:0}
           <input type="text" id="imp-rawg" placeholder="serve solo in modalità 🎮 Videogiochi">
           <div class="aiuto">Gratuita (20.000 richieste/mese): rawg.io/apidocs → API key.</div>
         </div>
+        <div class="campo">
+          <label>Chiave Steam (ore e obiettivi dei giochi Steam)</label>
+          <input type="text" id="imp-steam" placeholder="serve solo per collegare i profili Steam">
+          <div class="aiuto">Gratuita: steamcommunity.com/dev/apikey (come dominio va bene qualunque nome).</div>
+        </div>
         <button class="bottone piccolo" id="imp-salva-api">Salva chiavi</button>
+      </div>
+      <div class="pannello">
+        <h3>SERVIZI DI GIOCO<span class="aiuto-q" tabindex="0">?<span class="tip">Collega il tuo profilo Steam: l'app legge i giochi che hai, le ore e gli obiettivi presi, e li mostra accanto ai giochi della lista e alle recensioni. Legge e basta: su Steam non scrive niente. I numeri finiscono nella tua libreria, nella cartella condivisa, e il gruppo li vede; la chiave resta dov'è sempre stata.</span></span></h3>
+        <div id="imp-servizi-gioco"><div class="aiuto">…</div></div>
       </div>
       <div class="pannello">
         <h3>FORMULA DELLA CLASSIFICA<span class="aiuto-q" tabindex="0">?<span class="tip">Regola come la Sala ordina la Top 5: parte dal desiderio dei presenti, aggiunge un bonus se in più lo vogliono, una spinta per chi non "vince" un film da tanto tempo, e un bonus coppia. Più alto un valore, più pesa quel fattore.</span></span></h3>
@@ -1302,6 +1325,7 @@ header .spazio{flex:1; min-width:0}
         <div class="campo"><label>Le mie chiavi API<span class="aiuto-q" tabindex="0">?<span class="tip">Se metti qui una chiave tua, l'app usa quella al posto di quella del gruppo: le ricerche che fai tu pesano sulla tua quota e non su quella di chi ha messo la chiave condivisa. Se lasci vuoto, si continua a usare quella del gruppo. Le chiavi restano nel tuo profilo, che sei l'unico a scrivere.</span></span></label>
           <input type="text" id="imp-mia-tmdb" placeholder="chiave TMDB tua (facoltativa)">
           <input type="text" id="imp-mia-rawg" placeholder="chiave RAWG tua (facoltativa)" style="margin-top:6px">
+          <input type="text" id="imp-mia-steam" placeholder="chiave Steam tua (facoltativa)" style="margin-top:6px">
           <div class="aiuto" id="imp-mie-chiavi-nota"></div>
           <button class="bottone piccolo secondario" id="imp-salva-mie" style="margin-top:8px">Salva le mie chiavi</button>
         </div>
@@ -1749,6 +1773,7 @@ const S = {
   archivioChi:new Set(),    // slug selezionati nella box "Chi" (vuoto = scorta intera di tutti)
   providersCache:new Map(), // tmdbId → [servizi streaming] da TMDB watch/providers (sessione)
   trofeiCache:new Map(),    // id gioco → [trofei] da RAWG (sessione: sono richieste care)
+  librerie:new Map(),       // slug → la sua libreria dei servizi di gioco (solo nei giochi)
   // ── consigli «Per te» ──
   cgPool:[],                // candidati valutati (non filtrati): i filtri lavorano su questi
   cgLista:[],               // ciò che si vede ora = pool filtrato [{film, C, fascia, perche}]
@@ -2366,6 +2391,7 @@ function schedaRAWG(g){
   const img = g.background_image || null;
   return {
     tmdbId:g.id, titolo:g.name || '', anno:String(g.released || '').slice(0,4),
+    rawgSlug:g.slug || null,      // serve a riconoscere il gioco nelle librerie dei servizi
     uscita:g.released || null, collezione:null, collezioneNome:null,
     stagioni:null, stato:null,
     durata:ore, oreGioco:ore,
@@ -2541,8 +2567,9 @@ async function giocoRAWGPer(voce){
 // stato, date) com'era. Il Q di Wikidata resta: non costa niente e dice da dove viene.
 function voceConvertita(voce, d){
   const nuova = {...voce};
-  for (const [k, v] of Object.entries(d)) if (k !== 'stato') nuova[k] = v;
+  // prima si tolgono i segni del provvisorio, poi arriva la scheda RAWG (col suo slug)
   delete nuova.provvisorio; delete nuova.rawgSlug; delete nuova.titoloEn; delete nuova._noPoster;
+  for (const [k, v] of Object.entries(d)) if (k !== 'stato') nuova[k] = v;
   return nuova;
 }
 // Le voci provvisorie di una lista, convertite. Torna la mappa id provvisorio → scheda RAWG
@@ -2611,6 +2638,7 @@ async function convertiProvvisori(){
 // Le liste e le recensioni degli altri le converte ognuno sul suo, come sempre.
 async function spostaRiferimenti(cambi){
   const nuovo = id => cambi.has(id) ? cambi.get(id) : id;
+  await spostaFontiLibreria(cambi);
   const st = await FS.readJSON(PM('giochi', 'storico.json'));
   if (st && Array.isArray(st.visioni) && st.visioni.some(v => cambi.has(v.tmdbId))){
     st.visioni.forEach(v => { v.tmdbId = nuovo(v.tmdbId); });
@@ -2638,6 +2666,395 @@ async function spostaRiferimenti(cambi){
     }
   }
 }
+/* ══════════ SERVIZI DI GIOCO: LE FONTI (per ora Steam) ══════════
+   I dati di un gioco stanno su tre strati, che non si pestano i piedi:
+   1. IL GIOCO — l'id dell'app (RAWG, o provvisorio da Wikidata). Uno per gioco.
+   2. LE FONTI — quello che i servizi dicono di te: una scheda per ogni gioco su ogni
+      servizio, con ore, ultima partita e obiettivi presi. Stanno nella libreria di
+      ognuno, giochi/librerie/<slug>.json, che scrive solo il suo padrone (la stessa regola
+      dei profili). La sincronizzazione riscrive SOLO questo strato.
+   3. IL RACCONTO — lista, stato, recensione, voto, serate. La sincronizzazione non lo
+      tocca mai: al più lo mostra accanto ai numeri.
+   Una fonte sa a quale gioco corrisponde in due modi. Se l'hai deciso tu (o l'hai messa
+   in lista dalla libreria) è scritto nella fonte, e lì resta. Se no si calcola ogni volta:
+   stesso slug RAWG, stesso Q di Wikidata, o stesso titolo (uno solo). Calcolato vuol dire
+   sempre fresco: un gioco aggiunto in lista ieri si aggancia alla tua scheda Steam senza
+   che nessuno debba riscrivere niente. Più servizi sullo stesso gioco restano fonti
+   separate: le ore si sommano, i trofei no (gli elenchi sono diversi), la percentuale
+   mostrata è quella del servizio dove sei andato più avanti.
+   Le richieste sono SOLO letture. Nell'app desktop passano dal processo principale, che
+   accetta soltanto GET e soltanto gli indirizzi dei servizi previsti. */
+const NOMI_SERVIZI = {steam:'Steam', gog:'GOG', psn:'PlayStation', xbox:'Xbox', manuale:'a mano'};
+const STEAM_API = 'https://api.steampowered.com';
+const percorsoLibreria = slug => PM('giochi', 'librerie', slug + '.json');
+
+// GET verso un servizio di gioco. Nell'app desktop passa dal processo principale; nel
+// browser prova direttamente (Steam lo rifiuta: lì serve l'app installata).
+async function leggiWeb(url){
+  if (window.mvnFS && window.mvnFS.leggiWeb){
+    const r = await window.mvnFS.leggiWeb(url);
+    if (!r || r.errore) throw new Error('rete');
+    return {status:r.status, json:() => JSON.parse(r.testo)};
+  }
+  let r;
+  try { r = await fetchConTempo(url, 15000); } catch(e){ throw new Error('rete'); }
+  const testo = await r.text();
+  return {status:r.status, json:() => JSON.parse(testo)};
+}
+async function chiamaSteam(percorso, parametri = {}){
+  const k = chiaveAPI('steamKey');
+  if (!k) throw new Error('nokey-steam');
+  let r;
+  try { r = await leggiWeb(`${STEAM_API}/${percorso}?` + new URLSearchParams({key:k, format:'json', ...parametri})); }
+  catch(e){ throw new Error('steamgiu'); }
+  if (r.status === 401 || r.status === 403) throw new Error('steamkey');
+  if (r.status === 429 || r.status >= 500) throw new Error('steamgiu');
+  if (r.status !== 200) throw new Error('steam ' + r.status);
+  try { return r.json(); } catch(e){ throw new Error('steamgiu'); }
+}
+// Il codice di un guasto coi servizi di gioco, e il suo dettaglio.
+function codiceServizio(e){
+  const m = (e && e.message) || '';
+  if (m === 'nokey-steam')      return ['RETE-01', 'Steam'];
+  if (m === 'steamkey')         return ['RETE-03', 'Steam'];
+  if (m === 'steam-privato')    return ['SERV-01'];
+  if (m === 'steam-nontrovato') return ['SERV-02'];
+  if (m === 'steam-browser')    return ['SERV-03'];
+  return ['RETE-02', 'Steam'];
+}
+const guastoServizio = e => guasto(...codiceServizio(e));
+
+// Il profilo Steam da quello che uno incolla: l'indirizzo del profilo (con /profiles/ o
+// col nome personalizzato /id/), lo SteamID di 17 cifre, o il solo nome personalizzato.
+async function risolviSteamID(testo){
+  const t = String(testo || '').trim();
+  let m = /^(\d{17})$/.exec(t) || /steamcommunity\.com\/profiles\/(\d{17})/.exec(t);
+  if (m) return m[1];
+  m = /steamcommunity\.com\/id\/([^/?#\s]+)/.exec(t);
+  const nome = m ? m[1] : t;
+  if (!nome || /[\s/]/.test(nome)) throw new Error('steam-nontrovato');
+  const s = (await chiamaSteam('ISteamUser/ResolveVanityURL/v1/', {vanityurl:nome})).response || {};
+  if (s.success !== 1 || !s.steamid) throw new Error('steam-nontrovato');
+  return s.steamid;
+}
+
+// ── la libreria (strato 2) ──
+const libreriaVuota = () => ({fonti:[]});
+async function leggiLibreria(slug){
+  const l = await FS.readJSON(percorsoLibreria(slug));
+  return (l && Array.isArray(l.fonti)) ? l : null;
+}
+// Le librerie di tutti, lette insieme al resto quando si è nei giochi.
+async function caricaLibrerie(){
+  S.librerie = new Map();
+  if (!inGiochi() || S.demo) return;
+  for (const p of S.profili){
+    const l = await leggiLibreria(p.slug).catch(() => null);
+    if (l) S.librerie.set(p.slug, l);
+  }
+}
+// La mia, anche da fuori dei giochi (le Impostazioni si aprono da ogni categoria).
+async function miaLibreria(){
+  if (S.librerie.has(S.me)) return S.librerie.get(S.me);
+  const l = (S.demo ? null : await leggiLibreria(S.me).catch(() => null)) || libreriaVuota();
+  S.librerie.set(S.me, l);
+  return l;
+}
+async function salvaMiaLibreria(lib){
+  lib.aggiornato = new Date().toISOString();
+  await FS.writeJSON(percorsoLibreria(S.me), lib);
+  S.librerie.set(S.me, lib);
+}
+
+// Per ogni gioco Steam, il suo Q di Wikidata e lo slug RAWG: una domanda ogni 200 giochi,
+// una volta sola per gioco (wdLetto). Sono loro a rendere sicuro il collegamento.
+async function completaDaWikidata(fonti){
+  const manca = fonti.filter(f => f.servizio === 'steam' && !f.wdLetto);
+  for (let i = 0; i < manca.length; i += 200){
+    const pezzo = manca.slice(i, i + 200);
+    const q = `SELECT ?app ?q ?slug WHERE { VALUES ?app { ${pezzo.map(f => JSON.stringify(f.id)).join(' ')} }
+      ?q wdt:P1733 ?app . OPTIONAL { ?q wdt:P9968 ?slug } }`;
+    let j;
+    try {
+      const r = await fetchConTempo('https://query.wikidata.org/sparql?' + new URLSearchParams({query:q, format:'json'}), 20000, PRESENTAZIONE_WD);
+      if (!r.ok) continue;
+      j = await r.json();
+    } catch(e){ continue; }   // si riprova alla prossima sincronizzazione
+    const per = new Map();
+    for (const b of ((j.results || {}).bindings || [])){
+      const app = (b.app || {}).value, qid = String((b.q || {}).value || '').split('/').pop();
+      if (!app || per.has(app)) continue;
+      per.set(app, {wikidata:qid || null, rawgSlug:(b.slug || {}).value || null});
+    }
+    for (const f of pezzo){ Object.assign(f, per.get(f.id) || {}); f.wdLetto = true; }
+  }
+}
+
+/* La sincronizzazione con Steam: legge i giochi posseduti (ore e ultima partita) e, per
+   quelli giocati da quando li si è letti l'ultima volta, gli obiettivi. Riscrive solo le
+   fonti Steam della mia libreria, tenendo i collegamenti decisi a mano. */
+async function sincronizzaSteam(lib){
+  const steamid = (lib.steam || {}).steamid;
+  if (!steamid) throw new Error('steam-nontrovato');
+  if (!(window.mvnFS && window.mvnFS.leggiWeb) && !S.demo) throw new Error('steam-browser');
+  const og = (await chiamaSteam('IPlayerService/GetOwnedGames/v1/', {steamid,
+    include_appinfo:'1', include_played_free_games:'1'})).response || {};
+  // profilo privato: Steam risponde, ma senza giochi e senza nemmeno il conteggio
+  if (!Array.isArray(og.games) && og.game_count == null) throw new Error('steam-privato');
+  const vecchie = new Map(lib.fonti.filter(f => f.servizio === 'steam').map(f => [f.id, f]));
+  const nuove = (og.games || []).map(g => {
+    const id = String(g.appid), v = vecchie.get(id) || {};
+    return {...v, servizio:'steam', id, titolo:g.name || v.titolo || ('App ' + id),
+      ore:Math.round((g.playtime_forever || 0) / 6) / 10,
+      ultima:g.rtime_last_played ? new Date(g.rtime_last_played * 1000).toISOString().slice(0, 10) : (v.ultima || null),
+      _stats:!!g.has_community_visible_stats};
+  });
+  // gli obiettivi costano una richiesta per gioco: solo quelli giocati, solo se ci si è
+  // giocato dall'ultima lettura, e al più 150 per volta (i più recenti prima)
+  const daChiedere = nuove.filter(f => f._stats && f.ore > 0 && !(f.obiettivi && f.obiettivi.letti === f.ultima))
+    .sort((a, b) => String(b.ultima || '').localeCompare(String(a.ultima || ''))).slice(0, 150);
+  for (let i = 0; i < daChiedere.length; i += 4){
+    await Promise.all(daChiedere.slice(i, i + 4).map(async f => {
+      try {
+        const a = ((await chiamaSteam('ISteamUserStats/GetPlayerAchievements/v1/', {steamid, appid:f.id})).playerstats || {}).achievements;
+        f.obiettivi = {totale:Array.isArray(a) ? a.length : 0, letti:f.ultima,
+          presi:(a || []).filter(x => x.achieved).map(x =>
+            [x.apiname, x.unlocktime ? new Date(x.unlocktime * 1000).toISOString().slice(0, 10) : null])};
+      } catch(e){
+        // 400 = il gioco non ha obiettivi; il resto si riprova la volta dopo
+        if (e.message === 'steam 400') f.obiettivi = {totale:0, presi:[], letti:f.ultima};
+      }
+    }));
+  }
+  const pulite = nuove.map(({_stats, ...f}) => f);
+  await completaDaWikidata(pulite);
+  lib.fonti = [...lib.fonti.filter(f => f.servizio !== 'steam'), ...pulite];
+  lib.steam = {...lib.steam, sincronizzato:new Date().toISOString(), giochi:pulite.length};
+  await salvaMiaLibreria(lib);
+  return {giochi:pulite.length, obiettivi:daChiedere.length};
+}
+
+// ── il collegamento fonte → gioco ──
+const normTitolo = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+  .replace(/[™®©]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+// Tutti i giochi che il gruppo conosce (liste di tutti, recensioni, serate), per titolo,
+// per slug RAWG e per Q di Wikidata. Costa poco: si rifà ogni volta e non invecchia mai.
+function indiceGiochiNoti(){
+  const ind = {perTitolo:new Map(), perSlug:new Map(), perQ:new Map(), titolo:new Map()};
+  const metti = (id, titolo, slug, q) => {
+    if (id == null) return;
+    if (titolo && !ind.titolo.has(id)) ind.titolo.set(id, titolo);
+    const t = normTitolo(titolo);
+    if (t){ if (!ind.perTitolo.has(t)) ind.perTitolo.set(t, new Set()); ind.perTitolo.get(t).add(id); }
+    if (slug) ind.perSlug.set(slug, id);
+    if (q) ind.perQ.set(q, id);
+  };
+  for (const p of S.profili) for (const v of (p[CHIAVI_MODO.giochi.lista] || [])) metti(v.tmdbId, v.titolo, v.rawgSlug, v.wikidata);
+  if (inGiochi()){
+    for (const r of S.recensioni) metti(r.tmdbId, (r.meta || {}).titolo, null, null);
+    for (const v of S.storico) metti(v.tmdbId, v.titolo, null, null);
+  }
+  return ind;
+}
+function giocoDellaFonte(f, ind){
+  if (f.collegato === 'no') return null;
+  if (f.gioco != null) return f.gioco;                       // deciso a mano: resta
+  if (f.rawgSlug && ind.perSlug.has(f.rawgSlug)) return ind.perSlug.get(f.rawgSlug);
+  if (f.wikidata && ind.perQ.has(f.wikidata)) return ind.perQ.get(f.wikidata);
+  const c = ind.perTitolo.get(normTitolo(f.titolo));
+  return (c && c.size === 1) ? [...c][0] : null;             // due giochi con quel titolo: non si indovina
+}
+// Le fonti di una persona per un gioco, e il loro riassunto: ore sommate, ultima partita
+// più recente, gli obiettivi del servizio dove si è più avanti.
+function riepilogoServizi(slug, id, ind){
+  const lib = S.librerie.get(slug);
+  if (!lib || id == null) return null;
+  ind = ind || indiceGiochiNoti();
+  const ff = lib.fonti.filter(f => giocoDellaFonte(f, ind) === id);
+  if (!ff.length) return null;
+  let obiettivi = null;
+  for (const f of ff){
+    const o = f.obiettivi;
+    if (!o || !o.totale) continue;
+    const pct = Math.round((o.presi || []).length / o.totale * 100);
+    if (!obiettivi || pct > obiettivi.pct) obiettivi = {pct, presi:(o.presi || []).length, totale:o.totale, servizio:f.servizio};
+  }
+  return {fonti:ff, ore:Math.round(ff.reduce((s, f) => s + (f.ore || 0), 0) * 10) / 10,
+    ultima:ff.map(f => f.ultima).filter(Boolean).sort().pop() || null, obiettivi};
+}
+const fmtOre = o => o >= 10 ? fmtNum(Math.round(o), 0) : fmtNum(o, 1);
+const fmtGiorno = iso => iso ? new Date(iso + 'T12:00:00').toLocaleDateString('it-IT', {day:'numeric', month:'short', year:'numeric'}) : '';
+// Una riga breve: «41,5 h su Steam · ultima 30 nov 2026 · 🏆 24/63».
+function testoServizi(rs){
+  if (!rs) return '';
+  const dove = [...new Set(rs.fonti.map(f => NOMI_SERVIZI[f.servizio] || f.servizio))].join(' + ');
+  return `${fmtOre(rs.ore)} h su ${dove}${rs.ultima ? ' · ultima ' + fmtGiorno(rs.ultima) : ''}${
+    rs.obiettivi ? ` · 🏆 ${rs.obiettivi.presi}/${rs.obiettivi.totale}` : ''}`;
+}
+// Chi del gruppo ci ha giocato, per la scheda del gioco.
+function bloccoGiocatori(id){
+  if (!inGiochi() || !S.librerie.size) return '';
+  const ind = indiceGiochiNoti();
+  const righe = profiliVisibili().map(p => ({p, rs:riepilogoServizi(p.slug, id, ind)})).filter(x => x.rs);
+  if (!righe.length) return '';
+  return `<div class="m-blocco"><label>CHI CI HA GIOCATO</label>${righe.map(({p, rs}) =>
+    `<div class="m-meta"><span class="pallino" style="background:${coloreDi(p.slug)}"></span> ${esc(nomeDi(p.slug))}: ${esc(testoServizi(rs))}</div>`).join('')}</div>`;
+}
+
+// Le id delle fonti seguono la conversione di un gioco provvisorio (spostaRiferimenti).
+async function spostaFontiLibreria(cambi){
+  const lib = await leggiLibreria(S.me).catch(() => null);
+  if (!lib || !lib.fonti.some(f => cambi.has(f.gioco))) return;
+  lib.fonti.forEach(f => { if (cambi.has(f.gioco)) f.gioco = cambi.get(f.gioco); });
+  await salvaMiaLibreria(lib);
+}
+
+// ── Impostazioni: il pannello dei servizi ──
+async function disegnaServiziGioco(){
+  const box = $('#imp-servizi-gioco'); if (!box || !S.me) return;
+  const lib = await miaLibreria(), st = lib.steam || {};
+  const quando = st.sincronizzato ? new Date(st.sincronizzato).toLocaleString('it-IT', {dateStyle:'medium', timeStyle:'short'}) : null;
+  box.innerHTML = `
+    <div class="campo"><label>Steam</label>
+      ${st.steamid ? `
+        <div class="aiuto">Collegato${st.nome ? ` come <b>${esc(st.nome)}</b>` : ''} · ${
+          quando ? `ultima lettura ${esc(quando)}, ${st.giochi || 0} giochi` : 'mai letto'}</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px">
+          <button class="bottone piccolo" id="sv-steam-sinc">🔄 Leggi da Steam</button>
+          <button class="bottone piccolo secondario" id="sv-steam-lib">📚 La mia libreria</button>
+          <button class="testo-link pericolo" id="sv-steam-togli">scollega</button>
+        </div>` : `
+        <div style="display:flex; gap:10px">
+          <input type="text" id="sv-steam-id" placeholder="indirizzo del profilo Steam, o il suo nome" style="flex:1" spellcheck="false" autocomplete="off">
+          <button class="bottone piccolo" id="sv-steam-collega">Collega</button>
+        </div>
+        <div class="aiuto">Su Steam: Profilo → Modifica profilo → Privacy → «Dettagli dei giochi» su <b>Pubblico</b>.
+          Serve anche una chiave Steam (qui sopra, del gruppo, o fra le tue).</div>`}
+    </div>`;
+  const occupa = (b, testo) => { if (b){ b.disabled = true; b.textContent = testo; } };
+  if ($('#sv-steam-collega')) $('#sv-steam-collega').onclick = async () => {
+    occupa($('#sv-steam-collega'), '⏳');
+    try {
+      const id = await risolviSteamID($('#sv-steam-id').value);
+      const pl = (((await chiamaSteam('ISteamUser/GetPlayerSummaries/v2/', {steamids:id})).response || {}).players || [])[0] || {};
+      lib.steam = {steamid:id, nome:pl.personaname || null};
+      await salvaMiaLibreria(lib);
+      toast('Profilo Steam collegato: leggo i giochi…');
+      await disegnaServiziGioco();
+      $('#sv-steam-sinc') && $('#sv-steam-sinc').click();
+    } catch(e){ guastoServizio(e); disegnaServiziGioco(); }
+  };
+  if ($('#sv-steam-sinc')) $('#sv-steam-sinc').onclick = async () => {
+    occupa($('#sv-steam-sinc'), '⏳ leggo…');
+    try {
+      const r = await sincronizzaSteam(lib);
+      toast(`Steam: ${r.giochi} giochi letti${r.obiettivi ? `, obiettivi di ${r.obiettivi}` : ''} 🎮`);
+      if (inGiochi()){ disegnaCatalogo(); disegnaRecensioni(); }
+    } catch(e){ guastoServizio(e); }
+    disegnaServiziGioco();
+  };
+  if ($('#sv-steam-lib')) $('#sv-steam-lib').onclick = () => modaleLibreria();
+  if ($('#sv-steam-togli')) $('#sv-steam-togli').onclick = async () => {
+    if (!confirm('Scollego Steam? Le ore e gli obiettivi letti da Steam spariscono dalla tua libreria. Liste, recensioni e serate restano come sono.')) return;
+    lib.fonti = lib.fonti.filter(f => f.servizio !== 'steam');
+    delete lib.steam;
+    await salvaMiaLibreria(lib);
+    toast('Steam scollegato');
+    disegnaServiziGioco();
+    if (inGiochi()){ disegnaCatalogo(); disegnaRecensioni(); }
+  };
+}
+
+// ── La mia libreria: tutti i giochi dei servizi, coi loro collegamenti ──
+let filtroLibreria = {q:'', vista:'giocati'};
+async function modaleLibreria(){
+  const lib = await miaLibreria();
+  const ind = indiceGiochiNoti();
+  const mie = new Set(listaDiProfilo(mioProfilo()).map(v => v.tmdbId));
+  const tutte = lib.fonti.filter(f => f.servizio !== 'manuale')
+    .sort((a, b) => String(b.ultima || '').localeCompare(String(a.ultima || '')) || (b.ore || 0) - (a.ore || 0));
+  const q = normTitolo(filtroLibreria.q);
+  const viste = {
+    giocati:  f => (f.ore || 0) > 0,
+    collegare:f => (f.ore || 0) > 0 && giocoDellaFonte(f, ind) == null && f.collegato !== 'no',
+    tutti:    () => true,
+  };
+  const mostrate = tutte.filter(viste[filtroLibreria.vista] || viste.tutti).filter(f => !q || normTitolo(f.titolo).includes(q));
+  const riga = (f, i) => {
+    const id = giocoDellaFonte(f, ind);
+    const o = f.obiettivi;
+    const numeri = `${fmtOre(f.ore || 0)} h${f.ultima ? ' · ultima ' + fmtGiorno(f.ultima) : ''}${o && o.totale ? ` · 🏆 ${(o.presi || []).length}/${o.totale}` : ''}`;
+    const stato = f.collegato === 'no'
+      ? `<span class="lib-stato">non collegato, per scelta</span> <button class="testo-link" data-az="auto" data-i="${i}">rimetti automatico</button>`
+      : id != null
+        ? `<span class="lib-stato">→ ${esc(ind.titolo.get(id) || 'gioco #' + id)}${f.gioco != null ? '' : ' <span title="collegato in automatico">·auto</span>'}</span>
+           <button class="testo-link" data-az="collega" data-i="${i}">cambia</button>
+           <button class="testo-link" data-az="no" data-i="${i}">non collegare</button>`
+        : `<span class="lib-stato">da collegare</span> <button class="testo-link" data-az="collega" data-i="${i}">collega a…</button>
+           <button class="testo-link" data-az="no" data-i="${i}">non collegare</button>`;
+    return `<div class="lib-riga">
+      <div class="lib-tit">${esc(f.titolo)} <span class="lib-srv">${esc(NOMI_SERVIZI[f.servizio] || f.servizio)}</span></div>
+      <div class="lib-num">${esc(numeri)}</div>
+      <div class="lib-az">${stato}${(id != null && mie.has(id)) ? ' <span class="lib-stato">· in lista ✓</span>'
+        : ` <button class="testo-link" data-az="lista" data-i="${i}">＋ in lista</button>`}</div>
+    </div>`;
+  };
+  const st = lib.steam || {};
+  apriModale(`
+    <h3>La mia libreria</h3>
+    <p class="aiuto-p">I giochi che i servizi collegati dicono che hai. Il collegamento a un gioco dell'app
+      è automatico quando è sicuro; qui lo correggi. Liste e recensioni non si toccano.</p>
+    ${st.sincronizzato ? '' : '<p class="aiuto">Steam non è ancora stato letto: «Leggi da Steam» nelle Impostazioni.</p>'}
+    <div class="lib-filtri">
+      <input type="search" id="lib-q" placeholder="🔎 filtra per titolo…" value="${esc(filtroLibreria.q)}" autocomplete="off">
+      ${[['giocati', 'Giocati'], ['collegare', 'Da collegare'], ['tutti', 'Tutti']].map(([k, t]) =>
+        `<button class="pchip${filtroLibreria.vista === k ? ' con' : ''}" data-vista="${k}">${t}</button>`).join('')}
+    </div>
+    <div class="lib-elenco" id="lib-elenco">${mostrate.slice(0, 300).map(f => riga(f, tutte.indexOf(f))).join('')
+      || '<div class="aiuto" style="padding:10px">Niente da mostrare qui.</div>'}${
+      mostrate.length > 300 ? `<div class="aiuto" style="padding:10px">…e altri ${mostrate.length - 300}: filtra per titolo.</div>` : ''}</div>
+    <div class="m-azioni"><button class="bottone piccolo" id="lib-chiudi">Chiudi</button></div>`);
+  $('#lib-chiudi').onclick = chiudiModale;
+  $('#lib-q').oninput = e => { filtroLibreria.q = e.target.value; clearTimeout(modaleLibreria._t);
+    modaleLibreria._t = setTimeout(async () => { await modaleLibreria(); const i = $('#lib-q'); if (i){ i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }, 250); };
+  $$('.lib-filtri [data-vista]').forEach(b => b.onclick = () => { filtroLibreria.vista = b.dataset.vista; modaleLibreria(); });
+  $('#lib-elenco').onclick = async e => {
+    const b = e.target.closest('[data-az]'); if (!b) return;
+    const f = tutte[parseInt(b.dataset.i, 10)]; if (!f) return;
+    const salva = async () => { await salvaMiaLibreria(lib); if (inGiochi()){ disegnaCatalogo(); disegnaRecensioni(); } };
+    if (b.dataset.az === 'no'){ f.collegato = 'no'; delete f.gioco; await salva(); return modaleLibreria(); }
+    if (b.dataset.az === 'auto'){ delete f.collegato; delete f.gioco; await salva(); return modaleLibreria(); }
+    if (b.dataset.az === 'collega') return modaleCercaFilm(async id => {
+      f.gioco = id; f.collegato = 'manuale';
+      await salva(); modaleLibreria();
+    }, {titolo:`Collega «${f.titolo}»`, sub:`Scegli il gioco dell'app a cui corrisponde: ore e obiettivi di ${NOMI_SERVIZI[f.servizio]} andranno lì.`, query:f.titolo});
+    if (b.dataset.az === 'lista'){
+      b.disabled = true; b.textContent = '⏳';
+      let id = giocoDellaFonte(f, ind);
+      if (id == null) id = await giocoPerFonte(f);
+      if (id == null) return modaleCercaFilm(async scelto => {
+        f.gioco = scelto; f.collegato = 'manuale'; await salva(); modaleAggiungi(scelto);
+      }, {titolo:`«${f.titolo}» in lista`, sub:'Non l\'ho trovato da solo: scegli il gioco giusto.', query:f.titolo});
+      if (f.gioco == null){ f.gioco = id; f.collegato = 'manuale'; await salva(); }
+      modaleAggiungi(id);
+    }
+  };
+}
+// L'id del gioco dell'app per una fonte non collegata: lo slug RAWG che Wikidata conosce
+// (o, se RAWG è giù, il gioco provvisorio di Wikidata). null se non si sa con certezza.
+async function giocoPerFonte(f){
+  if (!f.wdLetto) await completaDaWikidata([f]);
+  if (f.rawgSlug){
+    try { return schedaRAWG(await chiamaRAWG(`games/${encodeURIComponent(f.rawgSlug)}`)).tmdbId; }
+    catch(e){ if (e.message === 'rawggiu' && f.wikidata) return idDaQ(f.wikidata); }
+  } else if (f.wikidata && Date.now() < rawgGiuFinoA){
+    return idDaQ(f.wikidata);      // RAWG è giù da poco: il provvisorio, che poi si converte
+  }
+  return null;
+}
+const idDaQ = q => -parseInt(String(q).replace(/^Q/, ''), 10);
+const listaDiProfilo = p => (p && p[CHIAVI_MODO.giochi.lista]) || [];
+
 async function salvaImmagini(){ /* niente cache poster: gli URL remoti bastano */ }
 
 async function urlImmagine(voce, tipo){ // tipo: 'locandina' | 'sfondo' → sempre dal server
@@ -2916,6 +3333,7 @@ async function caricaTutto(){
   await caricaRecensioni();
   await caricaRecensioniAltrove();
   await caricaSegnalazioni();
+  await caricaLibrerie();
   S.presenti = new Set([...S.presenti].filter(s => profiloDi(s)));
   if (S.me && profiloDi(S.me)) S.presenti.add(S.me);
   S.ultimaLettura = new Date();
@@ -3815,6 +4233,14 @@ const ERRORI = {
   'RETE-03': {cosa:'La libreria ha rifiutato la chiave.',
               rimedio:'Ricontrolla la chiave in ⚙ Impostazioni: spazi in più la invalidano.'},
 
+  // ── servizi di gioco (Steam e compagnia) ──
+  'SERV-01': {cosa:'Il profilo Steam non mostra i giochi.',
+              rimedio:'Su Steam: Profilo → Modifica profilo → Privacy → «Dettagli dei giochi» su Pubblico.'},
+  'SERV-02': {cosa:'Profilo Steam non trovato.',
+              rimedio:'Incolla l\'indirizzo del profilo, come appare nel browser.'},
+  'SERV-03': {cosa:'Steam si legge solo dall\'app installata.',
+              rimedio:'Apri Movienaitor sul PC, non la pagina nel browser.'},
+
   // ── cartella condivisa ──
   'CART-01': {cosa:'Scrittura nella cartella condivisa non riuscita.',
               rimedio:'Controlla che la cartella sia raggiungibile e che ci sia spazio.'},
@@ -4652,6 +5078,12 @@ async function trofeiGioco(id){
    il valore messo a mano, cosi' una barra gia' compilata non si azzera se piu' tardi
    RAWG comincia a dare i trofei di quel gioco. */
 function pctCompletamento(rec){
+  // gli obiettivi letti da un servizio (Steam…) valgono più della spunta a mano, che però
+  // resta salvata: se il servizio si scollega, torna lei
+  if (rec && inGiochi()){
+    const rs = riepilogoServizi(rec.autore, rec.tmdbId);
+    if (rs && rs.obiettivi) return rs.obiettivi.pct;
+  }
   const c = rec && rec.completamento;
   if (!c) return null;
   if (c.totale) return Math.round(((c.presi || []).length / c.totale) * 100);
@@ -4704,6 +5136,17 @@ function editorRecensione(recOrig, opts={}){
   };
 
   function complHTML(){
+    return complServizi() + complManuale();
+  }
+  // quello che dicono i servizi collegati: si legge e basta, qui non si modifica
+  function complServizi(){
+    const rs = riepilogoServizi(bozza.autore || S.me, bozza.tmdbId);
+    if (!rs) return '';
+    return `<div class="compl-servizi">🎮 ${esc(testoServizi(rs))}${rs.obiettivi
+      ? ` ${badgeCompletamento(rs.obiettivi.pct)}<div class="aiuto">La percentuale di questo gioco viene da ${esc(NOMI_SERVIZI[rs.obiettivi.servizio] || rs.obiettivi.servizio)}. Quella qui sotto resta tua e torna a valere se il servizio si scollega.</div>`
+      : ''}</div>`;
+  }
+  function complManuale(){
     if (trofei === null) return `<p class="aiuto">⏳ cerco i trofei su ${LIBRERIA()}…</p>`;
     const presi = new Set(presiOra());
     const p = pctOra();
@@ -6169,6 +6612,7 @@ function cardFilm(v){
         ? ` <span class="badge-corso" title="Ci avete già giocato ${serateGiocate(v.tmdbId, S.me)} volte senza segnarlo finito">▶ in corso</span>` : ''}${giocoProvvisorio(v.tmdbId)
         ? ` <span class="badge-corso" title="${esc(TITOLO_PROVVISORIO)}">⏳ provvisorio</span>` : ''}</h4>
       <div class="sotto">${esc(v.anno || '')} · ${fmtMin(v.durata)}${v.regista ? ' · '+esc(v.regista) : ''}</div>
+      ${inGiochi() && S.librerie.has(S.me) ? (t => t ? `<div class="sotto servizi-riga">🎮 ${esc(t)}</div>` : '')(testoServizi(riepilogoServizi(S.me, v.tmdbId))) : ''}
       ${stelleHTML(v.desiderio || 3)}
       <div class="compagnia">${chipsCompagnia(v)}</div>
       <div class="azioni">
@@ -6482,6 +6926,7 @@ function modaleScheda(r){
       </div>
     </div>
     <div id="m-strm" class="strm-riga" style="margin:10px 0 0"></div>
+    ${bloccoGiocatori(f.tmdbId)}
     ${f.trama ? `<div class="trama">${esc(f.trama)}</div>` : ''}
     <div class="m-azioni"><button class="bottone piccolo" id="m-chiudi">Chiudi</button></div>`);
   $('#m-chiudi').onclick = chiudiModale;
@@ -6618,6 +7063,8 @@ function disegnaImpostazioni(){
   $('#imp-tmdb').value = S.config.tmdbKey || '';
   disegnaMieChiavi();
   if ($('#imp-rawg')) $('#imp-rawg').value = S.config.rawgKey || '';
+  if ($('#imp-steam')) $('#imp-steam').value = S.config.steamKey || '';
+  disegnaServiziGioco();
   $('#imp-versione').textContent = APP_VERSION;
   disegnaSviluppo();
   // Ctrl+Alt sul numero di versione accende le segnalazioni interne per questa cartella:
@@ -6773,14 +7220,16 @@ function disegnaMieChiavi(){
   const k = mio.chiavi || {};
   $('#imp-mia-tmdb').value = k.tmdbKey || '';
   $('#imp-mia-rawg').value = k.rawgKey || '';
+  if ($('#imp-mia-steam')) $('#imp-mia-steam').value = k.steamKey || '';
   const usa = nome => (k[nome] && String(k[nome]).trim()) ? 'la tua' : (S.config[nome] ? 'quella del gruppo' : 'nessuna');
   $('#imp-mie-chiavi-nota').textContent =
-    `In uso adesso: TMDB ${usa('tmdbKey')} · RAWG ${usa('rawgKey')} · i libri non ne vogliono.`;
+    `In uso adesso: TMDB ${usa('tmdbKey')} · RAWG ${usa('rawgKey')} · Steam ${usa('steamKey')} · i libri non ne vogliono.`;
 }
 function agganciaImpostazioni(){
   if ($('#imp-salva-mie')) $('#imp-salva-mie').onclick = async () => {
     const mio = mioProfilo(); if (!mio) return;
-    mio.chiavi = {tmdbKey: $('#imp-mia-tmdb').value.trim(), rawgKey: $('#imp-mia-rawg').value.trim()};
+    mio.chiavi = {tmdbKey: $('#imp-mia-tmdb').value.trim(), rawgKey: $('#imp-mia-rawg').value.trim(),
+                  steamKey: $('#imp-mia-steam') ? $('#imp-mia-steam').value.trim() : ((mio.chiavi || {}).steamKey || '')};
     try { await salvaMioProfilo(); }
     catch(e){ return toast('Non riuscito: '+e.message, true); }
     S.providersCache = new Map();     // le risposte vecchie erano di un'altra chiave
@@ -6790,6 +7239,7 @@ function agganciaImpostazioni(){
   $('#imp-salva-api').onclick = async () => {
     S.config.tmdbKey = $('#imp-tmdb').value.trim();
     if ($('#imp-rawg')) S.config.rawgKey = $('#imp-rawg').value.trim();
+    if ($('#imp-steam')) S.config.steamKey = $('#imp-steam').value.trim();
     await FS.writeJSON(['config.json'], S.config);
     toast('Chiavi salvate nella cartella condivisa 🔑');
   };

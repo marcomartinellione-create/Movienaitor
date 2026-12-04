@@ -52,7 +52,26 @@ protocol.registerSchemesAsPrivileged([{
   scheme: 'app', privileges: { standard: true, secure: true, supportFetchAPI: true }
 }]);
 
+// ── letture dai servizi di gioco: SOLO GET, SOLO questi indirizzi ──
+// Steam (e i servizi che verranno) non accettano richieste dalla pagina, quindi passano
+// da qui. Ed è qui che si garantisce che l'app prende e basta: nessun altro metodo, nessun
+// corpo, nessun indirizzo fuori elenco, niente redirezioni verso altrove.
+const HOST_LETTURA = new Set(['api.steampowered.com']);
+async function leggiWeb(url){
+  let u;
+  try { u = new URL(String(url)); } catch (e) { return { errore: 'indirizzo non valido' }; }
+  if (u.protocol !== 'https:' || !HOST_LETTURA.has(u.hostname)) return { errore: 'indirizzo non consentito' };
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), 20000);
+  try {
+    const r = await net.fetch(u.toString(), { method: 'GET', redirect: 'error', signal: ctl.signal });
+    return { status: r.status, testo: await r.text() };
+  } catch (e) { return { errore: String((e && e.message) || e) }; }
+  finally { clearTimeout(t); }
+}
+
 function registraIPC(){
+  ipcMain.handle('mvn:leggiWeb', (e, url) => leggiWeb(url));
   ipcMain.handle('mvn:scegli', async () => {
     const r = await dialog.showOpenDialog({
       title: 'Scegli la cartella condivisa di Movienaitor',

@@ -22,7 +22,9 @@ contextBridge.exposeInMainWorld('mvnFS', {
   apriReleases:      ()        => ipcRenderer.invoke('mvn:releases'),
   apriEsterno:       (url)     => ipcRenderer.invoke('mvn:apriEsterno', url),
   apriPercorso:      (p)       => ipcRenderer.invoke('mvn:apriPercorso', p),
-  versione:          ()        => ipcRenderer.invoke('mvn:versione')
+  versione:          ()        => ipcRenderer.invoke('mvn:versione'),
+  // solo letture dai servizi di gioco: il main accetta GET verso un elenco fisso
+  leggiWeb:          (url)     => ipcRenderer.invoke('mvn:leggiWeb', url)
 });
 
 contextBridge.exposeInMainWorld('mvnUpdate', {
