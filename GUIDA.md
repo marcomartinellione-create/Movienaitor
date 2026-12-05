@@ -19,7 +19,7 @@ Le quattro categorie sono indipendenti: elenchi, storico, recensioni e suggerime
 
 Ogni categoria espone quattro sezioni, corrispondenti alle schede in alto:
 
-<table><thead><tr><th>Sezione</th><th>Funzione</th></tr></thead><tbody><tr><td>🎬 Sala</td><td>Selezione dei partecipanti e calcolo della classifica della sessione.</td></tr><tr><td>🔖 Watch List</td><td>Elenco personale: titoli da fruire e titoli già fruiti.</td></tr><tr><td>📝 Recensioni</td><td>Voto e testo strutturato, propri e degli altri profili.</td></tr><tr><td>✨ Per te</td><td>Suggerimenti calcolati sulle recensioni del profilo.</td></tr></tbody></table>A queste si aggiungono le **impostazioni** (⚙), il comando di **segnalazione** (🐞) e, per i profili con modalità host attiva, due sezioni supplementari.
+<table><thead><tr><th>Sezione</th><th>Funzione</th></tr></thead><tbody><tr><td>🎬 Sala</td><td>Selezione dei partecipanti e calcolo della classifica della sessione.</td></tr><tr><td>🔖 Watch List</td><td>Elenco personale: titoli da fruire e titoli già fruiti.</td></tr><tr><td>🗂 Raccolta</td><td>Titoli da recensire e recensioni (voto e testo), proprie e degli altri profili; nei Videogiochi anche servizi di gioco e trofei.</td></tr><tr><td>✨ Per te</td><td>Suggerimenti calcolati sulle recensioni del profilo.</td></tr></tbody></table>A queste si aggiungono le **impostazioni** (⚙), il comando di **segnalazione** (🐞) e, per i profili con modalità host attiva, due sezioni supplementari.
 
 ---
 
@@ -132,9 +132,9 @@ I parametri numerici sono modificabili in ⚙ Impostazioni e risiedono in `confi
 
 ---
 
-## 7. Recensioni
+## 7. Raccolta e recensioni
 
-**In sintesi.** Ogni recensione è composta da un **voto** e, facoltativamente, da un testo articolato in **sezioni** rinominabili, riordinabili ed eliminabili: una recensione può consistere anche nel solo voto. Le recensioni sono in sola lettura per i profili diversi dall'autore.
+**In sintesi.** La sezione **🗂 Raccolta** riunisce i titoli **da recensire** e quelli **recensiti**. Ogni recensione è composta da un **voto** e, facoltativamente, da un testo articolato in **sezioni** rinominabili, riordinabili ed eliminabili: una recensione può consistere anche nel solo voto. Le recensioni sono in sola lettura per i profili diversi dall'autore.
 
 ### Composizione
 
@@ -147,14 +147,74 @@ I parametri numerici sono modificabili in ⚙ Impostazioni e risiedono in `confi
 - **Disponibilità** — piattaforme di streaming, supporti fisici e percorso locale, con rilevamento automatico da TMDB. Disponibile per film e serie.
 - **Esportazione** — singola recensione o esportazione integrale in formato Markdown.
 
+### La Raccolta
+La sezione **🗂 Raccolta** è divisa in due:
+
+- **Da recensire** — i titoli finiti o in corso (per film e serie, quelli visti in Sala) che non hanno ancora una recensione, dal più recente. Ogni scheda riporta lo stato e la data dell'ultima sessione, con due comandi: **✍ Recensisci** apre l'editor, **⭐** apre direttamente il solo voto. **⭐ Vota in fila, solo stelle** apre il primo titolo in modalità «solo voto» e, con **Salva e prossimo**, passa ai successivi. Nei Videogiochi l'elenco si ordina anche per **completamento**, dal più alto. Alla prima apertura la Raccolta si posiziona qui, se c'è qualcosa da recensire;
+- **Recensiti** — le recensioni scritte, con ricerca, ordinamento, esportazione e **✍ Nuova recensione**. Nei Videogiochi l'ordinamento comprende **Completamento**: i giochi senza percentuale (nessun trofeo letto né indicato) restano in fondo in entrambi i versi. Se altri profili del gruppo hanno recensioni, i loro nomi compaiono in alto e consentono di sfogliarle in sola lettura.
+
+Nei Videogiochi i trofei sono in evidenza. Un gioco completato al 100% (o col platino) porta sulla copertina la **coppa del platino** con la scritta «PLATINO», e la coppa compare anche nell'elenco e fra i giocati; sotto ogni copertina sono riportate le coppe per grado. Sopra le recensioni la **bacheca dei trofei** riporta il numero di platini e il totale dei trofei d'oro, d'argento e di bronzo (gli obiettivi Steam che hanno preso il grado da PlayStation si sommano a questi; quelli senza grado sono contati a parte); il comando **solo i platini** mostra soltanto i giochi completati. Sul telefono la Raccolta ha le stesse due parti, con i titoli da recensire in elenco.
+
 ### Percentuale di completamento (videogiochi)
 La recensione di un videogioco include un indice di completamento, determinato secondo la disponibilità dei dati:
 
 - per i giochi non collegati a un servizio, quando RAWG espone gli **obiettivi** del titolo, questi sono elencati e selezionabili singolarmente; la percentuale è calcolata sul rapporto fra selezionati e totale. Il comando **Platino** li seleziona integralmente;
 - in assenza di obiettivi la percentuale è impostata manualmente su scala 0–100;
-- per un gioco collegato a un servizio (Steam, PlayStation) che ne fornisce gli obiettivi, i trofei arrivano **soltanto dal servizio**: la selezione manuale non è disponibile e la recensione riporta, per ciascun servizio, i trofei conseguiti e la percentuale. PlayStation li distingue per grado (bronzo, argento, oro, platino), Steam li conta in tutto. Una percentuale impostata a mano in precedenza resta memorizzata e torna a valere se il servizio viene scollegato.
+- per un gioco collegato a un servizio (Steam, PlayStation) che ne fornisce gli obiettivi, i trofei arrivano **soltanto dal servizio**: la selezione manuale non è disponibile e la recensione riporta, per ciascun servizio, i trofei conseguiti e la percentuale. PlayStation li distingue per grado (bronzo, argento, oro, platino), Steam li conta in tutto. Per un gioco presente su **entrambi i servizi**, ogni obiettivo Steam prende il grado del trofeo PlayStation con lo stesso nome (se più trofei hanno lo stesso nome, decide la descrizione); i nomi sono letti in italiano da entrambe le parti. Il platino corrisponde a tutti gli obiettivi Steam conseguiti. Gli obiettivi senza un trofeo corrispondente sono indicati a parte, senza coppa, come «+conseguiti/totale». Se meno della metà degli obiettivi trova un trofeo corrispondente (elenchi diversi), il gioco resta senza gradi. La percentuale non cambia: i gradi riguardano solo le coppe. Una percentuale impostata a mano in precedenza resta memorizzata e torna a valere se il servizio viene scollegato.
 
-L'indice è rappresentato da un indicatore circolare a riempimento progressivo che, al 100%, si completa e mostra la coppa del platino. I trofei sono rappresentati da coppe: bronzo, argento e oro, e per il platino una coppa viola con la stella; gli obiettivi di Steam, privi di grado, usano la coppa d'oro, e quella del platino al 100%.
+L'indice è rappresentato da un indicatore circolare a riempimento progressivo che, al 100%, si completa e mostra la coppa del platino. I trofei sono rappresentati da coppe: bronzo, argento e oro, e per il platino una coppa viola con la stella; gli obiettivi di Steam privi di grado usano la coppa d'oro, e quella del platino al 100%.
+
+### Servizi di gioco
+È possibile collegare il proprio profilo **Steam** e il proprio account **PlayStation** (nella **🗂 Raccolta** dei Videogiochi, comando **collegamenti e opzioni**). L'applicazione legge i giochi, le ore, la data dell'ultima sessione e gli obiettivi o trofei conseguiti, e li riporta accanto ai titoli dell'elenco, nella scheda del gioco («Chi ci ha giocato») e nella recensione. La lettura è **unidirezionale**: sui servizi non viene scritto nulla, e l'applicazione desktop accetta soltanto richieste di lettura verso gli indirizzi previsti.
+
+- il profilo Steam deve avere i «Dettagli dei giochi» impostati su **Pubblico** ed è necessaria una chiave Steam, condivisa o personale;
+- per PlayStation si accede a playstation.com, si apre la pagina di Sony indicata nel pannello e se ne copia il codice `npsso`. Il codice viene usato una sola volta per ottenere da Sony una chiave di sola lettura, conservata **cifrata sul PC** e mai nella cartella condivisa; da un altro PC il codice va inserito di nuovo. PlayStation fornisce le ore dei giochi PS4 e PS5 e il numero di trofei di ogni titolo, compresi PS3 e PS Vita, per i quali le ore non sono disponibili. Sony non offre un servizio pubblico: il collegamento usa quello dell'app PlayStation e può smettere di funzionare se Sony lo modifica;
+- i dati letti risiedono nella libreria del profilo, `giochi/librerie/<nome>.json`, scritta soltanto dal titolare e visibile al gruppo; la lettura, da sola, non modifica elenco, stato, recensioni e sessioni: questi cambiano soltanto con le scelte fatte nel menu **🧭 Sistema i giochi letti**, descritto più avanti;
+- ogni gioco del servizio viene associato a un titolo dell'applicazione in automatico, quando l'associazione è certa (identificativo RAWG tramite Wikidata, oppure titolo identico; per PlayStation vale soltanto il titolo). Il comando **📚 La mia libreria** mostra i giochi letti come griglia di copertine e consente di correggere l'associazione, escludere un gioco o inserirlo nell'elenco;
+- lo stesso titolo posseduto su più servizi conserva dati distinti: le ore si sommano, la percentuale mostrata è quella del servizio più avanzato;
+- a ogni apertura dell'applicazione desktop i servizi collegati vengono **riletti automaticamente**: un avviso in basso a destra («🎮 Controllo Steam e PlayStation…») resta visibile per tutta la lettura e alla fine riporta quanti giochi sono cambiati. Ore e trofei dei giochi già collegati si aggiornano senza alcuna richiesta; se restano giochi da sistemare viene proposto subito il menu **🧭 Sistema i giochi letti**, descritto più avanti. Se un servizio non risponde, la lettura viene ripetuta all'apertura successiva; se occorre un intervento (codice PlayStation scaduto, profilo Steam privato) viene mostrato l'errore;
+- in cima alla **🗂 Raccolta** dei Videogiochi una barra riporta l'ultima lettura di ciascun servizio e i comandi **🧭 Sistema i giochi letti** (col numero dei giochi in attesa), **🔄 Leggi ora**, **📚 La mia libreria** e **collegamenti e opzioni**, che apre il collegamento dei servizi e le opzioni del menu;
+- la lettura è disponibile per ora soltanto nella versione desktop installata.
+
+#### Collegare Steam, passo per passo
+
+1. **La chiave Steam** (una volta sola, se il gruppo non ne ha già una): aprire `steamcommunity.com/dev/apikey`, accedere col proprio account Steam, scrivere come dominio un nome qualsiasi (per esempio `movienaitor`), accettare le condizioni e copiare la chiave. Steam la rilascia solo agli account che hanno speso almeno 5 dollari nel negozio e può chiedere la conferma dall'app Steam sul telefono.
+2. Incollare la chiave in ⚙ Impostazioni → «Chiavi API» → **Chiave Steam** e salvare: vale per tutto il gruppo. In alternativa può essere inserita fra le chiavi personali del proprio profilo.
+3. **La privacy del profilo**: su Steam, Profilo → Modifica profilo → Impostazioni privacy. Impostare «Il mio profilo» e «Dettagli dei giochi» su **Pubblico** e lasciare **non spuntata** la casella «Mantieni sempre privato il tempo di gioco totale», altrimenti le ore risultano a zero.
+4. **L'indirizzo del profilo**: aprire il proprio profilo Steam e copiarne l'indirizzo, del tipo `steamcommunity.com/id/<nome>` oppure `steamcommunity.com/profiles/7656…`. Nel programma Steam si ottiene col tasto destro sulla pagina → «Copia indirizzo pagina».
+5. In Movienaitor sul PC: 🎮 Videogiochi → **🗂 Raccolta** → **collegamenti e opzioni** → **Steam**, incollare l'indirizzo e premere **Collega**. La prima lettura parte da sola e può richiedere qualche minuto se i giochi sono molti.
+6. In seguito **🔄 Leggi da Steam** aggiorna ore e obiettivi; **📚 La mia libreria** mostra i giochi letti e consente di correggere i collegamenti.
+
+#### Collegare PlayStation, passo per passo
+
+1. Sul PC, nel browser abituale, accedere a **playstation.com** col proprio account (pulsante «Accedi» in alto a destra). Dal pannello di Movienaitor il collegamento «playstation.com» apre la pagina nel browser predefinito.
+2. Nello **stesso browser** aprire la pagina di Sony `ca.account.sony.com/api/v1/ssocookie` (collegamento «questa pagina di Sony» nel pannello). La pagina mostra una sola riga, del tipo `{"npsso":"…"}`.
+3. Copiare il codice fra le virgolette: 64 lettere e cifre. È accettata anche la riga intera.
+4. In Movienaitor sul PC: 🎮 Videogiochi → **🗂 Raccolta** → **collegamenti e opzioni** → **PlayStation**, incollare il codice nel campo «codice npsso» e premere **Collega**. Compare «Collegata come» seguito dal proprio nome PlayStation, e la prima lettura parte da sola.
+5. In seguito **🔄 Leggi da PlayStation** aggiorna ore e trofei; **📚 La mia libreria** mostra i giochi letti.
+6. Se compare l'errore `SERV-04` (dopo alcune settimane, o dopo l'uscita da playstation.com su tutti i dispositivi), ripetere i passi da 1 a 4. Lo stesso vale per collegare PlayStation da un secondo PC.
+
+Il codice `npsso` equivale all'accesso al proprio account PlayStation: non va comunicato a nessuno né incollato altrove. Se è finito per errore in mani altrui, uscire da playstation.com lo rende inutilizzabile.
+
+#### Sistemare i giochi letti
+
+Quando una lettura porta **giochi nuovi**, cioè giochi che entrano per la prima volta nella storia del profilo, o restano giochi in attesa di una scelta, si apre il menu **🧭 Sistema i giochi letti**, che confronta i dati dei servizi con la storia (elenco, partite, recensioni) e propone che cosa registrare. Se l'applicazione è aperta in un'altra categoria compare un avviso con il comando per passare ai Videogiochi; i giochi nuovi non ancora mostrati vengono riproposti all'ingresso nei Videogiochi. Il menu si riapre in qualsiasi momento dalla barra in cima alla **🗂 Raccolta** o da **📚 La mia libreria**. All'apertura dell'applicazione e dopo **🔄 Leggi ora** viene proposto ogni volta che ci sono giochi da sistemare; entrando nei Videogiochi, soltanto per i giochi nuovi non ancora mostrati.
+
+Il menu si apre con il riepilogo dei giochi da sistemare per ciascun caso, poi presenta **una schermata per caso**. I giochi compaiono come griglia di copertine, con ore, trofei e data dell'ultima sessione; un clic sulla copertina seleziona il gioco. In ogni schermata l'azione si applica **a tutti** i giochi del caso o **ai selezionati**; **ignora i selezionati** esclude i giochi dalla domanda in modo permanente, mentre **Salta** passa alla schermata successiva e lascia i giochi in attesa per la volta seguente. Dove la registrazione è la scelta ovvia i giochi sono già tutti selezionati; negli altri casi la selezione parte vuota.
+
+<table><thead><tr><th>Caso</th><th>Situazione</th><th>Azione</th></tr></thead><tbody><tr><td>Abbinamenti incerti</td><td>il titolo corrisponde a più giochi dell'applicazione</td><td>si sceglie il gioco giusto; «nessuno» lo tratta come gioco nuovo</td></tr><tr><td>In lista, e ci stai già giocando</td><td>il gioco è nell'elenco da giocare e il servizio riporta più di una semplice prova</td><td><strong>Registra</strong>: in corso (resta nell'elenco) o finito (passa fra i giocati)</td></tr><tr><td>Finiti sul servizio</td><td>tutti gli obiettivi o il platino, ma per l'applicazione il gioco è da giocare o in corso</td><td>registrato come finito <strong>in automatico</strong></td></tr><tr><td>Giocati, già nell'app ma non nella tua storia</td><td>il gioco è noto al gruppo, ma il titolare non l'ha mai registrato</td><td><strong>Registra</strong></td></tr><tr><td>Giocati, sconosciuti all'app</td><td>nessun profilo del gruppo ha il gioco</td><td><strong>Registra</strong>: il titolo viene cercato su RAWG e creato; «trova…» consente di sceglierlo a mano</td></tr><tr><td>Provati appena</td><td>meno di un'ora di gioco e nessun trofeo</td><td><strong>Registra</strong>, soltanto i giochi selezionati</td></tr><tr><td>Posseduti, mai giocati</td><td>nessuna ora e nessun trofeo</td><td><strong>Metti in lista</strong>, con indice di preferenza 3</td></tr><tr><td>Fermi da tempo</td><td>in corso per l'applicazione, ma senza sessioni da oltre sei mesi</td><td><strong>segna finito</strong> oppure <strong>togli dalla lista</strong></td></tr></tbody></table>
+
+- la **data** della partita è quella dell'ultima sessione sul servizio (la più recente, se il gioco è su più servizi); in mancanza, la data del giorno;
+- lo **stato** proposto è *finito* se il gioco ha tutti gli obiettivi o il platino, *in corso* se l'ultima sessione risale a meno di 30 giorni, altrimenti *finito*; il menu sotto ciascuna copertina consente di cambiarlo gioco per gioco;
+- la partita risulta giocata dal solo titolare; un gioco registrato come finito esce dall'elenco da giocare;
+- ogni gioco registrato entra fra i **da recensire** della 🗂 Raccolta: ogni gioco deve avere la sua recensione, che può consistere anche nel solo voto (vedi «La Raccolta», più sopra);
+- un gioco finito non viene più proposto dal menu, ma ore e trofei continuano ad aggiornarsi a ogni lettura e restano visibili sotto la copertina fra i giocati e nella scheda del gioco.
+
+Un gioco presente nell'elenco o in corso che sul servizio raggiunge il 100% degli obiettivi o il platino viene registrato come **finito in automatico**, con la data dell'ultima sessione, e un avviso lo segnala; entra fra i da recensire come gli altri. I giochi in corso fermi da oltre sei mesi non aprono il menu da soli: restano nella loro schermata fino alla successiva apertura del menu.
+
+Le opzioni **Non propormi mai i giochi provati appena** e **Non propormi mai i giochi posseduti e mai avviati**, in **collegamenti e opzioni** della 🗂 Raccolta, escludono in modo permanente i due casi dal menu e dagli avvisi; i giochi restano nella libreria con ore e trofei. Le stesse opzioni si attivano col comando **non propormeli mai più** nelle rispettive schermate del menu e si disattivano togliendo la spunta.
+
+Al termine del menu, **annulla quello che ho fatto ora** riporta partite, elenco, collegamenti e scelte allo stato precedente. In **📚 La mia libreria**, **togli le partite registrate dai servizi** elimina tutte le partite registrate dal menu o in automatico (soltanto quelle del titolare giocate da solo) e ripropone il menu da capo; le recensioni restano.
 
 ---
 
@@ -190,55 +250,7 @@ Le chiavi inserite in questa sezione sono **condivise** e valide per tutti i pro
 Se RAWG non risponde, la ricerca dei videogiochi ripiega su **Wikidata**, che non richiede chiave: i risultati sono preceduti da un avviso e il titolo scelto entra in lista come **provvisorio** (⏳). La scheda provvisoria riporta titolo, anno, sviluppatore, editore, generi e piattaforme; mancano voto, ore di gioco, negozi e obiettivi. Al primo contatto riuscito con RAWG la voce viene completata automaticamente, conservando desiderio, compagnia e stato; nello stesso passaggio si aggiornano lo storico delle partite e le recensioni del titolo. Una chiave mancante o rifiutata non attiva il ripiego: va corretta.
 
 ### Servizi di gioco
-È possibile collegare il proprio profilo **Steam** e il proprio account **PlayStation** (pannello «Servizi di gioco»). L'applicazione legge i giochi, le ore, la data dell'ultima sessione e gli obiettivi o trofei conseguiti, e li riporta accanto ai titoli dell'elenco, nella scheda del gioco («Chi ci ha giocato») e nella recensione. La lettura è **unidirezionale**: sui servizi non viene scritto nulla, e l'applicazione desktop accetta soltanto richieste di lettura verso gli indirizzi previsti.
-
-- il profilo Steam deve avere i «Dettagli dei giochi» impostati su **Pubblico** ed è necessaria una chiave Steam, condivisa o personale;
-- per PlayStation si accede a playstation.com, si apre la pagina di Sony indicata nel pannello e se ne copia il codice `npsso`. Il codice viene usato una sola volta per ottenere da Sony una chiave di sola lettura, conservata **cifrata sul PC** e mai nella cartella condivisa; da un altro PC il codice va inserito di nuovo. PlayStation fornisce le ore dei giochi PS4 e PS5 e il numero di trofei di ogni titolo, compresi PS3 e PS Vita, per i quali le ore non sono disponibili. Sony non offre un servizio pubblico: il collegamento usa quello dell'app PlayStation e può smettere di funzionare se Sony lo modifica;
-- i dati letti risiedono nella libreria del profilo, `giochi/librerie/<nome>.json`, scritta soltanto dal titolare e visibile al gruppo; la lettura, da sola, non modifica elenco, stato, recensioni e sessioni: questi cambiano soltanto con le scelte fatte nel menu **🧭 Sistema i giochi letti**, descritto più avanti;
-- ogni gioco del servizio viene associato a un titolo dell'applicazione in automatico, quando l'associazione è certa (identificativo RAWG tramite Wikidata, oppure titolo identico; per PlayStation vale soltanto il titolo). Il comando **📚 La mia libreria** mostra i giochi letti come griglia di copertine e consente di correggere l'associazione, escludere un gioco o inserirlo nell'elenco;
-- lo stesso titolo posseduto su più servizi conserva dati distinti: le ore si sommano, la percentuale mostrata è quella del servizio più avanzato;
-- a ogni apertura dell'applicazione desktop i servizi collegati vengono **riletti automaticamente**, in sottofondo: ore e trofei dei giochi già collegati si aggiornano senza alcuna richiesta. Se un servizio non risponde, la lettura viene ripetuta all'apertura successiva; se occorre un intervento (codice PlayStation scaduto, profilo Steam privato) viene mostrato l'errore. I comandi **🔄 Leggi** restano disponibili per una lettura immediata;
-- la lettura è disponibile per ora soltanto nella versione desktop installata.
-
-#### Collegare Steam, passo per passo
-
-1. **La chiave Steam** (una volta sola, se il gruppo non ne ha già una): aprire `steamcommunity.com/dev/apikey`, accedere col proprio account Steam, scrivere come dominio un nome qualsiasi (per esempio `movienaitor`), accettare le condizioni e copiare la chiave. Steam la rilascia solo agli account che hanno speso almeno 5 dollari nel negozio e può chiedere la conferma dall'app Steam sul telefono.
-2. Incollare la chiave in ⚙ Impostazioni → «Chiavi API» → **Chiave Steam** e salvare: vale per tutto il gruppo. In alternativa può essere inserita fra le chiavi personali del proprio profilo.
-3. **La privacy del profilo**: su Steam, Profilo → Modifica profilo → Impostazioni privacy. Impostare «Il mio profilo» e «Dettagli dei giochi» su **Pubblico** e lasciare **non spuntata** la casella «Mantieni sempre privato il tempo di gioco totale», altrimenti le ore risultano a zero.
-4. **L'indirizzo del profilo**: aprire il proprio profilo Steam e copiarne l'indirizzo, del tipo `steamcommunity.com/id/<nome>` oppure `steamcommunity.com/profiles/7656…`. Nel programma Steam si ottiene col tasto destro sulla pagina → «Copia indirizzo pagina».
-5. In Movienaitor sul PC: ⚙ Impostazioni → «Servizi di gioco» → **Steam**, incollare l'indirizzo e premere **Collega**. La prima lettura parte da sola e può richiedere qualche minuto se i giochi sono molti.
-6. In seguito **🔄 Leggi da Steam** aggiorna ore e obiettivi; **📚 La mia libreria** mostra i giochi letti e consente di correggere i collegamenti.
-
-#### Collegare PlayStation, passo per passo
-
-1. Sul PC, nel browser abituale, accedere a **playstation.com** col proprio account (pulsante «Accedi» in alto a destra). Dal pannello di Movienaitor il collegamento «playstation.com» apre la pagina nel browser predefinito.
-2. Nello **stesso browser** aprire la pagina di Sony `ca.account.sony.com/api/v1/ssocookie` (collegamento «questa pagina di Sony» nel pannello). La pagina mostra una sola riga, del tipo `{"npsso":"…"}`.
-3. Copiare il codice fra le virgolette: 64 lettere e cifre. È accettata anche la riga intera.
-4. In Movienaitor sul PC: ⚙ Impostazioni → «Servizi di gioco» → **PlayStation**, incollare il codice nel campo «codice npsso» e premere **Collega**. Compare «Collegata come» seguito dal proprio nome PlayStation, e la prima lettura parte da sola.
-5. In seguito **🔄 Leggi da PlayStation** aggiorna ore e trofei; **📚 La mia libreria** mostra i giochi letti.
-6. Se compare l'errore `SERV-04` (dopo alcune settimane, o dopo l'uscita da playstation.com su tutti i dispositivi), ripetere i passi da 1 a 4. Lo stesso vale per collegare PlayStation da un secondo PC.
-
-Il codice `npsso` equivale all'accesso al proprio account PlayStation: non va comunicato a nessuno né incollato altrove. Se è finito per errore in mani altrui, uscire da playstation.com lo rende inutilizzabile.
-
-#### Sistemare i giochi letti
-
-Quando una lettura, automatica o manuale, porta **giochi nuovi**, cioè giochi che entrano per la prima volta nella storia del profilo, si apre il menu **🧭 Sistema i giochi letti**, che confronta i dati dei servizi con la storia (elenco, partite, recensioni) e propone che cosa registrare. Se l'applicazione è aperta in un'altra categoria compare un avviso con il comando per passare ai Videogiochi; i giochi nuovi non ancora mostrati vengono riproposti all'ingresso nei Videogiochi. Il menu si riapre in qualsiasi momento dal pannello «Servizi di gioco» o da **📚 La mia libreria**.
-
-Il menu si apre con il riepilogo dei giochi da sistemare per ciascun caso, poi presenta **una schermata per caso**. I giochi compaiono come griglia di copertine, con ore, trofei e data dell'ultima sessione; un clic sulla copertina seleziona il gioco. In ogni schermata l'azione si applica **a tutti** i giochi del caso o **ai selezionati**; **ignora i selezionati** esclude i giochi dalla domanda in modo permanente, mentre **Salta** passa alla schermata successiva e lascia i giochi in attesa per la volta seguente. Dove la registrazione è la scelta ovvia i giochi sono già tutti selezionati; negli altri casi la selezione parte vuota.
-
-<table><thead><tr><th>Caso</th><th>Situazione</th><th>Azione</th></tr></thead><tbody><tr><td>Abbinamenti incerti</td><td>il titolo corrisponde a più giochi dell'applicazione</td><td>si sceglie il gioco giusto; «nessuno» lo tratta come gioco nuovo</td></tr><tr><td>In lista, e ci stai già giocando</td><td>il gioco è nell'elenco da giocare e il servizio riporta più di una semplice prova</td><td><strong>Registra</strong>: in corso (resta nell'elenco) o finito (passa fra i giocati)</td></tr><tr><td>Finiti sul servizio</td><td>tutti gli obiettivi o il platino, ma per l'applicazione il gioco è da giocare o in corso</td><td>registrato come finito <strong>in automatico</strong></td></tr><tr><td>Giocati, già nell'app ma non nella tua storia</td><td>il gioco è noto al gruppo, ma il titolare non l'ha mai registrato</td><td><strong>Registra</strong></td></tr><tr><td>Giocati, sconosciuti all'app</td><td>nessun profilo del gruppo ha il gioco</td><td><strong>Registra</strong>: il titolo viene cercato su RAWG e creato; «trova…» consente di sceglierlo a mano</td></tr><tr><td>Provati appena</td><td>meno di un'ora di gioco e nessun trofeo</td><td><strong>Registra</strong>, soltanto i giochi selezionati</td></tr><tr><td>Posseduti, mai giocati</td><td>nessuna ora e nessun trofeo</td><td><strong>Metti in lista</strong>, con indice di preferenza 3</td></tr><tr><td>Fermi da tempo</td><td>in corso per l'applicazione, ma senza sessioni da oltre sei mesi</td><td><strong>segna finito</strong> oppure <strong>togli dalla lista</strong></td></tr></tbody></table>
-
-- la **data** della partita è quella dell'ultima sessione sul servizio (la più recente, se il gioco è su più servizi); in mancanza, la data del giorno;
-- lo **stato** proposto è *finito* se il gioco ha tutti gli obiettivi o il platino, *in corso* se l'ultima sessione risale a meno di 30 giorni, altrimenti *finito*; il menu sotto ciascuna copertina consente di cambiarlo gioco per gioco;
-- la partita risulta giocata dal solo titolare; un gioco registrato come finito esce dall'elenco da giocare;
-- ogni gioco registrato entra fra i **da recensire** della pagina Recensioni: ogni gioco deve avere la sua recensione, che può consistere anche nel solo voto (capitolo «Recensioni»);
-- un gioco finito non viene più proposto dal menu, ma ore e trofei continuano ad aggiornarsi a ogni lettura e restano visibili sotto la copertina fra i giocati e nella scheda del gioco.
-
-Un gioco presente nell'elenco o in corso che sul servizio raggiunge il 100% degli obiettivi o il platino viene registrato come **finito in automatico**, con la data dell'ultima sessione, e un avviso lo segnala; entra fra i da recensire come gli altri. I giochi in corso fermi da oltre sei mesi non aprono il menu da soli: restano nella loro schermata fino alla successiva apertura del menu.
-
-Le opzioni **Non propormi mai i giochi provati appena** e **Non propormi mai i giochi posseduti e mai avviati**, nel pannello «Servizi di gioco», escludono in modo permanente i due casi dal menu e dagli avvisi; i giochi restano nella libreria con ore e trofei. Le stesse opzioni si attivano col comando **non propormeli mai più** nelle rispettive schermate del menu e si disattivano togliendo la spunta.
-
-Al termine del menu, **annulla quello che ho fatto ora** riporta partite, elenco, collegamenti e scelte allo stato precedente. In **📚 La mia libreria**, **togli le partite registrate dai servizi** elimina tutte le partite registrate dal menu o in automatico (soltanto quelle del titolare giocate da solo) e ripropone il menu da capo; le recensioni restano.
+Steam e PlayStation si collegano e si leggono dalla **🗂 Raccolta** dei Videogiochi: il capitolo «Raccolta e recensioni» descrive collegamento, lettura e menu. In questa sezione resta soltanto la **Chiave Steam**, fra le chiavi di accesso.
 
 ### Parametri della formula
 Coefficienti impiegati nel calcolo del punteggio: peso della coralità, entità del bonus di compagnia, passo di variazione dell'indice di soddisfazione. La definizione dei singoli fattori è riportata nel capitolo «Algoritmo di classifica». I valori risiedono in `config.json` e sono comuni a tutti i profili.

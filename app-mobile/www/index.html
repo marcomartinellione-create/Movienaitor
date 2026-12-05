@@ -402,7 +402,7 @@
 
   /* ── Recensioni (mobile) ── */
   .segmenti{display:flex; gap:5px; margin-bottom:12px; background:var(--bg2); border:1px solid var(--linea); border-radius:11px; padding:3px}
-  .seg{flex:1; background:none; border:0; color:var(--dim); border-radius:8px; padding:8px; font-size:13px; font-weight:600}
+  .seg{flex:1; background:none; border:0; color:var(--dim); border-radius:8px; padding:8px 4px; font-size:13px; font-weight:600; white-space:nowrap}
   .seg.on{background:var(--card); color:var(--oro2)}
   .rec-utenti{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px}
   .rec-utente{display:flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px; border:1px solid var(--linea); background:none; color:var(--dim); font-size:12px}
@@ -425,6 +425,7 @@
   .compl.angolo .compl-coppa{width:16px; height:16px}
   .trofei-c{display:inline-flex; align-items:center; gap:8px; flex-wrap:wrap; vertical-align:middle}
   .trofei-c > span{display:inline-flex; align-items:center; gap:2px; white-space:nowrap}
+  .trofei-sg{color:var(--dim)}
   .coppa-t{width:18px; height:18px; display:inline-block; vertical-align:middle}
   .compl-fonte{display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:13px; margin:4px 0}
   .compl-dove{color:var(--dim); min-width:96px}
@@ -477,10 +478,45 @@
   .rec-card2 h5{margin:0; font-size:12px; line-height:1.15; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
   .rec-card2 .sub2{color:var(--dim); font-size:10.5px; margin-top:1px}
   .rec-vuoto{grid-column:1/-1; color:var(--dim); text-align:center; padding:30px 16px; font-size:13px; line-height:1.6}
-  .rec-visti{border:1px solid var(--linea); border-radius:11px; background:var(--bg2); margin-bottom:12px; padding:0 12px}
-  .rec-visti summary{cursor:pointer; padding:10px 2px; color:var(--oro2); font-size:13px}
-  .rec-visti[open] #m-rec-visti{padding:2px 0 12px; display:flex; flex-wrap:wrap; gap:7px}
-  .rec-nr{background:var(--card); border:1px solid var(--linea); color:var(--testo); border-radius:8px; padding:6px 10px; font-size:12.5px}
+  /* Raccolta: due grandi categorie */
+  .rac-macro2{display:flex; border-bottom:1px solid var(--linea); margin:0 0 12px}
+  .rac-tab2{flex:1; background:none; border:0; border-bottom:2px solid transparent; margin-bottom:-1px; color:var(--dim);
+    font:inherit; font-size:14px; font-weight:600; padding:9px 6px 8px; display:inline-flex; align-items:center; justify-content:center; gap:7px}
+  .rac-tab2.on{color:var(--oro2); border-bottom-color:var(--oro)}
+  .rac-tab2 b{font-size:11px; padding:0 7px; border-radius:999px; background:var(--card); color:var(--testo)}
+  .rac-tab2 b:empty{display:none}
+  .rac-tab2.on b{background:var(--oro); color:var(--su-oro)}
+  .rec-utenti[hidden], .rac-trofei2[hidden]{display:none}
+  .rac-barra2{display:flex; align-items:center; gap:8px; margin-bottom:10px; color:var(--dim); font-size:12.5px}
+  .rac-barra2 span{flex:1}
+  .rac-ord2{width:auto; padding:6px 8px; font-size:12.5px}
+  .rac-lista2{display:flex; flex-direction:column; gap:8px}
+  .rac-riga2{display:flex; align-items:center; gap:10px; padding:8px; border:1px solid var(--linea); border-radius:11px; background:var(--card)}
+  .rac-riga2.platino{border-color:#8f74c8; background:linear-gradient(90deg, rgba(104,72,180,.22), var(--card) 60%)}
+  .rac-cop2{position:relative; flex:0 0 auto; width:44px; aspect-ratio:2/3; border-radius:6px; overflow:hidden; background:var(--bg2);
+    display:flex; align-items:center; justify-content:center; color:var(--dim); font-size:16px}
+  .rac-cop2 > img{width:100%; height:100%; object-fit:cover; display:block}
+  .rac-cop2 .rac-cop-plat{position:absolute; right:1px; bottom:1px; width:20px; height:20px; filter:drop-shadow(0 1px 2px rgba(0,0,0,.7))}
+  .rac-txt2{flex:1; min-width:0; display:flex; flex-direction:column; gap:2px}
+  .rac-txt2 b{font-size:13.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .rac-txt2 > span{color:var(--dim); font-size:11.5px}
+  .rac-txt2 em{color:#cdb8ff; font-style:normal; font-weight:600}
+  .rac-riga2 .f-btn{flex:0 0 auto; min-width:40px; min-height:40px; font-size:15px; padding:0 10px}
+  .f-btn.oro{background:linear-gradient(180deg,var(--oro2),var(--oro)); color:var(--su-oro); border-color:var(--oro); font-weight:700}
+  .rac-mini2{font-size:11px; color:var(--dim); margin-top:2px}
+  .rac-mini2 .trofei-c{gap:5px}
+  .rac-mini2 .coppa-t{width:14px; height:14px}
+  .rec-card2.platino{border-color:#8f74c8; box-shadow:0 4px 14px rgba(104,72,180,.3)}
+  .rac-platino2{position:absolute; left:0; right:0; bottom:0; display:flex; align-items:flex-end; gap:5px; padding:22px 6px 6px;
+    background:linear-gradient(transparent, rgba(28,14,46,.94)); color:#e4d8ff; font-size:9.5px; font-weight:700; letter-spacing:.14em}
+  .rac-platino2 img{width:26px; height:26px; filter:drop-shadow(0 2px 3px rgba(0,0,0,.55))}
+  .rec-card2.platino .rec-voto-b{bottom:auto; top:4px}
+  .rac-trofei2{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:10px; padding:7px 10px;
+    border:1px solid var(--linea); border-radius:11px; background:var(--bg2); font-size:12px; color:var(--dim)}
+  .rt2{display:inline-flex; align-items:center; gap:4px}
+  .rt2 img{width:20px; height:20px}
+  .rt2 b{color:var(--testo); font-size:14px}
+  .rt2.plat b{color:#d8c7ff}
   .re-head{display:flex; gap:11px; align-items:flex-start; margin-bottom:10px}
   .re-poster{width:70px; flex:0 0 auto; aspect-ratio:2/3; border-radius:8px; overflow:hidden; position:relative; background:var(--bg2)}
   .re-poster img{width:100%; height:100%; object-fit:cover}
@@ -791,7 +827,7 @@
       <div class="segmenti" id="segmenti">
         <button class="seg" data-pan="sala"><span data-film="🎬 Sala" data-serie="📺 Sala" data-giochi="🎮 Sala" data-libri="📚 Sala">🎬 Sala</span></button>
         <button class="seg on" data-pan="lista">🔖 Lista</button>
-        <button class="seg" data-pan="recensioni">📝 Recensioni</button>
+        <button class="seg" data-pan="recensioni">🗂 Raccolta</button>
         <button class="seg" data-pan="consigli">✨ Per te</button>
       </div>
 
@@ -833,6 +869,15 @@
       </div>
 
       <div id="pan-recensioni" hidden>
+        <div class="rac-macro2" id="m-rac-macro" role="tablist">
+          <button class="rac-tab2" role="tab" data-rac="dafare">Da recensire <b id="m-rac-n-dafare"></b></button>
+          <button class="rac-tab2" role="tab" data-rac="fatte">Recensiti <b id="m-rac-n-fatte"></b></button>
+        </div>
+        <div id="m-rac-pan-dafare" hidden>
+          <div class="rac-barra2" id="m-rac-barra"></div>
+          <div class="rac-lista2" id="m-rac-dafare"></div>
+        </div>
+        <div id="m-rac-pan-fatte">
         <div class="rec-utenti" id="m-rec-utenti"></div>
         <div class="rec-bar">
           <input id="m-rec-q" type="search" placeholder="🔎 cerca…" autocomplete="off">
@@ -842,12 +887,14 @@
             <option value="votoPersonale">Voto</option>
             <option value="titolo">Titolo</option>
             <option value="anno">Anno</option>
+            <option value="completamento" hidden>Completamento</option>
           </select>
           <button class="f-btn" id="m-rec-dir">↓</button>
           <button class="oro f-btn" id="m-rec-nuova">✍ Nuova</button>
         </div>
-        <details class="rec-visti" id="m-rec-visti-box" style="display:none"><summary></summary><div id="m-rec-visti"></div></details>
+        <div class="rac-trofei2" id="m-rac-trofei" hidden></div>
         <div class="rec-galleria" id="m-rec-galleria"></div>
+        </div>
       </div>
     </section>
 
@@ -2401,7 +2448,7 @@ function disegnaMiaLista(){
     // «recensito» quando la data mostrata viene dalla recensione e non da una serata
     const daRec = sonoVisti && vis && vis > ultimaVisioneStorico(v.tmdbId);
     return `<div class="film${v.fuoriLista ? '' : ' cliccabile'}"${v.fuoriLista ? '' : ` data-edit="${v.tmdbId}"`}>
-      ${pst ? `<img class="pst" src="${esc(pst)}" loading="lazy" alt="">` : '<div class="pst"></div>'}
+      ${pst ? `<img class="pst" ${srcLeggera(pst, 200)} loading="lazy" alt="">` : '<div class="pst"></div>'}
       <div class="info">
         <div class="tit">${esc(v.titolo)}${giocoProvvisorio(v.tmdbId) ? ` <span title="${esc(TITOLO_PROVVISORIO)}">⏳</span>` : ''}</div>
         <div class="meta">${esc(v.anno||'')}${v.durata?' · '+fmtMin(v.durata):''}${giocoProvvisorio(v.tmdbId) ? ' · provvisorio' : ''}</div>
@@ -2425,7 +2472,7 @@ function modaleModifica(id){
   const comp = { conChi:[...(orig.conChi||[])], nonCon:[...(orig.nonCon||[])] };
   apriModale(`
     <div class="cap-titolo">
-      <div class="cap-poster">${orig.posterUrl ? `<img src="${esc(orig.posterUrl)}" alt="" loading="lazy">` : `<div class="cap-seg">${esc(orig.titolo)}</div>`}</div>
+      <div class="cap-poster">${orig.posterUrl ? `<img ${srcLeggera(orig.posterUrl, 200)} alt="" loading="lazy">` : `<div class="cap-seg">${esc(orig.titolo)}</div>`}</div>
       <div class="cap-testo">
         <h3 style="margin:0">${esc(orig.titolo)}</h3>
         <div class="meta">${esc(orig.anno||'')}${orig.durata?' · '+fmtMin(orig.durata):''}${orig.regista?' · '+esc(orig.regista):''}</div>
@@ -2497,7 +2544,7 @@ function modaleModifica(id){
   }
   $('#m-togli').onclick = () => {
     apriModale(`<div class="cap-titolo">
-        <div class="cap-poster">${orig.posterUrl ? `<img src="${esc(orig.posterUrl)}" alt="">` : `<div class="cap-seg">${esc(orig.titolo)}</div>`}</div>
+        <div class="cap-poster">${orig.posterUrl ? `<img ${srcLeggera(orig.posterUrl, 200)} alt="">` : `<div class="cap-seg">${esc(orig.titolo)}</div>`}</div>
         <div class="cap-testo"><h3 style="margin:0">Togliere dalla lista?</h3></div>
       </div>
       <p class="meta">${visto
@@ -3173,7 +3220,7 @@ function modaleSchedaM(r){
   apriModale(`
     <h3>${esc(f.titolo)}</h3>
     <div class="re-head">
-      <div class="re-poster">${f.posterUrl?`<img src="${esc(f.posterUrl)}" alt="">`:''}</div>
+      <div class="re-poster">${f.posterUrl?`<img ${srcLeggera(f.posterUrl, 200)} alt="">`:''}</div>
       <div style="flex:1">
         <div class="meta">${esc(f.anno||'')}${f.durata?' · '+fmtMin(f.durata):''}${f.regista?'<br>'+esc(f.regista):''}<br>
           ${esc((f.generi||[]).join(', ')||'—')}${f.voto?` · ★ ${f.voto} ${fonteVoto(f)}`:''}</div>
@@ -3340,7 +3387,7 @@ function modaleListaCompletaM(){
       const f = o.r.film;
       return `<div class="film cliccabile" data-lc="${f.tmdbId}">
         <span class="rango2">${o.rango}</span>
-        ${f.posterUrl ? `<img class="pst" src="${esc(f.posterUrl)}" loading="lazy" alt="">` : '<div class="pst"></div>'}
+        ${f.posterUrl ? `<img class="pst" ${srcLeggera(f.posterUrl, 200)} loading="lazy" alt="">` : '<div class="pst"></div>'}
         <div class="info"><div class="tit">${esc(f.titolo)}</div>
           <div class="meta">${esc(f.anno||'')}${f.durata?' · '+fmtMin(f.durata):''} · 🎟 ${o.r.prop.length} · 🏆 ${fmtNum(o.r.S)}</div></div>
       </div>`;
@@ -4483,7 +4530,7 @@ function disegnaConsigliM(){
   g.innerHTML = S.cgLista.map((x,i) => {
     const f = x.film, pst = f.posterUrl || '';
     return `<div class="rec-card2 cg-card2" data-i="${i}">
-      <div class="rec-poster2">${pst?`<img src="${esc(pst)}" loading="lazy" alt="">`:`<div class="seg2">${esc(f.titolo)}</div>`}
+      <div class="rec-poster2">${pst?`<img ${srcLeggera(pst)} loading="lazy" alt="">`:`<div class="seg2">${esc(f.titolo)}</div>`}
         <div class="cg-fascia ${x.fascia.cl}">${x.fascia.txt}</div>
         <button class="cg-piu2" data-piu="${i}" aria-label="Aggiungi alla tua lista">＋</button></div>
       <div class="corpo"><h5>${esc(f.titolo)}</h5><div class="sub2">${esc(f.anno||'')}</div>
@@ -4513,7 +4560,7 @@ function modaleConsiglioM(x){
   apriModale(`
     <h3>${esc(f.titolo)}</h3>
     <div class="re-head">
-      <div class="re-poster">${f.posterUrl?`<img src="${esc(f.posterUrl)}" alt="">`:''}</div>
+      <div class="re-poster">${f.posterUrl?`<img ${srcLeggera(f.posterUrl, 200)} alt="">`:''}</div>
       <div style="flex:1;min-width:0">
         <div class="meta">${esc(f.anno||'')}${f.durata?' · '+fmtMin(f.durata):''}${f.regista?'<br>'+esc(f.regista):''}<br>
           ${esc((f.generi||[]).join(', ')||'—')}${f.voto?` · ★ ${f.voto}`:''}</div>
@@ -4809,7 +4856,7 @@ function disegnaArchivioM(){
     const v = e.film, pronto = S.archivioPronti.has(v.tmdbId);
     const dove = pronto ? doveTestoM(S.archivioDove[v.tmdbId]) : '';
     return `<div class="arch-riga${pronto ? ' pronto' : ''}" data-arch="${v.tmdbId}">
-      ${v.posterUrl ? `<img class="arch-thumb" src="${esc(v.posterUrl)}" alt="" loading="lazy">`
+      ${v.posterUrl ? `<img class="arch-thumb" ${srcLeggera(v.posterUrl, 200)} alt="" loading="lazy">`
                     : '<div class="arch-thumb"></div>'}
       <div class="arch-info">
         <h5>${esc(v.titolo)}</h5>
@@ -4986,15 +5033,18 @@ function setPan(pan){
     const cambiate = S.cgFirma !== firmaRecensioni();
     if ((!S.cgPool.length || cambiate) && !S.cgCaricamento && profiloGusto().n >= 3) generaConsigliM();
   }
-  $('#hdr-sub').textContent = pan==='sala' ? 'la serata' : pan==='recensioni' ? 'le recensioni'
+  $('#hdr-sub').textContent = pan==='sala' ? 'la serata' : pan==='recensioni' ? 'la raccolta'
     : pan==='consigli' ? 'consigliati per te' : 'la tua lista';
 }
 function recFiltrateM(slug){
   const f=S.recFiltri; let out=S.recensioni.filter(r=>r.autore===slug);
   if(f.q) out=out.filter(r=>String((r.meta||{}).titolo||'').toLowerCase().includes(f.q.toLowerCase()));
-  const cmp={modificato:(a,b)=>String(a.modificato||'').localeCompare(String(b.modificato||'')),ultimaVisione:(a,b)=>String(a.ultimaVisione||'').localeCompare(String(b.ultimaVisione||'')),votoPersonale:(a,b)=>(a.votoPersonale||0)-(b.votoPersonale||0),titolo:(a,b)=>String((a.meta||{}).titolo||'').localeCompare(String((b.meta||{}).titolo||'')),anno:(a,b)=>(parseInt((a.meta||{}).anno,10)||0)-(parseInt((b.meta||{}).anno,10)||0)}[f.ordina]||(()=>0);
+  const cmp={modificato:(a,b)=>String(a.modificato||'').localeCompare(String(b.modificato||'')),ultimaVisione:(a,b)=>String(a.ultimaVisione||'').localeCompare(String(b.ultimaVisione||'')),votoPersonale:(a,b)=>(a.votoPersonale||0)-(b.votoPersonale||0),titolo:(a,b)=>String((a.meta||{}).titolo||'').localeCompare(String((b.meta||{}).titolo||'')),anno:(a,b)=>(parseInt((a.meta||{}).anno,10)||0)-(parseInt((b.meta||{}).anno,10)||0),completamento:(a,b)=>(pct.get(a)??-1)-(pct.get(b)??-1)}[f.ordina]||(()=>0);
+  // per completamento: le percentuali una volta sola, e chi non ne ha va in fondo in tutti e due i versi
+  const pct = f.ordina==='completamento' ? new Map(out.map(r=>[r, pctCompletamento(r)])) : null;
   out.sort((a,b)=>cmp(a,b)||String((a.meta||{}).titolo||'').localeCompare(String((b.meta||{}).titolo||'')));
   if(f.dir==='desc') out.reverse();
+  if(pct) out=[...out.filter(r=>pct.get(r)!=null), ...out.filter(r=>pct.get(r)==null)];
   out=[...out.filter(r=>r.inCorso), ...out.filter(r=>!r.inCorso)];   // "in corso" sempre in cima
   return out;
 }
@@ -5004,6 +5054,83 @@ function filmVistiNonRecM(){
   for(const v of S.storico) if((v.partecipanti||[]).includes(S.me.slug) && v.tmdbId!=null && !recIds.has(v.tmdbId)) m.set(v.tmdbId,v.titolo);
   return [...m.entries()].map(([tmdbId,titolo])=>({tmdbId,titolo}));
 }
+/* ── Raccolta: da recensire (i miei) e recensiti (di chi scegli) ── gemello del PC */
+const giornoBreve = iso => iso ? new Date(String(iso).slice(0,10) + 'T12:00:00').toLocaleDateString('it-IT', {day:'numeric', month:'short', year:'numeric'}) : '';
+function daRecensireM(){
+  const ids = new Set(filmVistiNonRecM().map(x => x.tmdbId));
+  const per = new Map();
+  for (const v of S.storico){
+    if (!ids.has(v.tmdbId) || !(v.partecipanti || []).includes(S.me.slug)) continue;
+    const p = per.get(v.tmdbId);
+    if (!p || String(v.data || '') >= String(p.data || ''))
+      per.set(v.tmdbId, {tmdbId:v.tmdbId, titolo:v.titolo, data:v.data, stato:v.stato, posterUrl:v.posterUrl || (p && p.posterUrl) || null});
+  }
+  const out = [...per.values()];
+  for (const x of out) if (!x.posterUrl){
+    for (const pr of S.profili){ const v = (listaDi(pr) || []).find(y => y.tmdbId === x.tmdbId && y.posterUrl); if (v){ x.posterUrl = v.posterUrl; break; } }
+  }
+  return out.sort((a, b) => String(b.data || '').localeCompare(String(a.data || '')));
+}
+const platinoM = () => `<div class="rac-platino2"><img src="${COPPE.platino}" alt=""><span>PLATINO</span></div>`;
+function trofeiSchedaM(slug, id){
+  if (!inGiochi()) return '';
+  const rs = riepilogoServizi(slug, id);
+  return rs && rs.obiettivi ? `<div class="rac-mini2">${trofeiHTML(rs.obiettivi.fonte.obiettivi)}</div>` : '';
+}
+function disegnaDaRecensireM(lista){
+  const box = $('#m-rac-dafare'), barra = $('#m-rac-barra');
+  if (!lista.length){
+    barra.innerHTML = '';
+    box.innerHTML = `<div class="rec-vuoto">Niente da recensire: ${conStato() ? 'quello che finisci o hai in corso' : 'quello che vedi in Sala'} compare qui, finché non ne scrivi la recensione.</div>`;
+    return;
+  }
+  if (inGiochi() && S.racOrdina === 'completamento'){
+    const pct = new Map(lista.map(x => [x, pctCompletamento({autore:S.me.slug, tmdbId:x.tmdbId})]));
+    lista = [...lista].sort((a, b) => (pct.get(b) ?? -1) - (pct.get(a) ?? -1));
+  }
+  barra.innerHTML = `<span>Basta anche solo il voto.</span>${inGiochi() ? `<select class="inp rac-ord2" id="m-rac-ordina" aria-label="Ordina"><option value="recenti">Più recenti</option><option value="completamento">Completamento</option></select>` : ''}<button class="f-btn" id="m-rac-fila">⭐ Vota in fila</button>`;
+  const ro = $('#m-rac-ordina');
+  if (ro){ ro.value = S.racOrdina || 'recenti'; ro.onchange = () => { S.racOrdina = ro.value; disegnaRecMobile(); }; }
+  const stato = x => conStato() ? (x.stato === 'corso' ? 'in corso' : 'finito') : (inSerie() ? 'vista' : 'visto');
+  box.innerHTML = lista.map((x, i) => {
+    const pct = inGiochi() ? pctCompletamento({autore:S.me.slug, tmdbId:x.tmdbId}) : null;
+    return `<div class="rac-riga2${pct === 100 ? ' platino' : ''}" data-i="${i}">
+      <div class="rac-cop2">${x.posterUrl ? `<img ${srcLeggera(x.posterUrl, 200)} loading="lazy" alt="">` : `<span>${esc((x.titolo || '?').slice(0, 1))}</span>`}
+        ${pct === 100 ? `<img class="rac-cop-plat" src="${COPPE.platino}" alt="platino">` : ''}</div>
+      <div class="rac-txt2"><b>${esc(x.titolo || '')}</b>
+        <span>${stato(x)}${x.data ? (x.stato === 'corso' ? ' · ultima ' : ' il ') + esc(giornoBreve(x.data)) : ''}${pct === 100 ? ' · <em>platino</em>' : ''}</span>
+        ${trofeiSchedaM(S.me.slug, x.tmdbId)}</div>
+      <button class="f-btn oro" data-az="testo" aria-label="Recensisci">✍</button>
+      <button class="f-btn" data-az="voto" aria-label="Solo il voto">⭐</button>
+    </div>`;
+  }).join('');
+  box.querySelectorAll('.rac-riga2').forEach(el => {
+    const x = lista[+el.dataset.i];
+    el.onclick = e => { const b = e.target.closest('[data-az]'); avviaEditorDaTMDBM(x.tmdbId, b && b.dataset.az === 'voto' ? {soloVoto:true} : {}); };
+  });
+  $('#m-rac-fila').onclick = () => avviaEditorDaTMDBM(lista[0].tmdbId, {soloVoto:true});
+}
+function disegnaBachecaM(sel, lista){
+  const box = $('#m-rac-trofei');
+  const lib = inGiochi() && S.librerie ? S.librerie.get(sel) : null;
+  if (!lib || !lib.fonti.length){ box.hidden = true; return; }
+  const gradi = [0, 0, 0, 0]; let obSteam = 0; const platini = new Set(); const ind = indiceGiochiNoti();
+  for (const f of lib.fonti){
+    const o = f.obiettivi; if (!o || !o.totale) continue;
+    // i platini contano a parte (uno per gioco): qui solo bronzo, argento e oro
+    if (Array.isArray(o.tipi)){ o.tipi.slice(0, 3).forEach((n, i) => gradi[i] += n || 0); obSteam += (o.senzaGrado || [0])[0]; }
+    else obSteam += nPresi(o);
+    if (o.platino || nPresi(o) >= o.totale) platini.add(giocoDellaFonte(f, ind) ?? (f.servizio + ':' + f.id));
+  }
+  const nPlat = lista.filter(r => pctCompletamento(r) === 100).length;
+  box.hidden = false;
+  box.innerHTML = `<span class="rt2 plat" title="platini"><img src="${COPPE.platino}" alt="platini"><b>${platini.size}</b></span>
+    ${gradi.some(Boolean) ? `<span class="rt2"><img src="${COPPE.oro}" alt="oro"><b>${gradi[2]}</b></span><span class="rt2"><img src="${COPPE.argento}" alt="argento"><b>${gradi[1]}</b></span><span class="rt2"><img src="${COPPE.bronzo}" alt="bronzo"><b>${gradi[0]}</b></span>` : ''}
+    ${obSteam ? `<span class="rt2"><b>${obSteam}</b> Steam</span>` : ''}
+    <span style="flex:1"></span>
+    ${nPlat ? `<button class="f-btn${S.recFiltri.platini ? ' oro' : ''}" id="m-rac-solo-plat">${S.recFiltri.platini ? '✓ ' : ''}solo platini</button>` : ''}`;
+  const b = $('#m-rac-solo-plat'); if (b) b.onclick = () => { S.recFiltri.platini = !S.recFiltri.platini; disegnaRecMobile(); };
+}
 function disegnaRecMobile(){
   if(!$('#m-rec-galleria')) return;
   const autori=[...new Set(S.recensioni.map(r=>r.autore))];
@@ -5012,17 +5139,30 @@ function disegnaRecMobile(){
   $('#m-rec-utenti').innerHTML=utenti.map(s=>{const p=S.profili.find(x=>x.slug===s);return `<button class="rec-utente${s===sel?' on':''}" data-u="${esc(s)}"><span class="pallino2" style="background:${p?(p.colore||'#c9a45c'):'#c9a45c'}"></span>${esc(nomeDi(s))}${s===S.me.slug?' (io)':''}</button>`;}).join('');
   const mio=sel===S.me.slug;
   $('#m-rec-nuova').style.display=mio?'':'none';
-  const box=$('#m-rec-visti-box'); const nr=mio?filmVistiNonRecM():[];
-  if(nr.length){ box.style.display=''; box.querySelector('summary').textContent=`${datiModo(S.modo).ic} ${inLibri() ? 'Libri da recensire (finiti o in corso)' : (inGiochi() ? 'Giochi da recensire (finiti o in corso)' : (inSerie() ? 'Serie viste non recensite' : 'Film visti non recensiti'))} (${nr.length})`;
-    $('#m-rec-visti').innerHTML=nr.map(f=>`<button class="rec-nr" data-id="${f.tmdbId}">${esc(f.titolo)}</button>`).join('');
-    $('#m-rec-visti').querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>avviaEditorDaTMDBM(parseInt(b.dataset.id,10)));
-  } else box.style.display='none';
-  const so=$('#m-rec-ordina'); if(so) so.value=S.recFiltri.ordina;
-  const lista=recFiltrateM(sel); const g=$('#m-rec-galleria');
+  $('#m-rec-utenti').hidden = utenti.length < 2;
+  // da recensire / recensiti: la prima volta si apre su quello che c'è da fare
+  const nr = daRecensireM();
+  if (!S.racVista) S.racVista = nr.length ? 'dafare' : 'fatte';
+  $('#m-rac-n-dafare').textContent = nr.length || '';
+  $('#m-rac-n-fatte').textContent = S.recensioni.filter(r => r.autore === S.me.slug).length || '';
+  $$('#m-rac-macro .rac-tab2').forEach(t => { const on = t.dataset.rac === S.racVista; t.classList.toggle('on', on); t.setAttribute('aria-selected', on); });
+  $('#m-rac-macro').onclick = e => { const t = e.target.closest('[data-rac]'); if (!t) return; S.racVista = t.dataset.rac; disegnaRecMobile(); };
+  $('#m-rac-pan-dafare').hidden = S.racVista !== 'dafare';
+  $('#m-rac-pan-fatte').hidden = S.racVista !== 'fatte';
+  if (S.racVista === 'dafare'){ disegnaDaRecensireM(nr); return; }
+  const tutte = recFiltrateM(sel);
+  disegnaBachecaM(sel, tutte);
+  const so=$('#m-rec-ordina');
+  if(so){
+    so.querySelector('[value="completamento"]').hidden = !inGiochi();
+    if (!inGiochi() && S.recFiltri.ordina === 'completamento') S.recFiltri.ordina = 'modificato';
+    so.value=S.recFiltri.ordina;
+  }
+  const lista = S.recFiltri.platini && inGiochi() ? tutte.filter(r => pctCompletamento(r) === 100) : tutte; const g=$('#m-rec-galleria');
   if(!lista.length){ g.innerHTML=`<div class="rec-vuoto">${mio?'Non hai ancora recensioni.<br>Tocca «✍ Nuova».':esc(nomeDi(sel))+' non ha recensioni.'}</div>`; return; }
-  g.innerHTML=lista.map((r,i)=>{const m=r.meta||{};const pst=m.posterUrl||'';return `<div class="rec-card2${r.inCorso?' in-corso':''}" data-i="${i}">
-    <div class="rec-poster2">${pst?`<img src="${esc(pst)}" loading="lazy" alt="">`:`<div class="seg2">${esc(m.titolo||'')}</div>`}${r.inCorso?'<div class="rec-incorso-b">✍</div>':''}${badgeCompletamento(pctCompletamento(r),{angolo:true})}${r.votoPersonale?`<div class="rec-voto-b">${stelleLetterbox(r.votoPersonale)}</div>`:''}</div>
-    <div class="corpo"><h5>${esc(m.titolo||'Film')}</h5><div class="sub2">${r.stagione?`<b style="color:var(--oro2)">S${r.stagione}</b> · `:''}${esc(m.anno||'')}</div></div></div>`;}).join('');
+  g.innerHTML=lista.map((r,i)=>{const m=r.meta||{};const pst=m.posterUrl||'';const pct=pctCompletamento(r), plat=pct===100&&inGiochi();return `<div class="rec-card2${r.inCorso?' in-corso':''}${plat?' platino':''}" data-i="${i}">
+    <div class="rec-poster2">${pst?`<img ${srcLeggera(pst)} loading="lazy" alt="">`:`<div class="seg2">${esc(m.titolo||'')}</div>`}${r.inCorso?'<div class="rec-incorso-b">✍</div>':''}${plat?platinoM():badgeCompletamento(pct,{angolo:true})}${r.votoPersonale?`<div class="rec-voto-b">${stelleLetterbox(r.votoPersonale)}</div>`:''}</div>
+    <div class="corpo"><h5>${esc(m.titolo||'Film')}</h5><div class="sub2">${r.stagione?`<b style="color:var(--oro2)">S${r.stagione}</b> · `:''}${esc(m.anno||'')}</div>${trofeiSchedaM(r.autore, r.tmdbId)}</div></div>`;}).join('');
   lista.forEach((r,i)=>{const el=g.querySelector(`.rec-card2[data-i="${i}"]`); if(el) el.onclick=()=>editorRecMobile(r);});
 }
 function sezioneHTMLm(s,i,ed){
@@ -5064,8 +5204,48 @@ async function caricaLibrerieM(){
     try { const l = JSON.parse(txt); if (l && Array.isArray(l.fonti)) S.librerie.set(p.slug, l); } catch(e){}
   }
 }
-const normTitolo = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+const normTitoloCalc = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
   .replace(/[™®©]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+// lo stesso titolo torna migliaia di volte a ogni disegno: si normalizza una volta sola
+const titoliNorm = new Map();
+function normTitolo(s){
+  const k = String(s || '');
+  let t = titoliNorm.get(k);
+  if (t === undefined){ t = normTitoloCalc(k); if (titoliNorm.size > 20000) titoliNorm.clear(); titoliNorm.set(k, t); }
+  return t;
+}
+// le fonti di una libreria divise per gioco: una passata sola per indice, non una per scheda
+const fontiPerIndice = new WeakMap();
+function fontiDelGioco(lib, ind, id){
+  let perLib = fontiPerIndice.get(ind);
+  if (!perLib){ perLib = new WeakMap(); fontiPerIndice.set(ind, perLib); }
+  let m = perLib.get(lib);
+  if (!m){
+    m = new Map();
+    for (const f of lib.fonti){ const g = giocoDellaFonte(f, ind); if (g == null) continue; if (!m.has(g)) m.set(g, []); m.get(g).push(f); }
+    perLib.set(lib, m);
+  }
+  return m.get(id) || [];
+}
+/* Le copertine delle schede: la versione ridotta, non l'originale (RAWG le dà a 1920×1080,
+   ~400 KB, per una scheda larga 120 px). RAWG ridimensiona a 200/420/640/1280, TMDB a
+   w92…w780; se la ridotta manca, torna l'originale. Gemello del PC. */
+function leggera(u, largh = 640){
+  if (!u || typeof u !== 'string') return u;
+  if (u.includes('media.rawg.io/media/') && !/\/media\/(resize|crop)\//.test(u)){
+    const w = largh > 640 ? 1280 : largh > 420 ? 640 : largh > 200 ? 420 : 200;
+    return u.replace('/media/', `/media/resize/${w}/-/`);
+  }
+  const m = u.match(/image\.tmdb\.org\/t\/p\/(w\d+|original)\//);
+  if (m){
+    const w = largh > 500 ? 'w780' : largh > 342 ? 'w500' : largh > 185 ? 'w342' : largh > 92 ? 'w185' : 'w92';
+    return u.replace(m[0], `image.tmdb.org/t/p/${w}/`);
+  }
+  return u;
+}
+function erroreLeggera(img){ img.onerror = null; if (img.dataset.orig && img.getAttribute('src') !== img.dataset.orig) img.src = img.dataset.orig; }
+// l'attributo src di una copertina ridotta, con l'originale come ripiego
+const srcLeggera = (u, largh) => `src="${esc(leggera(u, largh))}" data-orig="${esc(u)}" onerror="erroreLeggera(this)" decoding="async"`;
 let indGiochi = null, indGiochiT = 0;
 function indiceGiochiNoti(){
   if (indGiochi && Date.now() - indGiochiT < 3000) return indGiochi;   // un disegno chiede per ogni scheda
@@ -5099,7 +5279,7 @@ function riepilogoServizi(slug, id){
   const lib = S.librerie && S.librerie.get(slug);
   if (!lib || id == null || !inGiochi()) return null;
   const ind = indiceGiochiNoti();
-  const ff = lib.fonti.filter(f => giocoDellaFonte(f, ind) === id);
+  const ff = fontiDelGioco(lib, ind, id);
   if (!ff.length) return null;
   let obiettivi = null;
   for (const f of ff){
@@ -5122,9 +5302,11 @@ const coppa = (k, tit) => `<img class="coppa-t" src="${COPPE[k]}" alt="${esc(tit
 function trofeiHTML(o){
   if (!o || !o.totale) return '';
   if (Array.isArray(o.tipi)){
-    const T = o.tipiTot || [];
+    // gli obiettivi Steam che hanno preso il grado da PlayStation; quelli senza un trofeo uguale a parte
+    const T = o.tipiTot || [], sg = o.senzaGrado;
     return '<span class="trofei-c">' + ['bronzo', 'argento', 'oro', 'platino'].map((k, i) => [k, o.tipi[i] || 0, T[i] || 0])
-      .filter(([, n, t]) => n || t).map(([k, n, t]) => `<span>${coppa(k, k)}${n}${t ? '/' + t : ''}</span>`).join('') + '</span>';
+      .filter(([, n, t]) => n || t).map(([k, n, t]) => `<span>${coppa(k, k)}${n}${t ? '/' + t : ''}</span>`).join('')
+      + (sg ? `<span class="trofei-sg" aria-label="obiettivi Steam senza grado">+${sg[0]}/${sg[1]}</span>` : '') + '</span>';
   }
   const n = nPresi(o), completo = o.platino || n >= o.totale;
   return `<span class="trofei-c"><span>${coppa(completo ? 'platino' : 'oro', completo ? 'completato al 100%' : 'obiettivi')}${n}/${o.totale}</span></span>`;
@@ -5144,6 +5326,7 @@ function pctCompletamento(rec){
 function badgeCompletamento(pct, opts = {}){
   if (pct == null) return '';
   const p = Math.max(0, Math.min(100, Math.round(pct)));
+  if (opts && opts.angolo && p === 0) return '';
   const pieno = p >= 100;
   const tit = pieno ? 'Platino: completato al 100%' : `Completato al ${p}%`;
   return `<span class="compl${pieno ? ' platino' : ''}${opts.angolo ? ' angolo' : ''}"`

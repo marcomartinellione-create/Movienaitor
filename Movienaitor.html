@@ -613,6 +613,7 @@ header .spazio{flex:1; min-width:0}
 .mg-trova{font-size:12px; align-self:flex-start}
 .lib-card .lib-az{font-size:11.5px}
 .visto-servizi{font-size:11px; color:var(--dim); margin-top:2px}
+.scheda-film .copertina img.plat-angolo{position:absolute; inset:auto; top:7px; left:7px; object-fit:contain; z-index:2; width:34px; height:34px; filter:drop-shadow(0 2px 4px rgba(0,0,0,.6)); pointer-events:none}
 .risultato:hover{background:var(--velluto2)}
 .risultato img,.risultato .mini{width:40px; height:60px; object-fit:cover; border-radius:6px; background:var(--velluto3); flex:none}
 .risultato .r-anno{color:var(--dim2); font-size:13px}
@@ -670,6 +671,7 @@ header .spazio{flex:1; min-width:0}
 /* Archivio recensioni */
 .rec-testa{display:flex; flex-direction:column; gap:12px; margin-bottom:18px}
 .rec-utenti{display:flex; gap:8px; flex-wrap:wrap}
+.rec-utenti[hidden]{display:none}
 .rec-utente{display:flex; align-items:center; gap:7px; padding:5px 12px; border-radius:999px; border:1px solid var(--velluto3); background:none; color:var(--dim); cursor:pointer; font-size:13px}
 .rec-utente.on{border-color:var(--oro-dim); color:var(--oro2); background:var(--velluto2)}
 .rec-utente .pallino{width:13px; height:13px; border-radius:50%}
@@ -705,9 +707,59 @@ header .spazio{flex:1; min-width:0}
 /* stesso trattamento degli altri "niente da mostrare" (cornice tratteggiata) */
 .rec-vuoto{grid-column:1/-1; color:var(--dim2); text-align:center; padding:34px 20px; line-height:1.6;
   border:1px dashed var(--velluto3); border-radius:14px}
-.rec-visti{border:1px solid var(--velluto3); border-radius:12px; background:var(--velluto2); margin-bottom:18px; padding:0 12px}
-.rec-visti summary{cursor:pointer; padding:11px 2px; color:var(--oro2); font-size:14px; letter-spacing:.03em}
-.rec-visti[open] #rec-visti{padding:2px 0 12px; display:flex; flex-wrap:wrap; gap:8px}
+/* ── Raccolta: due grandi categorie, da recensire e recensiti ── */
+.rac-macro{display:flex; gap:4px; border-bottom:1px solid var(--velluto3); margin:16px 0 18px}
+.rac-tab{background:none; border:none; border-bottom:2px solid transparent; margin-bottom:-1px; color:var(--dim);
+  font:inherit; font-size:15.5px; padding:10px 16px 9px; cursor:pointer; display:inline-flex; align-items:center; gap:8px;
+  transition:color var(--rapida), border-color var(--rapida)}
+.rac-tab[hidden]{display:none}
+.rac-tab:hover{color:var(--crema)}
+.rac-tab.on{color:var(--oro2); border-bottom-color:var(--oro)}
+.rac-tab b{font-size:12px; font-weight:600; padding:1px 8px; border-radius:999px; background:var(--velluto3); color:var(--crema)}
+.rac-tab b:empty{display:none}
+.rac-tab.on b{background:var(--oro); color:var(--su-oro)}
+.rac-tab:focus-visible{outline:2px solid var(--oro-dim); outline-offset:2px; border-radius:6px 6px 0 0}
+.rac-barra{display:flex; align-items:center; gap:10px 14px; flex-wrap:wrap; margin-bottom:16px; color:var(--dim); font-size:13.5px}
+.rac-barra > span{flex:1; min-width:220px}
+.rac-ord{display:flex; align-items:center; gap:6px; color:var(--dim); font-size:13px}
+.rac-ord select{background:var(--bg2); border:1px solid var(--velluto3); color:var(--crema); border-radius:8px; padding:6px 9px; font:inherit; font-size:13px}
+.rac-card{display:flex; flex-direction:column}
+.rac-card .corpo{flex:1; display:flex; flex-direction:column}
+.rac-card .rac-az{display:flex; gap:6px; margin-top:auto; padding-top:9px}
+.rac-card .rac-az .bottone{flex:1; padding:5px 8px; font-size:12px}
+.rac-card .rac-az .bottone.secondario{flex:0 0 auto}
+.rac-mini{margin-top:6px; font-size:11.5px; color:var(--dim)}
+.rac-mini .trofei-c{gap:6px}
+.rac-mini .coppa-t{width:15px; height:15px}
+/* il platino: la coppa grande sulla copertina, e la scheda che si fa notare */
+.rec-card.platino{border-color:#8f74c8; box-shadow:0 6px 18px rgba(104,72,180,.30)}
+.rec-card.platino:hover{border-color:#b39ae6}
+.rac-platino{position:absolute; left:0; right:0; bottom:0; z-index:2; display:flex; align-items:flex-end; gap:7px;
+  padding:30px 9px 8px; background:linear-gradient(transparent, rgba(28,14,46,.94)); color:#e4d8ff;
+  font-size:11px; font-weight:700; letter-spacing:.16em; pointer-events:none}
+.rac-platino img{width:36px; height:36px; filter:drop-shadow(0 2px 4px rgba(0,0,0,.55))}
+.rec-card.platino .rec-voto-badge{bottom:auto; top:6px}
+/* la bacheca dei trofei, sopra le recensioni dei giochi */
+.rac-trofei{display:flex; align-items:center; gap:10px 18px; flex-wrap:wrap; margin:0 0 16px; padding:10px 14px;
+  border:1px solid var(--velluto3); border-radius:12px; background:var(--velluto2); color:var(--dim); font-size:13px}
+.rac-trofei[hidden]{display:none}
+.rac-trofei .rt{display:inline-flex; align-items:center; gap:6px}
+.rac-trofei .rt img{width:26px; height:26px}
+.rac-trofei .rt b{color:var(--crema); font-size:17px; font-variant-numeric:tabular-nums}
+.rac-trofei .rt-plat b{color:#d8c7ff}
+.rac-trofei .spazio{flex:1}
+/* la barra dei servizi di gioco */
+.rac-servizi{border:1px solid var(--velluto3); border-radius:12px; background:var(--velluto2); padding:10px 14px; margin:0 0 6px}
+.rac-servizi[hidden]{display:none}
+.rs-riga{display:flex; align-items:center; gap:10px 16px; flex-wrap:wrap}
+.rs-stato{flex:1; min-width:220px; display:flex; align-items:center; gap:6px 16px; flex-wrap:wrap; color:var(--dim); font-size:13px}
+.rs-stato b{color:var(--crema); font-weight:600}
+.rs-azioni{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.rs-n{display:inline-block; min-width:18px; padding:0 6px; margin-left:3px; border-radius:999px; background:var(--su-oro); color:var(--oro2); font-size:11.5px; text-align:center}
+.rs-pannello{margin-top:12px; padding-top:12px; border-top:1px solid var(--bordo2)}
+.spin-mini{display:inline-block; flex:none; width:12px; height:12px; border:2px solid var(--velluto3); border-top-color:var(--oro);
+  border-radius:50%; animation:gira .8s linear infinite}
+.toast.fisso{display:flex; align-items:center; gap:9px}
 .rec-nr{background:var(--bg2); border:1px solid var(--velluto3); color:var(--crema); border-radius:8px; padding:6px 11px; cursor:pointer; font-size:13px}
 .rec-nr:hover{border-color:var(--oro-dim); color:var(--oro2)}
 /* Editor recensione */
@@ -777,6 +829,7 @@ header .spazio{flex:1; min-width:0}
 /* le coppe dei trofei (bronzo, argento, oro, diamante = platino) */
 .trofei-c{display:inline-flex; align-items:center; gap:8px; flex-wrap:wrap; vertical-align:middle}
 .trofei-c > span{display:inline-flex; align-items:center; gap:2px; white-space:nowrap}
+.trofei-sg{color:var(--dim)}
 .coppa-t{width:18px; height:18px; display:inline-block; vertical-align:middle}
 .compl-fonte{display:flex; align-items:center; gap:10px; flex-wrap:wrap; font-size:13px; margin:4px 0}
 .compl-dove{color:var(--dim); min-width:110px}
@@ -839,6 +892,7 @@ header .spazio{flex:1; min-width:0}
 .cg-testa{display:flex; flex-direction:column; gap:10px; margin-bottom:16px}
 .cg-barra{display:flex; gap:10px 12px; align-items:center; flex-wrap:wrap; padding:10px 12px;
   border:1px solid var(--velluto3); border-radius:12px; background:var(--velluto2)}
+.cg-barra[hidden]{display:none}
 .cg-barra label{display:flex; align-items:center; gap:6px; color:var(--dim); font-size:13px}
 .cg-barra input, .cg-barra select{background:var(--bg2); border:1px solid var(--velluto3); color:var(--crema);
   border-radius:8px; padding:6px 9px; font:inherit; font-size:13px}
@@ -1136,7 +1190,7 @@ header .spazio{flex:1; min-width:0}
       <span class="nav-sep">|</span>
       <button class="tab" data-vista="catalogo"><span data-film="🔖 Watch List" data-giochi="🔖 Da giocare" data-libri="🔖 Da leggere">🔖 Watch List</span></button>
       <span class="nav-sep">|</span>
-      <button class="tab" data-vista="recensioni">📝 Recensioni</button>
+      <button class="tab" data-vista="recensioni">🗂 Raccolta</button>
       <span class="nav-sep">|</span>
       <button class="tab" data-vista="consigli">✨ Per te</button>
       <span class="nav-sep" id="sep-archivio" hidden>|</span>
@@ -1255,11 +1309,24 @@ header .spazio{flex:1; min-width:0}
     <div class="sg-lista" id="sg-lista"></div>
   </main>
 
-  <!-- ───── ARCHIVIO = RECENSIONI (tutti gli utenti) ───── -->
+  <!-- ───── RACCOLTA: i titoli da recensire e le recensioni (di tutti) ───── -->
   <main id="vista-recensioni" hidden>
-    <div class="sezione-titolo prima">ARCHIVIO DELLE RECENSIONI<span class="aiuto-q" tabindex="0">?<span class="tip">Le recensioni del gruppo: ognuno scrive le proprie e può sfogliare quelle degli altri in sola lettura. Le recensioni segnate «in corso» restano in cima finché non le completi.</span></span></div>
-    <div class="rec-testa">
-      <div class="rec-utenti" id="rec-utenti"></div>
+    <div class="sezione-titolo prima">RACCOLTA<span class="aiuto-q" tabindex="0">?<span class="tip">Tutto quello che hai visto, giocato o letto. «Da recensire» sono i titoli finiti o in corso che aspettano la tua recensione, che può essere anche solo il voto; «Recensiti» sono le recensioni scritte. Quelle degli altri si sfogliano in sola lettura.</span></span></div>
+    <section class="rac-servizi" id="rac-servizi" hidden>
+      <div class="rs-riga" id="rs-riga"></div>
+      <div class="rs-pannello" id="rs-pannello" hidden><div id="imp-servizi-gioco"></div></div>
+    </section>
+    <div class="rac-macro" id="rac-macro" role="tablist">
+      <button class="rac-tab" role="tab" data-rac="dafare">Da recensire <b id="rac-n-dafare"></b></button>
+      <button class="rac-tab" role="tab" data-rac="fatte">Recensiti <b id="rac-n-fatte"></b></button>
+    </div>
+    <div id="rac-pan-dafare" hidden>
+      <div class="rac-barra" id="rac-barra-dafare"></div>
+      <div class="rec-galleria" id="rac-dafare"></div>
+    </div>
+    <div id="rac-pan-fatte">
+      <div class="rec-testa">
+        <div class="rec-utenti" id="rec-utenti"></div>
       <div class="rec-strumenti">
         <input type="search" id="rec-q" placeholder="🔎 cerca per titolo…" autocomplete="off">
         <label>Ordina
@@ -1269,6 +1336,7 @@ header .spazio{flex:1; min-width:0}
             <option value="votoPersonale">Voto</option>
             <option value="titolo">Titolo (A–Z)</option>
             <option value="anno">Anno</option>
+            <option value="completamento" hidden>Completamento</option>
           </select>
         </label>
         <button class="bottone piccolo secondario" id="rec-dir" title="Crescente / decrescente">↓ decr.</button>
@@ -1276,9 +1344,10 @@ header .spazio{flex:1; min-width:0}
         <button class="bottone piccolo secondario" id="rec-export-tutte">⬇ Esporta tutte</button>
         <span class="cat-conta" id="rec-conta"></span>
       </div>
+      </div>
+      <div class="rac-trofei" id="rac-trofei" hidden></div>
+      <div class="rec-galleria" id="rec-galleria"></div>
     </div>
-    <details class="rec-visti" id="rec-visti-box" style="display:none"><summary></summary><div id="rec-visti"></div></details>
-    <div class="rec-galleria" id="rec-galleria"></div>
   </main>
 
   <!-- ───── CONSIGLI «PER TE» ───── -->
@@ -1325,8 +1394,9 @@ header .spazio{flex:1; min-width:0}
         <button class="bottone piccolo" id="imp-salva-api">Salva chiavi</button>
       </div>
       <div class="pannello">
-        <h3>SERVIZI DI GIOCO<span class="aiuto-q" tabindex="0">?<span class="tip">Collega Steam e PlayStation: l'app legge i giochi che hai, le ore e gli obiettivi o trofei presi, e li mostra accanto ai giochi della lista e alle recensioni. Legge e basta: sui servizi non scrive niente. I numeri finiscono nella tua libreria, nella cartella condivisa, e il gruppo li vede; la chiave PlayStation resta cifrata su questo PC.</span></span></h3>
-        <div id="imp-servizi-gioco"><div class="aiuto">…</div></div>
+        <h3>SERVIZI DI GIOCO</h3>
+        <div class="aiuto">Steam e PlayStation si collegano e si leggono dalla <b>🗂 Raccolta</b> dei Videogiochi, dove stanno anche ore e trofei. Qui resta solo la chiave Steam, fra le chiavi API.</div>
+        <button class="bottone piccolo secondario" id="imp-vai-servizi" style="margin-top:10px">🎮 Apri i servizi di gioco</button>
       </div>
       <div class="pannello">
         <h3>FORMULA DELLA CLASSIFICA<span class="aiuto-q" tabindex="0">?<span class="tip">Regola come la Sala ordina la Top 5: parte dal desiderio dei presenti, aggiunge un bonus se in più lo vogliono, una spinta per chi non "vince" un film da tanto tempo, e un bonus coppia. Più alto un valore, più pesa quel fattore.</span></span></h3>
@@ -2804,6 +2874,7 @@ async function miaLibreria(){
   return l;
 }
 async function salvaMiaLibreria(lib){
+  dimenticaIndiceGiochi();
   lib.aggiornato = new Date().toISOString();
   await FS.writeJSON(percorsoLibreria(S.me), lib);
   S.librerie.set(S.me, lib);
@@ -2853,16 +2924,22 @@ async function sincronizzaSteam(lib){
       _stats:!!g.has_community_visible_stats};
   });
   // gli obiettivi costano una richiesta per gioco: solo quelli giocati, solo se ci si è
-  // giocato dall'ultima lettura, e al più 150 per volta (i più recenti prima)
-  const daChiedere = nuove.filter(f => f._stats && f.ore > 0 && !(f.obiettivi && f.obiettivi.letti === f.ultima))
+  // giocato dall'ultima lettura (o se il gioco c'è anche su PlayStation e ne mancano ancora
+  // i nomi, per dargli i gradi dei trofei), e al più 150 per volta (i più recenti prima)
+  const anchePS = giochiAncheSuPSN(lib.fonti);
+  const daChiedere = nuove.filter(f => f._stats && f.ore > 0 && (!(f.obiettivi && f.obiettivi.letti === f.ultima)
+      || (anchePS(f) && f.obiettivi.totale > 0 && !f.obiettivi.nomi)))
     .sort((a, b) => String(b.ultima || '').localeCompare(String(a.ultima || ''))).slice(0, 150);
   for (let i = 0; i < daChiedere.length; i += 4){
     await Promise.all(daChiedere.slice(i, i + 4).map(async f => {
       try {
-        const a = ((await chiamaSteam('ISteamUserStats/GetPlayerAchievements/v1/', {steamid, appid:f.id})).playerstats || {}).achievements;
+        // l=italian: Steam aggiunge nome e descrizione, nella stessa lingua dei trofei PlayStation
+        const a = ((await chiamaSteam('ISteamUserStats/GetPlayerAchievements/v1/', {steamid, appid:f.id, l:'italian'})).playerstats || {}).achievements;
         f.obiettivi = {totale:Array.isArray(a) ? a.length : 0, letti:f.ultima,
           presi:(a || []).filter(x => x.achieved).map(x =>
             [x.apiname, x.unlocktime ? new Date(x.unlocktime * 1000).toISOString().slice(0, 10) : null])};
+        if (anchePS(f) && Array.isArray(a) && a.length)
+          f.obiettivi.nomi = a.map(x => [x.apiname, normTitolo(x.name), normTitolo(x.description).slice(0, 80)]);
       } catch(e){
         // 400 = il gioco non ha obiettivi; il resto si riprova la volta dopo
         if (e.message === 'steam 400') f.obiettivi = {totale:0, presi:[], letti:f.ultima};
@@ -2872,6 +2949,7 @@ async function sincronizzaSteam(lib){
   const pulite = nuove.map(({_stats, ...f}) => f);
   await completaDaWikidata(pulite);
   lib.fonti = [...lib.fonti.filter(f => f.servizio !== 'steam'), ...pulite];
+  gradiSteamDaPSN(lib.fonti);
   lib.steam = {...lib.steam, sincronizzato:new Date().toISOString(), giochi:pulite.length};
   await salvaMiaLibreria(lib);
   return {giochi:pulite.length, obiettivi:daChiedere.length};
@@ -2931,6 +3009,9 @@ async function sincronizzaPSN(lib){
       .catch(e => { if (/^psn \d/.test(e.message)) return []; throw e; }),
     paginePSN('trophy/v1/users/me/trophyTitles', 'trophyTitles', 800)]);
   const vecchie = new Map(lib.fonti.filter(f => f.servizio === 'psn').map(f => [f.id, f]));
+  // gli elenchi dei trofei già letti restano, finché la raccolta non cambia (un DLC ne aggiunge)
+  const elenchi = new Map(lib.fonti.filter(f => f.servizio === 'psn' && f.obiettivi && f.obiettivi.elenco)
+    .map(f => [f.obiettivi.raccolta, f.obiettivi.elenco]));
   const giorno = iso => iso ? String(iso).slice(0, 10) : null;
   const nuove = new Map();
   for (const g of giocati){
@@ -2952,7 +3033,9 @@ async function sincronizzaPSN(lib){
     const presi = r.earnedTrophies || {};
     const def = r.definedTrophies || {}, gradi = c => [c.bronze || 0, c.silver || 0, c.gold || 0, c.platinum || 0];
     const ob = {totale, nPresi:sommaTrofei(presi), platino:!!presi.platinum, raccolta:r.npCommunicationId || null,
-      tipi:gradi(presi), tipiTot:gradi(def)};
+      tipi:gradi(presi), tipiTot:gradi(def), np:r.npServiceName || null};
+    const el = elenchi.get(ob.raccolta);
+    if (el && el.length === totale) ob.elenco = el;
     const piatt = String(r.trophyTitlePlatform || '');
     const cand = (perTitolo.get(normTitolo(r.trophyTitleName)) || []).filter(f => !f.obiettivi);
     const f = cand.find(x => piatt.includes(x.piattaforma)) || cand[0];
@@ -2964,18 +3047,128 @@ async function sincronizzaPSN(lib){
       immagine:r.trophyTitleIconUrl || v.immagine || null});
   }
   const pulite = [...nuove.values()];
+  await elenchiTrofeiPSN(pulite, lib.fonti.filter(f => f.servizio === 'steam'));
   lib.fonti = [...lib.fonti.filter(f => f.servizio !== 'psn'), ...pulite];
+  gradiSteamDaPSN(lib.fonti);
   lib.psn = {...lib.psn, sincronizzato:new Date().toISOString(), giochi:pulite.length};
   await salvaMiaLibreria(lib);
   return {giochi:giocati.length, trofei:raccolte.length};
 }
 
+/* ── Gli obiettivi Steam come trofei PlayStation ──
+   Steam non dà un grado agli obiettivi, PlayStation sì (bronzo, argento, oro, platino). Molti
+   giochi hanno su tutti e due lo stesso elenco: dove un obiettivo Steam ha lo stesso nome (o,
+   se il nome non basta, la stessa descrizione) di un trofeo PlayStation dello stesso gioco,
+   ne prende il grado. Il platino non ha un obiettivo Steam: vale quando si sono presi tutti
+   gli obiettivi, come su PlayStation. Le percentuali non cambiano: i gradi sono per le coppe.
+   Servono i nomi dei due elenchi, nella stessa lingua (italiano): si leggono una volta sola,
+   e solo per i giochi che ci sono su tutti e due i servizi. */
+// Una funzione che dice se una fonte (dell'altro servizio) ha un gemello: stesso gioco
+// dell'app, o stesso titolo.
+function gemelliServizi(altre){
+  const ind = indiceGiochiNoti();
+  const perGioco = new Map(), perTitolo = new Map();
+  const metti = (m, k, f) => { if (k == null || k === '') return; if (!m.has(k)) m.set(k, []); m.get(k).push(f); };
+  for (const f of altre){ metti(perGioco, giocoDellaFonte(f, ind), f); metti(perTitolo, normTitolo(f.titolo), f); }
+  return f => { const g = giocoDellaFonte(f, ind);
+    return [...new Set([...(g != null ? perGioco.get(g) || [] : []), ...(perTitolo.get(normTitolo(f.titolo)) || [])])]; };
+}
+const giochiAncheSuPSN = fonti => {
+  const gem = gemelliServizi(fonti.filter(f => f.servizio === 'psn' && f.obiettivi && f.obiettivi.totale));
+  return f => gem(f).length > 0;
+};
+// Legge (una volta) l'elenco dei trofei delle raccolte PlayStation che hanno un gemello su
+// Steam con degli obiettivi. Al più 40 per lettura; quelle che falliscono si riprovano la volta dopo.
+async function elenchiTrofeiPSN(psn, steam){
+  const gem = gemelliServizi(steam.filter(f => f.obiettivi && f.obiettivi.totale));
+  const manca = psn.filter(f => f.obiettivi && f.obiettivi.raccolta && !f.obiettivi.elenco && gem(f).length).slice(0, 40);
+  const GRADO = {bronze:0, silver:1, gold:2, platinum:3};
+  for (let i = 0; i < manca.length; i += 4){
+    await Promise.all(manca.slice(i, i + 4).map(async f => {
+      const o = f.obiettivi;
+      try {
+        const j = await chiamaPSN(`trophy/v1/npCommunicationIds/${encodeURIComponent(o.raccolta)}/trophyGroups/all/trophies?npServiceName=${o.np || 'trophy'}`);
+        const t = Array.isArray(j.trophies) ? j.trophies : [];
+        if (t.length) o.elenco = t.map(x => [normTitolo(x.trophyName), normTitolo(x.trophyDetail).slice(0, 80), GRADO[x.trophyType] ?? 0]);
+      } catch(e){ /* si riprova alla prossima lettura */ }
+    }));
+  }
+}
+// I gradi di un obiettivo Steam, dall'elenco PlayStation: {apiname: grado}.
+function gradiDaElenco(nomi, elenco){
+  const perNome = new Map(), perDescr = new Map();
+  for (const [n, d, g] of elenco){
+    if (!perNome.has(n)) perNome.set(n, []); perNome.get(n).push({d, g});
+    if (d){ if (!perDescr.has(d)) perDescr.set(d, []); perDescr.get(d).push(g); }
+  }
+  const gradi = {};
+  for (const [api, n, d] of nomi){
+    const c = n ? perNome.get(n) : null;
+    let g = null;
+    if (c && c.length === 1) g = c[0].g;
+    else if (c && c.length > 1){ const x = c.find(y => y.d && y.d === d); if (x) g = x.g; }
+    if (g == null && d){ const e = perDescr.get(d); if (e && e.length === 1) g = e[0]; }
+    if (g != null && g !== 3) gradi[api] = g;
+  }
+  return gradi;
+}
+// Dopo ogni lettura: gli obiettivi Steam dei giochi in comune prendono i gradi. Se meno di
+// metà trova il suo trofeo (elenchi diversi, lingue diverse), restano senza grado.
+function gradiSteamDaPSN(fonti){
+  const gem = gemelliServizi(fonti.filter(f => f.servizio === 'psn' && f.obiettivi && f.obiettivi.elenco));
+  for (const f of fonti){
+    const o = f.obiettivi;
+    if (f.servizio !== 'steam' || !o || !o.totale) continue;
+    delete o.tipi; delete o.tipiTot; delete o.senzaGrado;
+    if (!Array.isArray(o.nomi) || !o.nomi.length) continue;
+    let meglio = null, gradi = null;
+    for (const ps of gem(f)){
+      const g = gradiDaElenco(o.nomi, ps.obiettivi.elenco);
+      if (!gradi || Object.keys(g).length > Object.keys(gradi).length){ gradi = g; meglio = ps; }
+    }
+    if (!gradi || Object.keys(gradi).length < o.nomi.length / 2) continue;
+    const presi = new Set((o.presi || []).map(x => x[0]));
+    const tipi = [0, 0, 0, 0], tipiTot = [0, 0, 0, 0];
+    let senzaP = 0, senzaT = 0;
+    for (const [api] of o.nomi){
+      const g = gradi[api];
+      if (g == null){ senzaT++; if (presi.has(api)) senzaP++; continue; }
+      tipiTot[g]++; if (presi.has(api)) tipi[g]++;
+    }
+    if (meglio.obiettivi.elenco.some(x => x[2] === 3)){ tipiTot[3] = 1; tipi[3] = presi.size >= o.totale ? 1 : 0; }
+    o.tipi = tipi; o.tipiTot = tipiTot;
+    if (senzaT) o.senzaGrado = [senzaP, senzaT];
+  }
+}
+
 // ── il collegamento fonte → gioco ──
-const normTitolo = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+const normTitoloCalc = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
   .replace(/[™®©]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
-// Tutti i giochi che il gruppo conosce (liste di tutti, recensioni, serate), per titolo,
-// per slug RAWG e per Q di Wikidata. Costa poco: si rifà ogni volta e non invecchia mai.
+// Lo stesso titolo torna migliaia di volte a ogni disegno: si normalizza una volta sola.
+const titoliNorm = new Map();
+function normTitolo(s){
+  const k = String(s || '');
+  let t = titoliNorm.get(k);
+  if (t === undefined){ t = normTitoloCalc(k); if (titoliNorm.size > 20000) titoliNorm.clear(); titoliNorm.set(k, t); }
+  return t;
+}
+/* Tutti i giochi che il gruppo conosce (liste di tutti, recensioni, serate), per titolo,
+   per slug RAWG e per Q di Wikidata. Ogni scheda lo chiede, e rifarlo per ognuna bloccava la
+   pagina per secondi con un gruppo grande: vale per il disegno in corso (si butta appena
+   finito) e solo finché liste, recensioni e serate non cambiano di numero. */
+let indiceCache = null;
+const firmaGiochi = () => S.modo + '|' + S.profili.map(p => (p[CHIAVI_MODO.giochi.lista] || []).length).join(',')
+  + '|' + S.recensioni.length + '|' + S.storico.length;
+function dimenticaIndiceGiochi(){ indiceCache = null; }
 function indiceGiochiNoti(){
+  const firma = firmaGiochi();
+  if (indiceCache && indiceCache.firma === firma) return indiceCache.ind;
+  const ind = indiceGiochiCalc();
+  indiceCache = {firma, ind};
+  setTimeout(() => { if (indiceCache && indiceCache.ind === ind) indiceCache = null; }, 0);
+  return ind;
+}
+function indiceGiochiCalc(){
   const ind = {perTitolo:new Map(), perSlug:new Map(), perQ:new Map(), titolo:new Map()};
   const metti = (id, titolo, slug, q) => {
     if (id == null) return;
@@ -3004,20 +3197,22 @@ function giocoDellaFonte(f, ind){
 const nPresi = o => !o ? 0 : Array.isArray(o.presi) ? o.presi.length : (o.nPresi || 0);
 // ── Le coppe dei trofei: i disegni delle leghe del Training Monitor System ──
 // Bronzo, argento e oro come sono; il platino è la coppa che in TMS si chiama Diamante.
-// Steam non distingue gli obiettivi per grado: vanno con la coppa d'oro, e il 100% col diamante.
+// Steam non distingue gli obiettivi per grado: vanno con la coppa d'oro, e il 100% col diamante,
+// tranne quelli che prendono il grado da un trofeo PlayStation uguale (gradiSteamDaPSN).
 const COPPE = {bronzo:'data:image/webp;base64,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',
   argento:'data:image/webp;base64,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',
   oro:'data:image/webp;base64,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',
   platino:'data:image/webp;base64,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'};
 const coppa = (k, tit) => `<img class="coppa-t" src="${COPPE[k]}" alt="${esc(tit)}" title="${esc(tit)}" draggable="false">`;
-// I trofei di una fonte, con le coppe: per grado quando il servizio li distingue (PlayStation),
-// altrimenti in tutto.
+// I trofei di una fonte, con le coppe: per grado quando il servizio li distingue (PlayStation, o
+// Steam coi gradi presi da PlayStation), altrimenti in tutto.
 function trofeiHTML(o){
   if (!o || !o.totale) return '';
   if (Array.isArray(o.tipi)){
-    const T = o.tipiTot || [];
+    const T = o.tipiTot || [], sg = o.senzaGrado;
     return '<span class="trofei-c">' + ['bronzo', 'argento', 'oro', 'platino'].map((k, i) => [k, o.tipi[i] || 0, T[i] || 0])
-      .filter(([, n, t]) => n || t).map(([k, n, t]) => `<span>${coppa(k, k)}${n}${t ? '/' + t : ''}</span>`).join('') + '</span>';
+      .filter(([, n, t]) => n || t).map(([k, n, t]) => `<span>${coppa(k, k)}${n}${t ? '/' + t : ''}</span>`).join('')
+      + (sg ? `<span class="trofei-sg" title="Obiettivi Steam senza un trofeo uguale su PlayStation">+${sg[0]}/${sg[1]}</span>` : '') + '</span>';
   }
   const n = nPresi(o), completo = o.platino || n >= o.totale;
   return `<span class="trofei-c"><span>${coppa(completo ? 'platino' : 'oro', completo ? 'completato al 100%' : 'obiettivi')}${n}/${o.totale}</span></span>`;
@@ -3047,9 +3242,9 @@ function copertinaApp(id){
 }
 // Un'immagine con i suoi ripieghi: se una copertina manca, prova la successiva.
 function imgCopertina(urls, titolo, seme, cls){
-  const lista = [...new Set(urls.filter(Boolean))];
+  const lista = [...new Set(urls.filter(Boolean).flatMap(u => [leggera(u, 420), u]))];
   const seg = segnapostoSVG(titolo, seme);
-  return `<img class="${cls}" loading="lazy" alt="" src="${esc(lista[0] || seg)}" data-alt="${esc(lista.slice(1).join(' '))}" data-seg="${esc(seg)}" onerror="altraCopertina(this)">`;
+  return `<img class="${cls}" loading="lazy" decoding="async" alt="" src="${esc(lista[0] || seg)}" data-alt="${esc(lista.slice(1).join(' '))}" data-seg="${esc(seg)}" onerror="altraCopertina(this)">`;
 }
 function altraCopertina(img){
   const resto = (img.dataset.alt || '').split(' ').filter(Boolean);
@@ -3058,11 +3253,24 @@ function altraCopertina(img){
 }
 // Le fonti di una persona per un gioco, e il loro riassunto: ore sommate, ultima partita
 // più recente, gli obiettivi del servizio dove si è più avanti.
+// Le fonti di una libreria divise per gioco: una passata sola per indice, non una per scheda.
+const fontiPerIndice = new WeakMap();
+function fontiDelGioco(lib, ind, id){
+  let perLib = fontiPerIndice.get(ind);
+  if (!perLib){ perLib = new WeakMap(); fontiPerIndice.set(ind, perLib); }
+  let m = perLib.get(lib);
+  if (!m){
+    m = new Map();
+    for (const f of lib.fonti){ const g = giocoDellaFonte(f, ind); if (g == null) continue; if (!m.has(g)) m.set(g, []); m.get(g).push(f); }
+    perLib.set(lib, m);
+  }
+  return m.get(id) || [];
+}
 function riepilogoServizi(slug, id, ind){
   const lib = S.librerie.get(slug);
   if (!lib || id == null) return null;
   ind = ind || indiceGiochiNoti();
-  const ff = lib.fonti.filter(f => giocoDellaFonte(f, ind) === id);
+  const ff = fontiDelGioco(lib, ind, id);
   if (!ff.length) return null;
   let obiettivi = null;
   for (const f of ff){
@@ -3120,7 +3328,6 @@ async function disegnaServiziGioco(){
           quando ? `ultima lettura ${esc(quando)}, ${st.giochi || 0} giochi` : 'mai letto'}</div>
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px">
           <button class="bottone piccolo" id="sv-steam-sinc">🔄 Leggi da Steam</button>
-          <button class="bottone piccolo secondario" id="sv-steam-lib">📚 La mia libreria</button>
           <button class="testo-link pericolo" id="sv-steam-togli">scollega</button>
         </div>` : `
         <div style="display:flex; gap:10px">
@@ -3131,9 +3338,6 @@ async function disegnaServiziGioco(){
           Serve anche una chiave Steam (qui sopra, del gruppo, o fra le tue).</div>`}
     </div>
     ${await campoPSN(lib)}
-    ${lib.fonti.some(f => f.servizio !== 'manuale') ? `<div class="campo"><button class="bottone piccolo secondario" id="sv-menu">🧭 Sistema i giochi letti</button>
-      <div class="aiuto">Confronta i giochi letti con la tua storia e ti propone cosa registrare. Si apre da solo quando
-        arrivano giochi nuovi: i servizi collegati si rileggono a ogni apertura dell'app.</div></div>` : ''}
     ${(st.steamid || (lib.psn || {}).accountId) ? `<div class="campo">
       <label class="campo-check"><input type="checkbox" id="sv-escl-provati"${(lib.escludi || {}).provati ? ' checked' : ''}>
         <span>Non propormi mai i giochi provati appena (meno di un'ora)</span></label>
@@ -3159,9 +3363,9 @@ async function disegnaServiziGioco(){
       const r = await sincronizzaSteam(lib);
       toast(`Steam: ${r.giochi} giochi letti${r.obiettivi ? `, obiettivi di ${r.obiettivi}` : ''} 🎮`);
       if (inGiochi()){ disegnaCatalogo(); disegnaRecensioni(); }
-      await forseMenuLetti();
+      await forseMenuLetti({tutti:true});
     } catch(e){ guastoServizio(e); }
-    disegnaServiziGioco();
+    disegnaServiziGioco(); disegnaStatoServizi();
   };
   if ($('#sv-steam-lib')) $('#sv-steam-lib').onclick = () => modaleLibreria();
   if ($('#sv-steam-togli')) $('#sv-steam-togli').onclick = async () => {
@@ -3198,7 +3402,6 @@ async function campoPSN(lib){
     <div class="aiuto">Collegata${nome} · ${quando ? `ultima lettura ${esc(quando)}, ${ps.giochi || 0} giochi` : 'mai letta'}</div>
     <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px">
       <button class="bottone piccolo" id="sv-psn-sinc">🔄 Leggi da PlayStation</button>
-      <button class="bottone piccolo secondario" id="sv-psn-lib">📚 La mia libreria</button>
       <button class="testo-link pericolo" id="sv-psn-togli">scollega</button>
     </div></div>`;
   return `<div class="campo"><label>PlayStation</label>
@@ -3242,9 +3445,9 @@ function agganciaPSN(lib, occupa){
       const r = await sincronizzaPSN(lib);
       toast(`PlayStation: ${r.giochi} giochi giocati, ${r.trofei} raccolte di trofei 🎮`);
       ridisegna();
-      await forseMenuLetti();
+      await forseMenuLetti({tutti:true});
     } catch(e){ guastoServizio(e); }
-    disegnaServiziGioco();
+    disegnaServiziGioco(); disegnaStatoServizi();
   };
   if ($('#sv-psn-lib')) $('#sv-psn-lib').onclick = () => modaleLibreria();
   if ($('#sv-psn-togli')) $('#sv-psn-togli').onclick = async () => {
@@ -3410,7 +3613,7 @@ const casoLetto = k => CASI_LETTI.find(c => c.k === k);
 // I casi in cui un gioco entra ora nella tua storia: sono loro ad aprire il menu da soli.
 // «Finiti» si sistema da sé (il servizio ha già risposto), «fermi» aspetta nel menu.
 const CASI_NUOVI = new Set(['incerti', 'inLista', 'noti', 'nuovi', 'provati', 'mai']);
-// Quelli che si possono spegnere per sempre (⚙ Impostazioni → Servizi di gioco).
+// Quelli che si possono spegnere per sempre (🗂 Raccolta → collegamenti e opzioni).
 const CASI_ESCLUDIBILI = ['provati', 'mai'];
 const casiEsclusi = lib => new Set(CASI_ESCLUDIBILI.filter(k => (lib.escludi || {})[k]));
 
@@ -3497,11 +3700,21 @@ async function finitiAutomatici(lib){
   return gruppi;
 }
 const modaleAperta = () => !$('#modale-fondo').hidden;
-// Dopo una lettura: i finiti si segnano da soli; se ci sono giochi nuovi, il menu (nei
-// videogiochi, dove vive la storia dei giochi). Sopra un'altra finestra non si apre: avvisa.
-async function forseMenuLetti(){
+// Quanti giochi aspettano una decisione nel menu (senza i casi spenti e quelli già decisi).
+const contaInSospeso = lib => Object.values(casiDaSistemare(lib)).reduce((n, gs) => n + gs.length, 0);
+// Il conto resta scritto nella libreria: fuori dai Videogiochi la storia dei giochi non è
+// caricata, e l'avviso all'apertura deve poter dire lo stesso che c'è qualcosa da sistemare.
+async function ricordaInSospeso(lib, n){
+  if (lib.inSospeso === n) return;
+  lib.inSospeso = n;
+  await salvaMiaLibreria(lib);
+}
+/* Dopo una lettura: i finiti si segnano da soli, poi il menu. Con `tutti` lo propone se c'è
+   qualcosa da sistemare (all'apertura dell'app e dopo «Leggi ora»); senza, solo per giochi
+   nuovi mai mostrati (entrando nei Videogiochi). Sopra un'altra finestra avvisa e basta. */
+async function forseMenuLetti(opz = {}){
   if (!inGiochi()){
-    toast('Giochi letti: apri i 🎮 Videogiochi per sistemarli (📚 La mia libreria → 🧭 Sistema)');
+    toast('Giochi letti: apri i 🎮 Videogiochi per sistemarli (🗂 Raccolta → 🧭 Sistema)');
     return;
   }
   const lib = await miaLibreria();
@@ -3511,9 +3724,20 @@ async function forseMenuLetti(){
       : `${fatti.length} giochi finiti: 100% o platino 🏆 (ora sono da recensire)`);
     ridisegnaDopoMenu();
   }
-  if (!novitaLetti(lib)) return;
-  if (modaleAperta()) toast('Ci sono giochi nuovi dai servizi: 🧭 Sistema i giochi letti, in 📚 La mia libreria');
+  const n = contaInSospeso(lib);
+  await ricordaInSospeso(lib, n);
+  disegnaStatoServizi();
+  if (!n || !(opz.tutti || novitaLetti(lib))) return;
+  if (modaleAperta()) toast(`🎮 ${n === 1 ? 'Un gioco da sistemare' : n + ' giochi da sistemare'}: 🗂 Raccolta → 🧭 Sistema i giochi letti`);
   else menuGiochiLetti();
+}
+// Un avviso che resta finché il lavoro non è finito (la lettura dei servizi).
+function avvisoFisso(testo){
+  const t = document.createElement('div');
+  t.className = 'toast fisso';
+  t.innerHTML = `<span class="spin-mini"></span><span>${esc(testo)}</span>`;
+  $('#toasts').appendChild(t);
+  return {chiudi(){ t.style.transition = 'opacity .3s'; t.style.opacity = '0'; setTimeout(() => t.remove(), 320); }};
 }
 
 /* ── La lettura automatica ──
@@ -3524,30 +3748,50 @@ async function forseMenuLetti(){
 let letturaAuto = null;
 // 0 = mai avviato, 1 = provato appena, 2 = giocato
 const livelloFonte = f => ((f.ore || 0) >= SOGLIA_PROVATO || nPresi(f.obiettivi) > 0) ? 2 : (f.ore || 0) > 0 ? 1 : 0;
-function letturaAutomatica(){
+const tracciaFonte = f => (f.ore || 0) + '|' + nPresi(f.obiettivi);
+// `manuale`: chiesta col tasto «Leggi ora» (gli errori si dicono tutti, anche il servizio giù).
+function letturaAutomatica(opz = {}){
   if (letturaAuto || S.demo || !S.me || !(window.mvnFS && window.mvnFS.leggiWeb)) return letturaAuto;
   letturaAuto = (async () => {
     const lib = await miaLibreria();
     const lavori = [];
-    if ((lib.steam || {}).steamid && chiaveAPI('steamKey')) lavori.push(['Steam', sincronizzaSteam]);
+    if ((lib.steam || {}).steamid){
+      if (chiaveAPI('steamKey')) lavori.push(['Steam', sincronizzaSteam]);
+      else if (opz.manuale) guastoServizio(new Error('nokey-steam'));
+    }
     if ((lib.psn || {}).accountId && psnPronto() && ((await window.mvnFS.psnStato(S.me).catch(() => null)) || {}).collegato)
       lavori.push(['PlayStation', sincronizzaPSN]);
-    if (!lavori.length) return;
-    const prima = new Map(lib.fonti.map(f => [f.servizio + ':' + f.id, livelloFonte(f)]));
-    let letti = 0;
-    for (const [nome, leggi] of lavori){
-      try { await leggi(lib); letti++; }
-      catch(e){
-        if (codiceServizio(e)[0] === 'RETE-02') console.warn('lettura automatica:', nome, e.message);
-        else guastoServizio(e);
-      }
+    if (!lavori.length){
+      if (inGiochi()) await forseMenuLetti({tutti:true});
+      else if (lib.inSospeso) avvisoGiochiNuovi([], lib.inSospeso);
+      return;
     }
+    const nomi = lavori.map(l => l[0]).join(' e ');
+    const prima = new Map(lib.fonti.map(f => [f.servizio + ':' + f.id, {l:livelloFonte(f), t:tracciaFonte(f)}]));
+    S.letturaGiochi = nomi;
+    disegnaStatoServizi();
+    const avviso = avvisoFisso(`🎮 Controllo ${nomi}…`);
+    const letti = [];
+    try {
+      for (const [nome, leggi] of lavori){
+        try { await leggi(lib); letti.push(nome); }
+        catch(e){
+          if (codiceServizio(e)[0] === 'RETE-02' && !opz.manuale) console.warn('lettura automatica:', nome, e.message);
+          else guastoServizio(e);
+        }
+      }
+    } finally { avviso.chiudi(); S.letturaGiochi = null; }
+    if (letti.length){
+      const n = lib.fonti.filter(f => { const p = prima.get(f.servizio + ':' + f.id); return !p || p.t !== tracciaFonte(f); }).length;
+      toast(`🎮 ${letti.join(' e ')}: ${n ? (n === 1 ? 'un gioco aggiornato' : n + ' giochi aggiornati') : 'nessuna novità'}`);
+    }
+    disegnaStatoServizi();
     // il pannello, se è aperto, mostra l'ora della lettura (ma non sotto le dita di chi sta scrivendo)
     if (![...$$('#imp-servizi-gioco input[type=text], #imp-servizi-gioco input[type=password]')].some(i => i.value))
       disegnaServiziGioco().catch(() => {});
     if (inGiochi()){
-      if (letti){ disegnaCatalogo(); disegnaRecensioni(); }
-      await forseMenuLetti();
+      if (letti.length){ disegnaCatalogo(); disegnaRecensioni(); }
+      await forseMenuLetti({tutti:true});
       return;
     }
     // fuori dai giochi la loro storia non è caricata: si guarda solo se è arrivato un gioco
@@ -3556,22 +3800,24 @@ function letturaAutomatica(){
     const nuove = lib.fonti.filter(f => {
       if (f.servizio === 'manuale' || f.collegato === 'no') return false;
       const l = livelloFonte(f), p = prima.get(f.servizio + ':' + f.id);
-      if (p != null && p >= l) return false;
+      if (p && p.l >= l) return false;
       return !(l === 0 && esclusi.has('mai')) && !(l === 1 && esclusi.has('provati'));
     });
-    if (nuove.length) avvisoGiochiNuovi(nuove);
+    if (nuove.length || lib.inSospeso) avvisoGiochiNuovi(nuove, lib.inSospeso || 0);
   })().catch(e => console.warn('lettura automatica:', e)).finally(() => { letturaAuto = null; });
   return letturaAuto;
 }
-function avvisoGiochiNuovi(nuove){
+function avvisoGiochiNuovi(nuove, sospesi = 0){
   const da = [...new Set(nuove.map(f => NOMI_SERVIZI[f.servizio] || f.servizio))].join(' e ');
-  const testo = nuove.length === 1 ? `C'è un gioco nuovo da ${da}.` : `Ci sono ${nuove.length} giochi nuovi da ${da}.`;
+  const testo = nuove.length ? (nuove.length === 1 ? `C'è un gioco nuovo da ${da}.` : `Ci sono ${nuove.length} giochi nuovi da ${da}.`)
+    : (sospesi === 1 ? 'C\'è un gioco da sistemare.' : `Ci sono ${sospesi} giochi da sistemare.`);
+  const uno = (nuove.length || sospesi) === 1;
   if (modaleAperta()) return toast(testo + ' Li trovi nei 🎮 Videogiochi.');
-  apriModale(`<h3>🎮 Giochi nuovi</h3>
-    <p class="aiuto-p">${esc(testo)} ${nuove.length === 1 ? 'Lo sistemi' : 'Li sistemi'} adesso? Si passa ai Videogiochi.</p>
+  apriModale(`<h3>🎮 ${nuove.length ? 'Giochi nuovi' : 'Giochi da sistemare'}</h3>
+    <p class="aiuto-p">${esc(testo)} ${uno ? 'Lo sistemi' : 'Li sistemi'} adesso? Si passa ai Videogiochi.</p>
     <div class="m-azioni">
       <button class="bottone piccolo secondario" id="gn-dopo">Più tardi</button>
-      <button class="bottone piccolo" id="gn-via">${nuove.length === 1 ? 'Sistemalo ora' : 'Sistemali ora'}</button>
+      <button class="bottone piccolo" id="gn-via">${uno ? 'Sistemalo ora' : 'Sistemali ora'}</button>
     </div>`);
   $('#gn-dopo').onclick = chiudiModale;
   $('#gn-via').onclick = () => { chiudiModale(); menuGiochiLetti(); };
@@ -3704,7 +3950,7 @@ async function menuGiochiLetti(){
       <div class="m-azioni" style="flex-wrap:wrap; gap:8px">
         <button class="bottone piccolo secondario" id="mg-salta">Salta</button>
         ${c.k === 'incerti' ? '' : '<button class="testo-link" id="mg-ignora">ignora i selezionati</button>'}
-        ${CASI_ESCLUDIBILI.includes(c.k) ? '<button class="testo-link" id="mg-mai-piu" title="Si riattiva in ⚙ Impostazioni → Servizi di gioco">non propormeli mai più</button>' : ''}
+        ${CASI_ESCLUDIBILI.includes(c.k) ? '<button class="testo-link" id="mg-mai-piu" title="Si riattiva in 🗂 Raccolta → collegamenti e opzioni">non propormeli mai più</button>' : ''}
         <span style="flex:1"></span>
         ${c.k === 'incerti' ? '' : `<button class="bottone piccolo secondario" id="mg-tutto">${esc(c.azione)} a tutti (${gruppi.length})</button>`}
         <button class="bottone piccolo" id="mg-sel">${esc(c.azione)}${c.k === 'incerti' ? '' : ' ai selezionati'}</button>
@@ -3717,7 +3963,7 @@ async function menuGiochiLetti(){
     if ($('#mg-mai-piu')) $('#mg-mai-piu').onclick = async () => {
       lib.escludi = {...(lib.escludi || {}), [c.k]: true};
       await salvaMiaLibreria(lib);
-      toast(`«${c.tit}»: non te li propongo più. Si riattiva in ⚙ Impostazioni → Servizi di gioco`);
+      toast(`«${c.tit}»: non te li propongo più. Si riattiva in 🗂 Raccolta → collegamenti e opzioni`);
       vai(prossimo(passo));
     };
     if ($('#mg-tutti')) $('#mg-tutti').onclick = () => { gruppi.forEach(g => spunte.add(g.chiave)); mostra(); };
@@ -3847,7 +4093,7 @@ async function menuGiochiLetti(){
     const qualcosa = giro.storico.length || giro.aggiunti.length || giro.tolti.length || giro.collegamenti.length || giro.decisioni.length;
     apriModale(`<h3>🧭 Fatto</h3>
       <p class="aiuto-p">${fatto.length ? esc(fatto.join(', ')) + '.' : 'Niente di registrato.'}</p>
-      ${k.finito + k.corso ? `<p class="aiuto">I giochi registrati sono fra i da recensire, nella pagina Recensioni: basta anche solo il voto.</p>` : ''}
+      ${k.finito + k.corso ? `<p class="aiuto">I giochi registrati sono in 🗂 Raccolta → Da recensire: basta anche solo il voto.</p>` : ''}
       <p class="aiuto">Ore e trofei continuano ad aggiornarsi a ogni lettura, anche sui giochi finiti.</p>
       <div class="m-azioni">
         ${qualcosa ? '<button class="testo-link pericolo" id="mg-annulla">annulla quello che ho fatto ora</button><span style="flex:1"></span>' : ''}
@@ -3881,6 +4127,8 @@ async function menuGiochiLetti(){
 function ridisegnaDopoMenu(){
   if (!inGiochi()) return;
   disegnaCatalogo(); disegnaFiltri(); disegnaSala(); disegnaRecensioni(); disegnaArchivio();
+  const lib = S.librerie.get(S.me);
+  if (lib) ricordaInSospeso(lib, contaInSospeso(lib)).then(disegnaStatoServizi).catch(() => {});
 }
 // Toglie dallo storico tutte le partite che il menu ha registrato dai servizi (solo le mie,
 // solo quelle personali) e azzera le decisioni, così il menu le ripropone.
@@ -3910,6 +4158,30 @@ async function urlImmagine(voce, tipo){ // tipo: 'locandina' | 'sfondo' → semp
   return null;
 }
 
+/* Le copertine delle schede: la versione ridotta, non l'originale. RAWG dà a piena
+   risoluzione (1920×1080, ~400 KB) un'immagine che in scheda è larga 180 px: decodificarne
+   centinaia bloccava lo scorrimento e le copertine arrivavano a pezzi. RAWG ridimensiona a
+   200/420/640/1280 px di larghezza, TMDB a w92…w780. Se la ridotta manca, torna l'originale. */
+function leggera(u, largh = 640){
+  if (!u || typeof u !== 'string') return u;
+  if (u.includes('media.rawg.io/media/') && !/\/media\/(resize|crop)\//.test(u)){
+    const w = largh > 640 ? 1280 : largh > 420 ? 640 : largh > 200 ? 420 : 200;
+    return u.replace('/media/', `/media/resize/${w}/-/`);
+  }
+  const m = u.match(/image\.tmdb\.org\/t\/p\/(w\d+|original)\//);
+  if (m){
+    const w = largh > 500 ? 'w780' : largh > 342 ? 'w500' : largh > 185 ? 'w342' : largh > 92 ? 'w185' : 'w92';
+    return u.replace(m[0], `image.tmdb.org/t/p/${w}/`);
+  }
+  return u;
+}
+function mettiImmagine(img, u, largh = 640){
+  if (!img || !u) return;
+  const l = leggera(u, largh);
+  img.decoding = 'async';
+  img.onerror = l !== u ? () => { img.onerror = null; img.src = u; } : null;
+  img.src = l;
+}
 // Mostra la locandina in un contenitore che ha <img hidden> + .segnaposto: l'immagine va
 // resa visibile E il segnaposto rimosso (nel DOM sta dopo l'img, quindi la coprirebbe).
 function mostraLocandina(box, film){
@@ -3917,7 +4189,7 @@ function mostraLocandina(box, film){
   const img = box.querySelector('img');
   urlImmagine(film, 'locandina').then(u => {
     if (!u || !img || !img.isConnected) return;
-    img.src = u; img.hidden = false;
+    mettiImmagine(img, u); img.hidden = false;
     const seg = box.querySelector('.segnaposto');
     if (seg) seg.remove();
   });
@@ -4894,13 +5166,18 @@ function disegnaConsigli(){
       ? `Costruito su <b>${prof.n}</b> ${prof.n===1?'recensione':'recensioni'} — le più recenti pesano di più.
          ${senzaKw ? `<button class="testo-link" id="cg-arricchisci">recupera i temi di ${senzaKw} recensioni</button>` : ''}
          ${S.cgQuando ? `<span style="color:var(--dim2)"> · generati alle ${S.cgQuando.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}</span>` : ''}`
-      : 'Nessuna recensione: scrivine qualcuna e qui compariranno i consigli.';
+      : '';
     const b = $('#cg-arricchisci');
     if (b) b.onclick = async () => { b.disabled = true; await arricchisciKeyword(); await generaConsigli(); };
   }
+  const barra = $('#cg-barra'); if (barra) barra.hidden = prof.n < 3;
   if (prof.n < 3){
+    const n = daRecensire().length;
     g.innerHTML = `<div class="rec-vuoto">Servono almeno <b>3 recensioni</b> per capire i tuoi gusti.<br>
-      Ne hai ${prof.n}: scrivine ancora ${3-prof.n} e torna qui.</div>`;
+      Ne hai ${prof.n}: scrivine ancora ${3-prof.n} e torna qui. Basta anche solo il voto.
+      ${n ? `<br><button class="bottone piccolo" id="cg-vai-rec" style="margin-top:12px">🗂 ${n === 1 ? 'Hai un titolo' : 'Hai ' + n + ' titoli'} da recensire</button>` : ''}</div>`;
+    const b = $('#cg-vai-rec');
+    if (b) b.onclick = () => { S.racVista = 'dafare'; document.querySelector('.tab[data-vista="recensioni"]').click(); };
     return;
   }
   // il pool già scaricato resta a schermo mentre cerco: niente sfarfallio a ogni tasto
@@ -4917,7 +5194,7 @@ function disegnaConsigli(){
   g.innerHTML = S.cgLista.map((x,i) => {
     const f = x.film;
     return `<div class="rec-card cg-card" data-i="${i}">
-      <div class="rec-poster"><img hidden alt=""><div class="segnaposto" style="background:url('${segnapostoSVG(f.titolo, f.tmdbId)}') center/cover"></div>
+      <div class="rec-poster"><img hidden loading="lazy" decoding="async" alt=""><div class="segnaposto" style="background:url('${segnapostoSVG(f.titolo, f.tmdbId)}') center/cover"></div>
         <div class="cg-fascia ${x.fascia.cl}">${x.fascia.txt}</div>
         <button class="cg-piu" data-piu="${i}" title="Aggiungi alla tua lista">＋</button></div>
       <div class="corpo"><h5>${esc(f.titolo)}</h5>
@@ -5079,7 +5356,7 @@ const ERRORI = {
   'SERV-03': {cosa:'I servizi di gioco si leggono solo dall\'app installata.',
               rimedio:'Apri Movienaitor sul PC, non la pagina nel browser.'},
   'SERV-04': {cosa:'Il codice PlayStation non vale più.',
-              rimedio:'Accedi a playstation.com, riapri la pagina di Sony col codice npsso e incollalo di nuovo in ⚙ Impostazioni.'},
+              rimedio:'Accedi a playstation.com, riapri la pagina di Sony col codice npsso e incollalo di nuovo in 🗂 Raccolta → collegamenti e opzioni (Videogiochi).'},
   'SERV-05': {cosa:'Questo PC non può custodire la chiave PlayStation.',
               rimedio:'Serve il portachiavi del sistema: su Windows c\'è sempre, su Linux va attivato (GNOME Keyring o KWallet).'},
 
@@ -5709,7 +5986,7 @@ function disegnaArchivio(){
     // chi lo vuole (evidenzio le persone selezionate)
     const chiTxt = e.chi.map(s => sel.has(s) ? `<b style="color:var(--oro2)">${esc(nomeDi(s))}</b>` : esc(nomeDi(s))).join(', ');
     return `<div class="arch-riga${pronto ? ' pronto' : ''}" data-arch="${v.tmdbId}">
-      <img class="arch-thumb" src="${segnapostoSVG(v.titolo, v.tmdbId)}" alt="">
+      <img class="arch-thumb" loading="lazy" decoding="async" src="${segnapostoSVG(v.titolo, v.tmdbId)}" alt="">
       <div class="arch-info">
         <h5>${esc(v.titolo)}</h5>
         <div class="arch-meta">${esc(v.anno || '')} · ${fmtMin(v.durata)}${v.collezioneNome ? ' · 🎞 '+esc(v.collezioneNome) : ''}</div>
@@ -5724,7 +6001,7 @@ function disegnaArchivio(){
     const id = parseInt(el.dataset.arch, 10);
     const v = mappa.get(id).film;
     const img = el.querySelector('.arch-thumb');
-    urlImmagine(v, 'locandina').then(u => { if (u) img.src = u; });
+    urlImmagine(v, 'locandina').then(u => { if (u) mettiImmagine(img, u, 200); });
     img.onclick = () => modaleScheda({ film: v, prop: null });
     // disponibilità streaming (TMDB), evidenziando i servizi del gruppo — lazy + cache
     providersFilm(v.tmdbId).then(sv => { const box = el.querySelector('.arch-strm');
@@ -5792,10 +6069,13 @@ function recensioniFiltrate(slug){
     ultimaVisione: (a,b) => String(a.ultimaVisione||'').localeCompare(String(b.ultimaVisione||'')),
     votoPersonale: (a,b) => (a.votoPersonale||0) - (b.votoPersonale||0),
     titolo:        (a,b) => String((a.meta||{}).titolo||'').localeCompare(String((b.meta||{}).titolo||'')),
-    anno:          (a,b) => (parseInt((a.meta||{}).anno,10)||0) - (parseInt((b.meta||{}).anno,10)||0)
+    anno:          (a,b) => (parseInt((a.meta||{}).anno,10)||0) - (parseInt((b.meta||{}).anno,10)||0),
+    completamento: (a,b) => (pct.get(a) ?? -1) - (pct.get(b) ?? -1)
   }[f.ordina] || (()=>0);
+  const pct = f.ordina === 'completamento' ? new Map(out.map(r => [r, pctCompletamento(r)])) : null;
   out.sort((a,b) => cmp(a,b) || String((a.meta||{}).titolo||'').localeCompare(String((b.meta||{}).titolo||'')));
   if (f.dir === 'desc') out.reverse();
+  if (pct) out = [...out.filter(r => pct.get(r) != null), ...out.filter(r => pct.get(r) == null)];
   // le recensioni "in corso" restano sempre in cima, qualunque sia l'ordinamento
   out = [...out.filter(r => r.inCorso), ...out.filter(r => !r.inCorso)];
   return out;
@@ -5809,8 +6089,150 @@ function filmVistiNonRecensiti(){
   return [...visti.entries()].map(([tmdbId, titolo]) => ({tmdbId, titolo}));
 }
 
+/* ── La barra dei servizi di gioco, in cima alla Raccolta dei Videogiochi ──
+   Com'è andata l'ultima lettura, quanti giochi aspettano il menu, e i comandi. I collegamenti
+   (e le opzioni del menu) si aprono sotto, quando servono. */
+function quandoBreve(iso){
+  if (!iso) return '';
+  const d = new Date(iso), oggi = new Date(), ieri = new Date(Date.now() - 864e5);
+  const ora = d.toLocaleTimeString('it-IT', {hour:'2-digit', minute:'2-digit'});
+  if (d.toDateString() === oggi.toDateString()) return 'oggi alle ' + ora;
+  if (d.toDateString() === ieri.toDateString()) return 'ieri alle ' + ora;
+  return 'il ' + d.toLocaleDateString('it-IT', {day:'numeric', month:'short'});
+}
+function disegnaStatoServizi(){
+  const box = $('#rac-servizi'); if (!box) return;
+  const vis = inGiochi() && !!S.me;
+  box.hidden = !vis; if (!vis) return;
+  const lib = S.librerie.get(S.me) || libreriaVuota(), st = lib.steam || {}, ps = lib.psn || {};
+  const voci = [st.steamid && ['Steam', 'letto', st.sincronizzato], ps.accountId && ['PlayStation', 'letta', ps.sincronizzato]].filter(Boolean);
+  const n = lib.inSospeso || 0, leggendo = S.letturaGiochi;
+  const qui = !!(window.mvnFS && window.mvnFS.leggiWeb);
+  $('#rs-riga').innerHTML = voci.length ? `
+    <div class="rs-stato">${leggendo ? `<span class="spin-mini"></span> Controllo ${esc(leggendo)}…`
+      : voci.map(([nome, g, t]) => `<span><b>${nome}</b> ${t ? g + ' ' + quandoBreve(t) : 'mai ' + g}</span>`).join('')}</div>
+    <div class="rs-azioni">
+      <button class="bottone piccolo${n ? '' : ' secondario'}" id="rs-sistema">🧭 Sistema i giochi letti${n ? ` <span class="rs-n">${n}</span>` : ''}</button>
+      <button class="bottone piccolo secondario" id="rs-leggi"${leggendo || !qui ? ' disabled' : ''} title="${qui ? 'Rilegge adesso i servizi collegati' : 'Si legge dall\'app installata sul PC'}">🔄 Leggi ora</button>
+      <button class="bottone piccolo secondario" id="rs-lib">📚 La mia libreria</button>
+      <button class="testo-link" id="rs-opz" aria-expanded="${!!S.racServizi}">${S.racServizi ? 'chiudi i collegamenti' : 'collegamenti e opzioni'}</button>
+    </div>`
+    : `<div class="rs-stato">🎮 Collega Steam o PlayStation: ore e trofei arrivano da soli, a ogni apertura dell'app.</div>
+    <div class="rs-azioni"><button class="bottone piccolo${S.racServizi ? ' secondario' : ''}" id="rs-opz" aria-expanded="${!!S.racServizi}">${S.racServizi ? 'Chiudi' : 'Collega un servizio'}</button></div>`;
+  $('#rs-pannello').hidden = !S.racServizi;
+  if (S.racServizi) disegnaServiziGioco().catch(() => {});
+  if ($('#rs-sistema')) $('#rs-sistema').onclick = () => menuGiochiLetti();
+  if ($('#rs-leggi')) $('#rs-leggi').onclick = () => letturaAutomatica({manuale:true});
+  if ($('#rs-lib')) $('#rs-lib').onclick = () => modaleLibreria();
+  $('#rs-opz').onclick = () => { S.racServizi = !S.racServizi; disegnaStatoServizi(); };
+}
+// Da fuori (le Impostazioni): Videogiochi → Raccolta, coi collegamenti aperti.
+async function apriServiziGioco(aperti){
+  if (!inGiochi()) await cambiaModo('giochi');
+  if (aperti) S.racServizi = true;
+  const t = document.querySelector('.tab[data-vista="recensioni"]'); if (t) t.click();
+  disegnaStatoServizi();
+}
+
+// I titoli da recensire, con quello che serve per mostrarli: la partita (o la visione) più
+// recente, il suo stato e la copertina.
+function daRecensire(){
+  const ids = new Set(filmVistiNonRecensiti().map(x => x.tmdbId));
+  const per = new Map();
+  for (const v of S.storico){
+    if (!ids.has(v.tmdbId) || !(v.partecipanti || []).includes(S.me)) continue;
+    const p = per.get(v.tmdbId);
+    if (!p || String(v.data || '') >= String(p.data || ''))
+      per.set(v.tmdbId, {tmdbId:v.tmdbId, titolo:v.titolo, data:v.data, stato:v.stato, posterUrl:v.posterUrl || (p && p.posterUrl) || null});
+  }
+  const out = [...per.values()];
+  for (const x of out) if (!x.posterUrl){
+    for (const pr of S.profili){ const v = listaDi(pr).find(y => y.tmdbId === x.tmdbId && y.posterUrl); if (v){ x.posterUrl = v.posterUrl; x.anno = v.anno; break; } }
+  }
+  return out.sort((a, b) => String(b.data || '').localeCompare(String(a.data || '')));
+}
+// Il platino sulla copertina: la coppa grande, che si vede da lontano.
+const platinoHTML = () => `<div class="rac-platino"><img src="${COPPE.platino}" alt=""><span>PLATINO</span></div>`;
+// I trofei di un titolo per la sua scheda, dai servizi di chi l'ha giocato.
+function trofeiScheda(slug, id){
+  if (!inGiochi()) return '';
+  const rs = riepilogoServizi(slug, id);
+  return rs && rs.obiettivi ? `<div class="rac-mini">${trofeiHTML(rs.obiettivi.fonte.obiettivi)}</div>` : '';
+}
+function disegnaDaRecensire(lista){
+  const box = $('#rac-dafare'); if (!box) return;
+  const barra = $('#rac-barra-dafare');
+  if (!lista.length){
+    barra.innerHTML = '';
+    box.innerHTML = `<div class="rec-vuoto">Niente da recensire: ${conStato() ? 'quello che finisci o hai in corso' : 'quello che vedi in Sala'} compare qui, finché non ne scrivi la recensione.</div>`;
+    return;
+  }
+  if (inGiochi() && S.racOrdina === 'completamento'){
+    const pct = new Map(lista.map(x => [x, pctCompletamento({autore:S.me, tmdbId:x.tmdbId})]));
+    lista = [...lista].sort((a, b) => (pct.get(b) ?? -1) - (pct.get(a) ?? -1));
+  }
+  barra.innerHTML = `<span>${conStato() ? 'Finiti o in corso, ancora senza recensione.' : (inSerie() ? 'Viste in Sala, ancora senza recensione.' : 'Visti in Sala, ancora senza recensione.')} Basta anche solo il voto.</span>
+    ${inGiochi() ? `<label class="rac-ord">Ordina <select id="rac-ordina"><option value="recenti">Più recenti</option><option value="completamento">Completamento</option></select></label>` : ''}
+    <button class="bottone piccolo secondario" id="rac-in-fila" title="Si apre il primo con «solo voto»; «Salva e prossimo» passa al successivo">⭐ Vota in fila, solo stelle</button>`;
+  const stato = x => conStato() ? (x.stato === 'corso' ? 'in corso' : 'finito') : (inSerie() ? 'vista' : 'visto');
+  box.innerHTML = lista.map(x => {
+    const pct = inGiochi() ? pctCompletamento({autore:S.me, tmdbId:x.tmdbId}) : null;
+    return `<div class="rec-card rac-card${pct === 100 ? ' platino' : ''}" data-id="${x.tmdbId}">
+      <div class="rec-poster"><img hidden loading="lazy" decoding="async" alt=""><div class="segnaposto" style="background:url('${segnapostoSVG(x.titolo || '', x.tmdbId)}') center/cover"></div>
+        ${pct === 100 ? platinoHTML() : badgeCompletamento(pct, {angolo:true})}</div>
+      <div class="corpo"><h5 title="${esc(x.titolo || '')}">${esc(x.titolo || '')}</h5>
+        <div class="sub">${stato(x)}${x.data ? (x.stato === 'corso' ? ' · ultima ' : ' il ') + esc(fmtGiorno(x.data)) : ''}</div>
+        ${trofeiScheda(S.me, x.tmdbId)}
+        <div class="rac-az">
+          <button class="bottone piccolo" data-az="testo">✍ Recensisci</button>
+          <button class="bottone piccolo secondario" data-az="voto" title="Solo il voto, senza testo">⭐</button>
+        </div></div>
+    </div>`;
+  }).join('');
+  box.querySelectorAll('.rac-card').forEach(el => {
+    const x = lista.find(y => String(y.tmdbId) === el.dataset.id);
+    mostraLocandina(el.querySelector('.rec-poster'), {tmdbId:x.tmdbId, titolo:x.titolo, posterUrl:x.posterUrl});
+    el.onclick = e => {
+      const b = e.target.closest('[data-az]');
+      avviaEditorDaTMDB(x.tmdbId, b && b.dataset.az === 'voto' ? {soloVoto:true} : {});
+    };
+  });
+  $('#rac-in-fila').onclick = () => avviaEditorDaTMDB(lista[0].tmdbId, {soloVoto:true});
+  const ro = $('#rac-ordina');
+  if (ro){ ro.value = S.racOrdina || 'recenti'; ro.onchange = () => { S.racOrdina = ro.value; disegnaRecensioni(); }; }
+}
+// La bacheca dei trofei (Videogiochi): i platini prima di tutto, poi oro, argento e bronzo.
+function disegnaBachecaTrofei(sel, lista){
+  const box = $('#rac-trofei'); if (!box) return;
+  const lib = inGiochi() ? S.librerie.get(sel) : null;
+  if (!lib || !lib.fonti.length){ box.hidden = true; return; }
+  const gradi = [0, 0, 0, 0]; let obSteam = 0;
+  const platini = new Set();
+  const ind = indiceGiochiNoti();
+  for (const f of lib.fonti){
+    const o = f.obiettivi; if (!o || !o.totale) continue;
+    // i platini contano a parte (uno per gioco), qui solo bronzo, argento e oro
+    if (Array.isArray(o.tipi)){ o.tipi.slice(0, 3).forEach((n, i) => gradi[i] += n || 0); obSteam += (o.senzaGrado || [0])[0]; }
+    else obSteam += nPresi(o);
+    if (o.platino || nPresi(o) >= o.totale) platini.add(giocoDellaFonte(f, ind) ?? (f.servizio + ':' + f.id));
+  }
+  const nPlat = lista.filter(r => pctCompletamento(r) === 100).length;
+  box.hidden = false;
+  box.innerHTML = `
+    <span class="rt rt-plat" title="Giochi completati al 100% (platino)"><img src="${COPPE.platino}" alt=""><b>${platini.size}</b> ${platini.size === 1 ? 'platino' : 'platini'}</span>
+    ${gradi[2] || gradi[1] || gradi[0] ? `<span class="rt"><img src="${COPPE.oro}" alt=""><b>${gradi[2]}</b> oro</span>
+    <span class="rt"><img src="${COPPE.argento}" alt=""><b>${gradi[1]}</b> argento</span>
+    <span class="rt"><img src="${COPPE.bronzo}" alt=""><b>${gradi[0]}</b> bronzo</span>` : ''}
+    ${obSteam ? `<span class="rt" title="Obiettivi Steam senza un trofeo uguale su PlayStation, quindi senza grado"><b>${obSteam}</b> ${obSteam === 1 ? 'obiettivo' : 'obiettivi'} Steam</span>` : ''}
+    <span class="spazio"></span>
+    ${nPlat ? `<button class="pchip${S.recFiltri.platini ? ' con' : ''}" id="rac-solo-plat">${S.recFiltri.platini ? '✓ ' : ''}solo i platini (${nPlat})</button>` : ''}`;
+  const b = $('#rac-solo-plat');
+  if (b) b.onclick = () => { S.recFiltri.platini = !S.recFiltri.platini; disegnaRecensioni(); };
+}
+
 function disegnaRecensioni(){
   if (!$('#rec-galleria')) return;
+  disegnaStatoServizi();
   const autori = [...new Set(S.recensioni.map(r => r.autore))];
   const utenti = [S.me, ...autori.filter(a => a !== S.me)].filter(s => profiloDi(s));
   const sel = (S.recUtente && profiloDi(S.recUtente)) ? S.recUtente : S.me;
@@ -5820,21 +6242,29 @@ function disegnaRecensioni(){
   $('#rec-nuova').style.display = mio ? '' : 'none';
   $('#rec-export-tutte').style.display = (recensioniFiltrate(sel).length ? '' : 'none');
 
-  // box "film visti non ancora recensiti" (solo per le mie)
-  const boxV = $('#rec-visti-box');
-  const nonRec = mio ? filmVistiNonRecensiti() : [];
-  if (nonRec.length){
-    boxV.style.display = '';
-    boxV.querySelector('summary').textContent = `${datiModo(S.modo).ic} ${
-      conStato() ? `${I_COSA().replace(/^(i|le) /, '').replace(/^./, x => x.toUpperCase())} da recensire (finiti o in corso)`
-        : (inSerie() ? 'Serie viste non ancora recensite' : 'Film visti non ancora recensiti')} (${nonRec.length})`;
-    $('#rec-visti').innerHTML = nonRec.map(f => `<button class="rec-nr" data-id="${f.tmdbId}">${esc(f.titolo)}</button>`).join('');
-    $('#rec-visti').querySelectorAll('[data-id]').forEach(b => b.onclick = () => avviaEditorDaTMDB(parseInt(b.dataset.id,10)));
-  } else boxV.style.display = 'none';
+  // da recensire (solo le mie) / recensiti: la prima volta si apre su quello che c'è da fare
+  const nonRec = daRecensire();
+  if (!S.racVista) S.racVista = nonRec.length ? 'dafare' : 'fatte';
+  $('#rec-utenti').hidden = utenti.length < 2;
+  const tutteSel = recensioniFiltrate(sel);
+  $('#rac-n-dafare').textContent = nonRec.length || '';
+  $('#rac-n-fatte').textContent = S.recensioni.filter(r => r.autore === S.me).length || '';
+  $$('#rac-macro .rac-tab').forEach(t => { const on = t.dataset.rac === S.racVista; t.classList.toggle('on', on); t.setAttribute('aria-selected', on); });
+  $('#rac-macro').onclick = e => { const t = e.target.closest('[data-rac]'); if (!t) return; S.racVista = t.dataset.rac; disegnaRecensioni(); };
+  $('#rac-pan-dafare').hidden = S.racVista !== 'dafare';
+  $('#rac-pan-fatte').hidden = S.racVista !== 'fatte';
+  if (S.racVista === 'dafare'){ disegnaDaRecensire(nonRec); return; }
+  disegnaBachecaTrofei(sel, tutteSel);
 
-  const so = $('#rec-ordina'); if (so) so.value = S.recFiltri.ordina;
+  const so = $('#rec-ordina');
+  if (so){
+    so.querySelector('[value="completamento"]').hidden = !inGiochi();
+    so.querySelector('[value="ultimaVisione"]').textContent = inGiochi() ? 'Ultima partita' : inLibri() ? 'Ultima lettura' : 'Ultima visione';
+    if (!inGiochi() && S.recFiltri.ordina === 'completamento') S.recFiltri.ordina = 'modificato';
+    so.value = S.recFiltri.ordina;
+  }
   const sd = $('#rec-dir'); if (sd) sd.textContent = S.recFiltri.dir === 'desc' ? '↓ decr.' : '↑ cresc.';
-  const lista = recensioniFiltrate(sel);
+  const lista = S.recFiltri.platini && inGiochi() ? tutteSel.filter(r => pctCompletamento(r) === 100) : tutteSel;
   $('#rec-conta').textContent = lista.length ? lista.length + (lista.length===1?' recensione':' recensioni') : '';
   const g = $('#rec-galleria');
   if (!lista.length){
@@ -5842,19 +6272,20 @@ function disegnaRecensioni(){
     return;
   }
   g.innerHTML = lista.map((r, idx) => {
-    const m = r.meta || {};
-    return `<div class="rec-card${r.inCorso ? ' in-corso' : ''}" data-idx="${idx}">
-      <div class="rec-poster"><img hidden alt=""><div class="segnaposto" style="background:url('${segnapostoSVG(m.titolo||'', r.tmdbId||m.titolo||idx)}') center/cover"></div>
+    const m = r.meta || {}, pct = pctCompletamento(r), plat = pct === 100 && inGiochi();
+    return `<div class="rec-card${r.inCorso ? ' in-corso' : ''}${plat ? ' platino' : ''}" data-idx="${idx}">
+      <div class="rec-poster"><img hidden loading="lazy" decoding="async" alt=""><div class="segnaposto" style="background:url('${segnapostoSVG(m.titolo||'', r.tmdbId||m.titolo||idx)}') center/cover"></div>
         ${r.inCorso ? '<div class="rec-incorso-badge">✍ in corso</div>' : ''}
-        ${badgeCompletamento(pctCompletamento(r), {angolo:true})}
+        ${plat ? platinoHTML() : badgeCompletamento(pct, {angolo:true})}
         ${r.votoPersonale ? `<div class="rec-voto-badge">${stelleLetterbox(r.votoPersonale)}</div>` : ''}</div>
-      <div class="corpo"><h5>${esc(m.titolo||'Film')}</h5><div class="sub">${r.stagione ? '<b class="rec-stag">S'+r.stagione+'</b> · ' : ''}${esc(m.anno||'')}${m.regista?' · '+esc(m.regista):''}</div></div>
+      <div class="corpo"><h5 title="${esc(m.titolo||'')}">${esc(m.titolo||'Film')}</h5><div class="sub">${r.stagione ? '<b class="rec-stag">S'+r.stagione+'</b> · ' : ''}${esc(m.anno||'')}${m.regista?' · '+esc(m.regista):''}</div>
+        ${trofeiScheda(r.autore, r.tmdbId)}</div>
     </div>`;
   }).join('');
   lista.forEach((r, idx) => {
     const el = g.querySelector(`.rec-card[data-idx="${idx}"]`);
     if (!el) return;
-    urlImmagine(r.meta||{}, 'locandina').then(u => { if (u){ const img = el.querySelector('img'); img.src = u; img.hidden = false; const seg = el.querySelector('.segnaposto'); if (seg) seg.remove(); } });
+    urlImmagine(r.meta||{}, 'locandina').then(u => { if (u){ const img = el.querySelector('img'); mettiImmagine(img, u); img.hidden = false; const seg = el.querySelector('.segnaposto'); if (seg) seg.remove(); } });
     el.onclick = () => editorRecensione(r);
   });
 }
@@ -5930,6 +6361,7 @@ function badgeCompletamento(pct, opts = {}){
   if (pct == null) return '';
   const p = Math.max(0, Math.min(100, Math.round(pct)));
   const pieno = p >= 100;
+  if (opts.angolo && p === 0) return '';
   const tit = pieno ? 'Platino: completato al 100%' : `Completato al ${p}%`;
   return `<span class="compl${pieno ? ' platino' : ''}${opts.angolo ? ' angolo' : ''}"`
     + ` style="--p:${p}" title="${tit}" aria-label="${tit}"><b>${pieno ? `<img class="compl-coppa" src="${COPPE.platino}" alt="">` : p}</b></span>`;
@@ -6147,7 +6579,7 @@ function editorRecensione(recOrig, opts={}){
         ${editabile?`<span style="flex:1"></span>${bozza.creato?`<button class="bottone piccolo secondario" id="re-del" style="color:var(--rosso2); border-color:var(--rosso2)">Elimina</button>`:''}${prossimoDaRecensire() ? '<button class="bottone piccolo secondario" id="re-salva-pross" title="Salva e apri il prossimo titolo da recensire">Salva e prossimo ›</button>' : ''}<button class="bottone piccolo" id="re-salva">Salva</button>`:'<span style="flex:1"></span><button class="bottone piccolo" id="re-chiudi2">Chiudi</button>'}
       </div>`);
     $('#modale').classList.add('editor-grande');
-    urlImmagine(m,'locandina').then(u => { const img = $('.re-poster img'); if (u && img){ img.src = u; img.hidden = false; const seg = $('.re-poster .segnaposto'); if (seg) seg.remove(); } });
+    urlImmagine(m,'locandina').then(u => { const img = $('.re-poster img'); if (u && img){ mettiImmagine(img, u, 200); img.hidden = false; const seg = $('.re-poster .segnaposto'); if (seg) seg.remove(); } });
     $('#re-chiudi').onclick = chiudiModale;
     if ($('#re-chiudi2')) $('#re-chiudi2').onclick = chiudiModale;
     $('#re-export').onclick = () => { leggiCampi(); esportaMarkdown(bozza); };
@@ -6494,7 +6926,7 @@ function tuttiRegisti(){
 
 const chipsGeneri = elenco => elenco.map(g =>
   `<button class="gchip${S.filtri.genere.includes(g)?' on':''}" data-g="${esc(g)}">${esc(g)}</button>`).join('')
-  || `<span class="vuoto-filtro">nessun${inSerie() ? 'a serie' : ' film'} in lista</span>`;
+  || `<span class="vuoto-filtro">${NESSUN_COSA().toLowerCase()} in lista</span>`;
 
 // Lo schermo riempie la riga e la riga è alta quanto il pannello dei filtri, che dipende da
 // quanti generi ci sono nelle liste: in modalità serie sono di solito meno, e la TV verrebbe
@@ -7209,7 +7641,7 @@ async function disegnaSala(){
       <button class="schermo-clic" title="Scheda film"></button>
       <div class="info">
         <h2>${esc(f.titolo)}</h2>
-        <div class="meta">${esc(f.anno || '')} · ${fmtMin(f.durata)}${inSerie() ? ' a episodio' : ''} · ${esc((f.generi || []).join(', ') || '—')}${inSerie() ? ' · riprendete da <b>'+esc(etichettaEp(prossimoGruppo(f)))+'</b>' : ''}
+        <div class="meta">${[esc(f.anno || ''), f.durata ? fmtMin(f.durata) + (inSerie() ? ' a episodio' : '') : '', esc((f.generi || []).join(', '))].filter(Boolean).join(' · ')}${inSerie() ? ' · riprendete da <b>'+esc(etichettaEp(prossimoGruppo(f)))+'</b>' : ''}
           ${f.voto ? ` · <b>★ ${fmtNum(f.voto,1)}</b> ${fonteVoto(f)}` : ''}<br>
           🎟 ${scelto.prop.length} ${scelto.prop.length === 1 ? 'proponente' : 'proponenti'} ·
           <span title="Desiderio ${fmtNum(scelto.D)} × Coralità ${fmtNum(scelto.B)} × Soddisfazione ${fmtNum(scelto.W)} × Coppia ${fmtNum(scelto.M)}${scelto.G ? ' · spareggio genere '+(scelto.G>0?'+':'')+scelto.G : ''}">🏆 ${fmtNum(scelto.S)}</span>
@@ -7284,7 +7716,7 @@ async function disegnaSala(){
       const r = ris.tutti.find(x => x.film.tmdbId === id);
       const img2 = el.querySelector('img'), seg = el.querySelector('.segnaposto');
       seg.style.background = `url("${segnapostoSVG(r.film.titolo, r.film.tmdbId)}") center/cover`;
-      urlImmagine(r.film, 'locandina').then(u => { if (u){ img2.src = u; img2.hidden = false; seg.remove(); } });
+      urlImmagine(r.film, 'locandina').then(u => { if (u){ mettiImmagine(img2, u); img2.hidden = false; seg.remove(); } });
     });
   }
 
@@ -7327,7 +7759,7 @@ function modaleListaCompleta(){
       const f = o.r.film;
       return `<div class="lc-riga${f.tmdbId === onda ? ' in-onda' : ''}" data-id="${f.tmdbId}">
         <span class="lc-rango">${o.rango}</span>
-        <img class="lc-thumb" src="${segnapostoSVG(f.titolo, f.tmdbId)}" alt="">
+        <img class="lc-thumb" loading="lazy" decoding="async" src="${segnapostoSVG(f.titolo, f.tmdbId)}" alt="">
         <div class="lc-info">
           <h5>${esc(f.titolo)}</h5>
           <div class="lc-meta">${esc(f.anno || '')} · ${fmtMin(f.durata)}${f.regista ? ' · '+esc(f.regista) : ''} · 🎟 ${o.r.prop.length}</div>
@@ -7338,7 +7770,7 @@ function modaleListaCompleta(){
     $$('#lc-lista .lc-riga').forEach(el => {
       const id = parseInt(el.dataset.id, 10);
       const r = S.tutti.find(x => x.film.tmdbId === id);
-      if (r) urlImmagine(r.film, 'locandina').then(u => { if (u) el.querySelector('.lc-thumb').src = u; });
+      if (r) urlImmagine(r.film, 'locandina').then(u => { if (u) mettiImmagine(el.querySelector('.lc-thumb'), u, 200); });
       el.onclick = () => {
         S.proiettato = (id === (S.tutti[0] && S.tutti[0].film.tmdbId)) ? null : id;
         chiudiModale(); disegnaSala();
@@ -7453,8 +7885,9 @@ function disegnaCatalogo(){
       || {tmdbId:id, ...(vis.meta || {}), titolo:vis.titolo, ...(vis.posterUrl ? {posterUrl:vis.posterUrl} : {})}}));
   $('#lista-visti').innerHTML = visti.map(({id, vis, voce}) => `<div class="scheda-film" data-visto="${id}">
       <div class="copertina">
-        <img hidden><div class="segnaposto" style="background:url('${segnapostoSVG(voce.titolo, id)}') center/cover"></div>
-        <div class="visto-badge">visto ${fmtData(vis.data)} · ${vis.con ? 'con ' + (vis.con.map(nomeDi).join(', ') || 'me stesso') : '✍ recensito'}</div>
+        <img hidden loading="lazy" decoding="async"><div class="segnaposto" style="background:url('${segnapostoSVG(voce.titolo, id)}') center/cover"></div>
+        <div class="visto-badge">${FATTO()} ${fmtData(vis.data)}${vis.con ? (vis.con.length ? ' · con ' + vis.con.map(nomeDi).join(', ') : '') : ' · ✍ recensito'}</div>
+        ${inGiochi() && pctCompletamento({autore:S.me, tmdbId:id}) === 100 ? `<img class="plat-angolo" src="${COPPE.platino}" alt="Platino" title="Platino: completato al 100%">` : ''}
       </div>
       <div class="corpo">
         <h4>${esc(voce.titolo)}</h4>
@@ -7464,36 +7897,37 @@ function disegnaCatalogo(){
           <button class="testo-link pericolo btn-scorda" data-id="${id}" data-tit="${esc(vis.titolo || voce.titolo)}">rimuovi</button>
         </div>
       </div>
-    </div>`).join('') || `<div class="vuoto-msg">Ancora nessun${inSerie() ? 'a serie finita' : ' film visto'}: né serate registrate né recensioni.</div>`;
+    </div>`).join('') || `<div class="vuoto-msg">${NESSUN_COSA()} ${FATTO()} finora: né serate registrate né recensioni.</div>`;
   const vociViste = new Map(visti.map(x => [x.id, x.voce]));
   $$('#lista-visti .scheda-film').forEach(el => {
     const voce = vociViste.get(parseInt(el.dataset.visto, 10));
-    if (voce) urlImmagine(voce, 'locandina').then(u => { const img = el.querySelector('img'); if (u && img){ img.src = u; img.hidden = false; el.querySelector('.segnaposto').remove(); } });
+    if (voce) urlImmagine(voce, 'locandina').then(u => { const img = el.querySelector('img'); if (u && img){ mettiImmagine(img, u); img.hidden = false; el.querySelector('.segnaposto').remove(); } });
   });
   $$('.btn-riguarda').forEach(b => b.onclick = () => riguarda(parseInt(b.dataset.id, 10)));
   $$('.btn-scorda').forEach(b => b.onclick = () => {
     const id = parseInt(b.dataset.id, 10), tit = b.dataset.tit;
     const rec = visioneRecensione(id, S.me);
     const avviso = rec
-      ? ' Attenzione: ne hai scritto una recensione, quindi resterà fra i visti finché non la elimini dall\'Archivio.'
+      ? ' Attenzione: ne hai scritto una recensione, quindi resterà fra i ' + FATTI() + ' finché non la elimini dalla 🗂 Raccolta.'
       : '';
     confermaModale(
-      `Togliere «${esc(tit)}» dai già visti? Sparisce dal tuo storico; le serate a cui hanno partecipato altri restano nel loro.` + avviso,
+      `Togliere «${esc(tit)}» dai già ${FATTI()}? Sparisce dal tuo storico; le serate a cui hanno partecipato altri restano nel loro.` + avviso,
       'Rimuovi', () => rimuoviDaiVisti(id, tit), {tmdbId:id, titolo:tit});
   });
 }
 
 function cardFilm(v){
   return `<div class="scheda-film" data-id="${v.tmdbId}">
-    <div class="copertina" title="Scheda film">
-      <img hidden><div class="segnaposto" style="background:url('${segnapostoSVG(v.titolo, v.tmdbId)}') center/cover"></div>
+    <div class="copertina" title="Apri la scheda">
+      <img hidden loading="lazy" decoding="async"><div class="segnaposto" style="background:url('${segnapostoSVG(v.titolo, v.tmdbId)}') center/cover"></div>
       ${v.voto ? `<div class="voto-badge">★ ${fmtNum(v.voto,1)} ${fonteVoto(v)}</div>` : ''}
+      ${inGiochi() && pctCompletamento({autore:S.me, tmdbId:v.tmdbId}) === 100 ? `<img class="plat-angolo" src="${COPPE.platino}" alt="Platino" title="Platino: completato al 100%">` : ''}
     </div>
     <div class="corpo">
       <h4>${esc(v.titolo)}${conStato() && giocoInCorso(v.tmdbId, S.me)
         ? ` <span class="badge-corso" title="Ci avete già giocato ${serateGiocate(v.tmdbId, S.me)} volte senza segnarlo finito">▶ in corso</span>` : ''}${giocoProvvisorio(v.tmdbId)
         ? ` <span class="badge-corso" title="${esc(TITOLO_PROVVISORIO)}">⏳ provvisorio</span>` : ''}</h4>
-      <div class="sotto">${esc(v.anno || '')} · ${fmtMin(v.durata)}${v.regista ? ' · '+esc(v.regista) : ''}</div>
+      <div class="sotto">${[esc(v.anno || ''), v.durata ? fmtMin(v.durata) : '', esc(v.regista || '')].filter(Boolean).join(' · ')}</div>
       ${inGiochi() && S.librerie.has(S.me) ? (t => t ? `<div class="sotto servizi-riga">🎮 ${t}</div>` : '')(htmlServizi(riepilogoServizi(S.me, v.tmdbId))) : ''}
       ${stelleHTML(v.desiderio || 3)}
       <div class="compagnia">${chipsCompagnia(v)}</div>
@@ -7507,7 +7941,7 @@ function cardFilm(v){
 function agganciaCard(v){
   const el = document.querySelector(`.scheda-film[data-id="${v.tmdbId}"]`);
   if (!el) return;
-  urlImmagine(v, 'locandina').then(u => { const img = el.querySelector('.copertina img'); if (u){ img.src = u; img.hidden = false; el.querySelector('.copertina .segnaposto').remove(); } });
+  urlImmagine(v, 'locandina').then(u => { const img = el.querySelector('.copertina img'); if (u){ mettiImmagine(img, u); img.hidden = false; el.querySelector('.copertina .segnaposto').remove(); } });
   el.querySelector('.copertina').onclick = () => modaleScheda({film:v, prop:null});
   el.querySelector('.stelle').onclick = async e => {
     const s = e.target.closest('span[data-v]'); if (!s) return;
@@ -7946,7 +8380,7 @@ function disegnaImpostazioni(){
   disegnaMieChiavi();
   if ($('#imp-rawg')) $('#imp-rawg').value = S.config.rawgKey || '';
   if ($('#imp-steam')) $('#imp-steam').value = S.config.steamKey || '';
-  disegnaServiziGioco();
+  if ($('#imp-vai-servizi')) $('#imp-vai-servizi').onclick = () => apriServiziGioco(true);
   $('#imp-versione').textContent = APP_VERSION;
   disegnaSviluppo();
   // Ctrl+Alt sul numero di versione accende le segnalazioni interne per questa cartella:
