@@ -19,7 +19,7 @@ Le quattro categorie sono indipendenti: elenchi, storico, recensioni e suggerime
 
 Ogni categoria espone quattro sezioni, corrispondenti alle schede in alto:
 
-<table><thead><tr><th>Sezione</th><th>Funzione</th></tr></thead><tbody><tr><td>🎬 Sala</td><td>Selezione dei partecipanti e calcolo della classifica della sessione.</td></tr><tr><td>🔖 Watch List</td><td>Elenco personale: titoli da fruire e titoli già fruiti.</td></tr><tr><td>🗂 Raccolta</td><td>Titoli da recensire e recensioni (voto e testo), proprie e degli altri profili; nei Videogiochi anche servizi di gioco e trofei.</td></tr><tr><td>✨ Per te</td><td>Suggerimenti calcolati sulle recensioni del profilo.</td></tr></tbody></table>A queste si aggiungono le **impostazioni** (⚙), il comando di **segnalazione** (🐞) e, per i profili con modalità host attiva, due sezioni supplementari.
+<table><thead><tr><th>Sezione</th><th>Funzione</th></tr></thead><tbody><tr><td>🎬 Sala</td><td>Selezione dei partecipanti e calcolo della classifica della sessione.</td></tr><tr><td>🔖 Watch List</td><td>Elenco personale: titoli da fruire e titoli già fruiti.</td></tr><tr><td>🗂 Raccolta</td><td>Titoli da recensire e recensioni (voto e testo); le persone del gruppo, con foto, recensioni e titoli da recensire di ciascuna; nei Videogiochi anche servizi di gioco e trofei.</td></tr><tr><td>✨ Per te</td><td>Suggerimenti calcolati sulle recensioni del profilo.</td></tr></tbody></table>A queste si aggiungono le **impostazioni** (⚙), il comando di **segnalazione** (🐞) e, per i profili con modalità host attiva, due sezioni supplementari.
 
 ---
 
@@ -32,7 +32,7 @@ Collocando tale cartella in un servizio di sincronizzazione (Google Drive o equi
 ### Contenuto della cartella
 Il formato è JSON, in chiaro e ispezionabile. Non è previsto alcun database.
 
-<table><thead><tr><th>Percorso</th><th>Contenuto</th></tr></thead><tbody><tr><td>`profili/<nome>.json`</td><td>Un profilo: elenchi, generi preferiti, gruppi, chiavi personali.</td></tr><tr><td>`storico.json`</td><td>Sessioni registrate. Ogni categoria dispone del proprio file nella rispettiva sottocartella: `serie/`, `giochi/`, `libri/`.</td></tr><tr><td>`config.json`</td><td>Chiavi condivise e parametri della formula di classifica.</td></tr><tr><td>`recensioni/<nome>/`</td><td>Recensioni del profilo, un file per titolo.</td></tr><tr><td>`giochi/librerie/<nome>.json`</td><td>Dati letti dai servizi di gioco collegati (ore, ultima sessione, obiettivi). Scritto soltanto dal titolare.</td></tr></tbody></table>
+<table><thead><tr><th>Percorso</th><th>Contenuto</th></tr></thead><tbody><tr><td>`profili/<nome>.json`</td><td>Un profilo: elenchi, generi preferiti, gruppi, chiavi personali, foto.</td></tr><tr><td>`storico.json`</td><td>Sessioni registrate. Ogni categoria dispone del proprio file nella rispettiva sottocartella: `serie/`, `giochi/`, `libri/`.</td></tr><tr><td>`config.json`</td><td>Chiavi condivise e parametri della formula di classifica.</td></tr><tr><td>`recensioni/<nome>/`</td><td>Recensioni del profilo, un file per titolo.</td></tr><tr><td>`giochi/librerie/<nome>.json`</td><td>Dati letti dai servizi di gioco collegati (ore, ultima sessione, obiettivi). Scritto soltanto dal titolare.</td></tr></tbody></table>
 ### Prevenzione dei conflitti
 Il modello adotta il criterio di **un solo scrittore per file**: ciascun profilo è scritto esclusivamente dal proprio titolare. Ne consegue che due dispositivi non possono produrre versioni divergenti dello stesso file, e non è necessario un arbitro centralizzato.
 
@@ -148,12 +148,15 @@ I parametri numerici sono modificabili in ⚙ Impostazioni e risiedono in `confi
 - **Esportazione** — singola recensione o esportazione integrale in formato Markdown.
 
 ### La Raccolta
-La sezione **🗂 Raccolta** è divisa in due:
+La sezione **🗂 Raccolta** ha tre parti: le prime due riguardano il titolare, la terza il gruppo.
 
 - **Da recensire** — i titoli finiti o in corso (per film e serie, quelli visti in Sala) che non hanno ancora una recensione, dal più recente. Ogni scheda riporta lo stato e la data dell'ultima sessione, con due comandi: **✍ Recensisci** apre l'editor, **⭐** apre direttamente il solo voto. **⭐ Vota in fila, solo stelle** apre il primo titolo in modalità «solo voto» e, con **Salva e prossimo**, passa ai successivi. Nei Videogiochi l'elenco si ordina anche per **completamento**, dal più alto. Alla prima apertura la Raccolta si posiziona qui, se c'è qualcosa da recensire;
-- **Recensiti** — le recensioni scritte, con ricerca, ordinamento, esportazione e **✍ Nuova recensione**. Nei Videogiochi l'ordinamento comprende **Completamento**: i giochi senza percentuale (nessun trofeo letto né indicato) restano in fondo in entrambi i versi. Se altri profili del gruppo hanno recensioni, i loro nomi compaiono in alto e consentono di sfogliarle in sola lettura.
+- **Recensiti** — le recensioni scritte, con ricerca, ordinamento, esportazione e **✍ Nuova recensione**. Nei Videogiochi l'ordinamento comprende **Completamento**: i giochi senza percentuale (nessun trofeo letto né indicato) restano in fondo in entrambi i versi.;
+- **Persone** — il pulsante con i busti, in fondo alla barra a destra, apre l'elenco delle altre persone del gruppo (le proprie recensioni stanno già nelle prime due parti), con foto (o iniziale), nome e il numero di recensioni e di titoli da recensire. Selezionando una persona si apre la sua pagina, divisa in **Recensiti** (le sue recensioni, con ricerca, ordinamento e, nei Videogiochi, la bacheca dei trofei) e **Da recensire** (i titoli che ha visto, letto o giocato e non ha ancora recensito). Le pagine degli altri sono in sola lettura; **← Tutte le persone**, o di nuovo il pulsante con i busti, riporta all'elenco.
 
-Nei Videogiochi i trofei sono in evidenza. Un gioco completato al 100% (o col platino) porta sulla copertina la **coppa del platino** con la scritta «PLATINO», e la coppa compare anche nell'elenco e fra i giocati; sotto ogni copertina sono riportate le coppe per grado. Sopra le recensioni la **bacheca dei trofei** riporta il numero di platini e il totale dei trofei d'oro, d'argento e di bronzo (gli obiettivi Steam che hanno preso il grado da PlayStation si sommano a questi; quelli senza grado sono contati a parte); il comando **solo i platini** mostra soltanto i giochi completati. Sul telefono la Raccolta ha le stesse due parti, con i titoli da recensire in elenco.
+La **foto del profilo** si imposta in **⚙ Impostazioni → Il mio profilo**, con **📷 Scegli una foto** (poi **Cambia foto**, e **Togli** per rimuoverla), sul PC e sul telefono. L'immagine viene ritagliata al centro in un quadrato di 192 pixel e salvata nel proprio profilo, quindi la vedono tutti nel gruppo; sul PC compare anche in alto, accanto al nome.
+
+Nei Videogiochi i trofei sono in evidenza. Un gioco completato al 100% (o col platino) porta sulla copertina la **coppa del platino** con la scritta «PLATINO», e la coppa compare anche nell'elenco e fra i giocati; sotto ogni copertina sono riportate le coppe per grado. Sopra le recensioni la **bacheca dei trofei** riporta il numero di platini e il totale dei trofei d'oro, d'argento e di bronzo (gli obiettivi Steam che hanno preso il grado da PlayStation si sommano a questi; quelli senza grado sono contati a parte); il comando **solo i platini** mostra soltanto i giochi completati. Sul telefono la Raccolta ha le stesse tre parti, con i titoli da recensire e le persone in elenco.
 
 ### Percentuale di completamento (videogiochi)
 La recensione di un videogioco include un indice di completamento, determinato secondo la disponibilità dei dati:
@@ -238,7 +241,7 @@ Ogni categoria utilizza la propria libreria come fonte. Per i libri, in assenza 
 **In sintesi.** Il pannello ⚙ raccoglie la configurazione: chiavi di accesso alle librerie, parametri della formula, gruppi di visualizzazione, modalità host e categorie di partecipazione.
 
 ### Profilo
-Nome, colore identificativo (utilizzato per la poltrona in Sala) e password facoltativa. La password previene l'accesso accidentale a un profilo diverso dal proprio; **non costituisce una misura di sicurezza**, essendo memorizzata in chiaro nel file di profilo.
+Nome, **foto** (visibile al gruppo nelle Persone della Raccolta e, sul PC, in alto accanto al nome), colore identificativo (utilizzato per la poltrona in Sala) e password facoltativa. La password previene l'accesso accidentale a un profilo diverso dal proprio; **non costituisce una misura di sicurezza**, essendo memorizzata in chiaro nel file di profilo.
 
 ### Chiavi di accesso
 Le chiavi abilitano l'interrogazione delle librerie online da cui provengono titoli, copertine e metadati. **In loro assenza la ricerca non è operativa** nelle categorie che le richiedono.

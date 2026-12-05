@@ -147,6 +147,7 @@ nav .tab.attivo{color:var(--oro2); border-color:var(--oro-dim); background:linea
 header .spazio{flex:1; min-width:0}
 .io-chip{display:flex; align-items:center; gap:8px; color:var(--dim); font-size:14px; white-space:nowrap}
 .io-chip #io-nome{overflow:hidden; text-overflow:ellipsis; max-width:14ch}
+.io-chip .pallino.con-foto{width:24px; height:24px; box-shadow:0 0 0 1px var(--oro-dim)}
 .icona{flex:none}
 .io-chip .pallino{width:12px; height:12px; border-radius:50%}
 .icona{font-size:18px; padding:8px 10px; border-radius:10px; color:var(--dim)}
@@ -670,8 +671,7 @@ header .spazio{flex:1; min-width:0}
 .arch-filtro .cat-conta{margin-left:auto; margin-right:4px}
 /* Archivio recensioni */
 .rec-testa{display:flex; flex-direction:column; gap:12px; margin-bottom:18px}
-.rec-utenti{display:flex; gap:8px; flex-wrap:wrap}
-.rec-utenti[hidden]{display:none}
+/* i chip delle persone (li usa il filtro «Chi» della Watch List) */
 .rec-utente{display:flex; align-items:center; gap:7px; padding:5px 12px; border-radius:999px; border:1px solid var(--velluto3); background:none; color:var(--dim); cursor:pointer; font-size:13px}
 .rec-utente.on{border-color:var(--oro-dim); color:var(--oro2); background:var(--velluto2)}
 .rec-utente .pallino{width:13px; height:13px; border-radius:50%}
@@ -728,6 +728,39 @@ header .spazio{flex:1; min-width:0}
 .rac-card .rac-az{display:flex; gap:6px; margin-top:auto; padding-top:9px}
 .rac-card .rac-az .bottone{flex:1; padding:5px 8px; font-size:12px}
 .rac-card .rac-az .bottone.secondario{flex:0 0 auto}
+.rac-card.sola-lettura{cursor:default}
+.rac-card.sola-lettura:hover{transform:none; border-color:var(--velluto3)}
+/* ── Persone: il pulsante coi busti in fondo alla barra, l'elenco, la pagina di una persona ── */
+.rac-persone{margin-left:auto; padding:8px 14px 7px}
+.rac-persone .ico-persone{display:block}
+.avatar{width:var(--av); height:var(--av); flex:none; border-radius:50%; overflow:hidden; display:inline-grid; place-items:center;
+  background:var(--av-c, var(--velluto3)); color:#1b1114; font-family:var(--serif); font-size:calc(var(--av) * .44); line-height:1;
+  box-shadow:0 0 0 2px var(--velluto3), 0 4px 14px rgba(0,0,0,.35)}
+.avatar img{width:100%; height:100%; object-fit:cover; display:block}
+.pers-griglia{display:grid; grid-template-columns:repeat(auto-fill, minmax(160px, 1fr)); gap:14px}
+.pers-griglia[hidden], .pers-testa[hidden]{display:none}
+.pers-card{display:flex; flex-direction:column; align-items:center; gap:9px; padding:22px 12px 16px; border-radius:14px;
+  border:1px solid var(--velluto3); background:var(--velluto2); color:var(--crema); font:inherit; cursor:pointer;
+  transition:border-color var(--rapida), transform var(--rapida)}
+.pers-card:hover{border-color:var(--oro-dim); transform:translateY(-2px)}
+.pers-card:hover .avatar{box-shadow:0 0 0 2px var(--oro-dim), 0 4px 14px rgba(0,0,0,.35)}
+.pers-card:focus-visible{outline:2px solid var(--oro-dim); outline-offset:2px}
+.pers-nome{font-family:var(--serif); font-size:17px; color:var(--crema); text-align:center}
+.pers-conta{color:var(--dim2); font-size:12.5px; text-align:center}
+.pers-testa{margin-bottom:18px}
+.pers-indietro{background:none; border:none; color:var(--dim); font:inherit; font-size:13.5px; cursor:pointer; padding:2px 0; margin-bottom:14px}
+.pers-indietro:hover{color:var(--oro2)}
+.pers-chi{display:flex; align-items:center; gap:20px; margin-bottom:18px}
+.pers-chi .pers-conta{text-align:left; margin-top:4px}
+.pers-titolo{margin:0; font-size:30px; font-weight:400; color:var(--oro2); letter-spacing:.04em; line-height:1.1}
+.imp-foto{display:flex; align-items:center; gap:10px}
+.pers-sub{display:inline-flex; gap:4px; padding:4px; border-radius:999px; background:var(--velluto2); border:1px solid var(--velluto3)}
+.pers-sub button{border:none; background:none; color:var(--dim); font:inherit; font-size:13.5px; padding:6px 15px; border-radius:999px;
+  cursor:pointer; display:inline-flex; gap:7px; align-items:center; transition:color var(--rapida), background var(--rapida)}
+.pers-sub button:hover{color:var(--crema)}
+.pers-sub button.on{background:var(--velluto3); color:var(--oro2)}
+.pers-sub b{font-size:11.5px; font-weight:600; color:var(--dim2)}
+.pers-sub button.on b{color:var(--crema)}
 .rac-mini{margin-top:6px; font-size:11.5px; color:var(--dim)}
 .rac-mini .trofei-c{gap:6px}
 .rac-mini .coppa-t{width:15px; height:15px}
@@ -1311,7 +1344,7 @@ header .spazio{flex:1; min-width:0}
 
   <!-- ───── RACCOLTA: i titoli da recensire e le recensioni (di tutti) ───── -->
   <main id="vista-recensioni" hidden>
-    <div class="sezione-titolo prima">RACCOLTA<span class="aiuto-q" tabindex="0">?<span class="tip">Tutto quello che hai visto, giocato o letto. «Da recensire» sono i titoli finiti o in corso che aspettano la tua recensione, che può essere anche solo il voto; «Recensiti» sono le recensioni scritte. Quelle degli altri si sfogliano in sola lettura.</span></span></div>
+    <div class="sezione-titolo prima">RACCOLTA<span class="aiuto-q" tabindex="0">?<span class="tip">Tutto quello che hai visto, giocato o letto. «Da recensire» sono i titoli finiti o in corso che aspettano la tua recensione, che può essere anche solo il voto; «Recensiti» sono le tue recensioni. Col pulsante delle persone, in fondo alla barra, si vede chi c'è nel gruppo: aprendo una persona si sfogliano le sue recensioni e quello che deve ancora recensire.</span></span></div>
     <section class="rac-servizi" id="rac-servizi" hidden>
       <div class="rs-riga" id="rs-riga"></div>
       <div class="rs-pannello" id="rs-pannello" hidden><div id="imp-servizi-gioco"></div></div>
@@ -1319,6 +1352,11 @@ header .spazio{flex:1; min-width:0}
     <div class="rac-macro" id="rac-macro" role="tablist">
       <button class="rac-tab" role="tab" data-rac="dafare">Da recensire <b id="rac-n-dafare"></b></button>
       <button class="rac-tab" role="tab" data-rac="fatte">Recensiti <b id="rac-n-fatte"></b></button>
+      <button class="rac-tab rac-persone" role="tab" data-rac="persone" title="Persone: chi c'è nel gruppo e cosa ha recensito" aria-label="Persone"><svg class="ico-persone" viewBox="0 0 28 20" width="27" height="19" aria-hidden="true" fill="currentColor"><g opacity=".5"><circle cx="6.5" cy="7.2" r="3"/><path d="M1 18.6c0-3.4 2.4-5.8 5.5-5.8s5.5 2.4 5.5 5.8z"/><circle cx="21.5" cy="7.2" r="3"/><path d="M16 18.6c0-3.4 2.4-5.8 5.5-5.8s5.5 2.4 5.5 5.8z"/></g><g stroke="var(--bg)" stroke-width="1.6" paint-order="stroke"><circle cx="14" cy="6.2" r="3.9"/><path d="M6.8 19.4c0-4.3 3.1-7.3 7.2-7.3s7.2 3 7.2 7.3z"/></g></svg></button>
+    </div>
+    <div id="rac-pan-persone" hidden>
+      <div class="pers-griglia" id="pers-griglia"></div>
+      <div class="pers-testa" id="pers-testa" hidden></div>
     </div>
     <div id="rac-pan-dafare" hidden>
       <div class="rac-barra" id="rac-barra-dafare"></div>
@@ -1326,7 +1364,6 @@ header .spazio{flex:1; min-width:0}
     </div>
     <div id="rac-pan-fatte">
       <div class="rec-testa">
-        <div class="rec-utenti" id="rec-utenti"></div>
       <div class="rec-strumenti">
         <input type="search" id="rec-q" placeholder="🔎 cerca per titolo…" autocomplete="off">
         <label>Ordina
@@ -1407,7 +1444,11 @@ header .spazio{flex:1; min-width:0}
         <button class="bottone piccolo" id="imp-salva-costanti">Salva costanti</button>
       </div>
       <div class="pannello">
-        <h3>IL MIO PROFILO<span class="aiuto-q" tabindex="0">?<span class="tip">Il colore della tua poltrona in Sala, la cartella condivisa a cui l'app è collegata, e i comandi per cambiare cartella o cambiare utente (torni alla scelta del nome).</span></span></h3>
+        <h3>IL MIO PROFILO<span class="aiuto-q" tabindex="0">?<span class="tip">La tua foto, il colore della tua poltrona in Sala, la cartella condivisa a cui l'app è collegata, e i comandi per cambiare cartella o cambiare utente (torni alla scelta del nome).</span></span></h3>
+        <div class="campo"><label>Foto profilo<span class="aiuto-q" tabindex="0">?<span class="tip">La vede tutto il gruppo: nelle Persone della Raccolta e, qui sul PC, in alto accanto al tuo nome. Viene ritagliata al centro in un quadrato piccolo.</span></span></label>
+          <div class="imp-foto" id="imp-foto"></div>
+          <input type="file" id="pers-foto-file" accept="image/*" hidden>
+        </div>
         <div class="campo"><label>Colore poltrona</label>
           <div style="display:flex; align-items:center; gap:10px">
             <span class="chip-colore" id="imp-chip"></span>
@@ -1774,7 +1815,7 @@ async function cambiaModo(m){
   S.catFiltri = {q:'', ordina:'aggiunto', dir:'desc', minDes:0, minVoto:0, annoDa:null, annoA:null};
   S.cgPool = []; S.cgLista = []; S.cgProfilo = null; S.cgFirma = '';   // i consigli sono per modalità
   S.providersCache = new Map();
-  S.archivioChi = new Set(); S.recUtente = null;
+  S.archivioChi = new Set(); S.racPersona = null; S.racPersonaVista = null;
   /* Lo scaffale si disegna ADESSO, mentre il velo è ancora alzato: sono 96 dorsi più la
      copia sfocata, e dipingerli la prima volta costa. Facendolo qui il costo se lo prende
      il velo, e il primo volo parte già fluido invece di scattare. */
@@ -1902,7 +1943,8 @@ const S = {
   catFiltri:{q:'', ordina:'aggiunto', dir:'desc', minDes:0, minVoto:0, annoDa:null, annoA:null},
   recensioni:[],            // recensioni di tutti [{...rec, autore, _file:[...], _modo}]
   recAltre:[],              // recensioni delle ALTRE categorie: servono solo ai rimandi [[…]]
-  recUtente:null,           // slug dell'utente sfogliato (null = io)
+  racPersona:null,          // nelle Persone della Raccolta: la persona aperta (null = l'elenco)
+  racPersonaVista:null,     // e quale parte delle sue: 'fatte' (recensiti) o 'dafare'
   recFiltri:{q:'', ordina:'votoPersonale', dir:'desc'},
   ultimaLettura:null,
   urlCache:new Map()     // percorso → objectURL
@@ -5884,7 +5926,7 @@ async function avviaApp(){
   $('#gate').hidden = true;
   $('#app').hidden = false;
   $('#io-nome').textContent = nomeDi(S.me);
-  $('#io-colore').style.background = coloreDi(S.me);
+  mostraIoChip();
   applicaHost();
   /* La categoria ricordata potrebbe non essere più fra le mie — me la sono tolta da un
      altro dispositivo, o e' cambiato il profilo. Qui S.me finalmente si sa, quindi si
@@ -6082,10 +6124,10 @@ function recensioniFiltrate(slug){
 }
 
 // Film che HO visto in Sala (storico) ma per cui non ho ancora una recensione (con tmdbId)
-function filmVistiNonRecensiti(){
-  const recIds = new Set(S.recensioni.filter(r => r.autore === S.me && r.tmdbId != null).map(r => r.tmdbId));
+function filmVistiNonRecensiti(chi = S.me){
+  const recIds = new Set(S.recensioni.filter(r => r.autore === chi && r.tmdbId != null).map(r => r.tmdbId));
   const visti = new Map();
-  for (const v of S.storico) if ((v.partecipanti||[]).includes(S.me) && v.tmdbId != null && !recIds.has(v.tmdbId)) visti.set(v.tmdbId, v.titolo);
+  for (const v of S.storico) if ((v.partecipanti||[]).includes(chi) && v.tmdbId != null && !recIds.has(v.tmdbId)) visti.set(v.tmdbId, v.titolo);
   return [...visti.entries()].map(([tmdbId, titolo]) => ({tmdbId, titolo}));
 }
 
@@ -6134,13 +6176,110 @@ async function apriServiziGioco(aperti){
   disegnaStatoServizi();
 }
 
+/* ── Persone, nella Raccolta ──
+   Chi c'è nel gruppo, con foto e nome; aprendo una persona si vedono le sue recensioni e
+   quello che ha visto (o giocato, o letto) e non ha ancora recensito. La foto la mette
+   ognuno nel proprio profilo: un quadrato piccolo (192 px), salvato dentro il profilo. */
+const FOTO_OK = /^data:image\/(webp|jpeg|png);base64,[A-Za-z0-9+/=]+$/;
+const fotoDi = slug => { const f = (profiloDi(slug) || {}).foto; return f && FOTO_OK.test(f) ? f : null; };
+// Chi si sta guardando nella Raccolta: la persona aperta nelle Persone, altrimenti io.
+const chiRaccolta = () => (S.racVista === 'persone' && S.racPersona && profiloDi(S.racPersona)) ? S.racPersona : S.me;
+function avatarHTML(slug, px = 40){
+  const f = fotoDi(slug);
+  if (f) return `<span class="avatar" style="--av:${px}px"><img src="${f}" alt=""></span>`;
+  const ini = String(nomeDi(slug) || '?').trim().charAt(0).toUpperCase() || '?';
+  return `<span class="avatar" style="--av:${px}px; --av-c:${esc(coloreDi(slug))}" aria-hidden="true">${esc(ini)}</span>`;
+}
+const contaPersona = (nr, nd) => [nr ? `${nr} ${nr === 1 ? 'recensione' : 'recensioni'}` : 'nessuna recensione', nd ? `${nd} da recensire` : ''].filter(Boolean).join(' · ');
+function disegnaPersone(){
+  const box = $('#pers-griglia');
+  // gli altri: le mie cose stanno già in «Da recensire» e «Recensiti»
+  const altri = S.profili.map(p => p.slug).filter(x => x !== S.me).sort((a, b) => String(nomeDi(a)).localeCompare(String(nomeDi(b)), 'it'));
+  if (!altri.length){ box.innerHTML = '<div class="rec-vuoto">Nel gruppo per ora ci sei solo tu: quando arriva qualcun altro, lo trovi qui.</div>'; return; }
+  box.innerHTML = altri.map(x => `
+    <button class="pers-card" data-p="${esc(x)}">
+      ${avatarHTML(x, 76)}
+      <span class="pers-nome">${esc(nomeDi(x))}</span>
+      <span class="pers-conta">${contaPersona(S.recensioni.filter(r => r.autore === x).length, daRecensire(x).length)}</span>
+    </button>`).join('');
+  box.onclick = e => {
+    const b = e.target.closest('[data-p]'); if (!b) return;
+    S.racPersona = b.dataset.p; S.racPersonaVista = null;
+    disegnaRecensioni();
+    $('#rac-macro').scrollIntoView({block:'start', behavior:'smooth'});
+  };
+}
+function disegnaTestaPersona(chi, nr, nd, parte){
+  $('#pers-testa').innerHTML = `
+    <button class="pers-indietro" id="pers-indietro">← Tutte le persone</button>
+    <div class="pers-chi">
+      ${avatarHTML(chi, 88)}
+      <div class="pers-chi-testo">
+        <h2 class="pers-titolo">${esc(nomeDi(chi))}</h2>
+        <div class="pers-conta">${contaPersona(nr, nd)}</div>
+      </div>
+    </div>
+    <div class="pers-sub" role="tablist">
+      <button role="tab" data-ps="fatte" class="${parte === 'fatte' ? 'on' : ''}" aria-selected="${parte === 'fatte'}">Recensiti <b>${nr}</b></button>
+      <button role="tab" data-ps="dafare" class="${parte === 'dafare' ? 'on' : ''}" aria-selected="${parte === 'dafare'}">Da recensire <b>${nd}</b></button>
+    </div>`;
+  $('#pers-indietro').onclick = () => { S.racPersona = null; disegnaRecensioni(); };
+  $('#pers-testa .pers-sub').onclick = e => { const b = e.target.closest('[data-ps]'); if (!b) return; S.racPersonaVista = b.dataset.ps; disegnaRecensioni(); };
+}
+// La foto del profilo, nelle Impostazioni: com'è ora, e i comandi per cambiarla o toglierla.
+function disegnaFotoImp(){
+  const box = $('#imp-foto'); if (!box || !S.me) return;
+  const foto = fotoDi(S.me);
+  box.innerHTML = `${avatarHTML(S.me, 56)}
+    <button class="bottone piccolo secondario" id="imp-foto-scegli">📷 ${foto ? 'Cambia foto' : 'Scegli una foto'}</button>
+    ${foto ? '<button class="bottone piccolo secondario" id="imp-foto-via">Togli</button>' : ''}`;
+  const file = $('#pers-foto-file');
+  $('#imp-foto-scegli').onclick = () => { file.value = ''; file.click(); };
+  file.onchange = async () => {
+    const f = file.files && file.files[0]; if (!f) return;
+    try { await cambiaMiaFoto(await fotoQuadrata(f)); toast('📷 Foto del profilo aggiornata'); }
+    catch(e){ toast('Questa immagine non si apre: prova con una JPG o PNG'); }
+  };
+  const via = $('#imp-foto-via');
+  if (via) via.onclick = async () => { await cambiaMiaFoto(null); toast('Foto tolta'); };
+}
+// Un'immagine qualsiasi → un quadrato di 192 px, ritagliato al centro, leggero (WebP, o JPEG).
+async function fotoQuadrata(file){
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = url; });
+    const L = 192, c = document.createElement('canvas'); c.width = c.height = L;
+    const lato = Math.min(img.naturalWidth, img.naturalHeight);
+    if (!lato) throw new Error('vuota');
+    c.getContext('2d').drawImage(img, (img.naturalWidth - lato) / 2, (img.naturalHeight - lato) / 2, lato, lato, 0, 0, L, L);
+    let d = c.toDataURL('image/webp', .82);
+    if (!d.startsWith('data:image/webp')) d = c.toDataURL('image/jpeg', .85);
+    return d;
+  } finally { URL.revokeObjectURL(url); }
+}
+async function cambiaMiaFoto(d){
+  const p = mioProfilo(); if (!p) return;
+  if (d) p.foto = d; else delete p.foto;
+  await salvaMioProfilo();
+  mostraIoChip();
+  disegnaFotoImp();
+  disegnaRecensioni();
+}
+// In alto a destra, accanto al nome: la foto se c'è, altrimenti il pallino del colore.
+function mostraIoChip(){
+  const el = $('#io-colore'); if (!el) return;
+  const f = fotoDi(S.me);
+  el.classList.toggle('con-foto', !!f);
+  el.style.background = f ? `center/cover url("${f}")` : coloreDi(S.me);
+}
+
 // I titoli da recensire, con quello che serve per mostrarli: la partita (o la visione) più
 // recente, il suo stato e la copertina.
-function daRecensire(){
-  const ids = new Set(filmVistiNonRecensiti().map(x => x.tmdbId));
+function daRecensire(chi = S.me){
+  const ids = new Set(filmVistiNonRecensiti(chi).map(x => x.tmdbId));
   const per = new Map();
   for (const v of S.storico){
-    if (!ids.has(v.tmdbId) || !(v.partecipanti || []).includes(S.me)) continue;
+    if (!ids.has(v.tmdbId) || !(v.partecipanti || []).includes(chi)) continue;
     const p = per.get(v.tmdbId);
     if (!p || String(v.data || '') >= String(p.data || ''))
       per.set(v.tmdbId, {tmdbId:v.tmdbId, titolo:v.titolo, data:v.data, stato:v.stato, posterUrl:v.posterUrl || (p && p.posterUrl) || null});
@@ -6159,45 +6298,49 @@ function trofeiScheda(slug, id){
   const rs = riepilogoServizi(slug, id);
   return rs && rs.obiettivi ? `<div class="rac-mini">${trofeiHTML(rs.obiettivi.fonte.obiettivi)}</div>` : '';
 }
-function disegnaDaRecensire(lista){
+function disegnaDaRecensire(lista, chi = S.me){
   const box = $('#rac-dafare'); if (!box) return;
   const barra = $('#rac-barra-dafare');
+  const mio = chi === S.me;
   if (!lista.length){
     barra.innerHTML = '';
-    box.innerHTML = `<div class="rec-vuoto">Niente da recensire: ${conStato() ? 'quello che finisci o hai in corso' : 'quello che vedi in Sala'} compare qui, finché non ne scrivi la recensione.</div>`;
+    box.innerHTML = mio
+      ? `<div class="rec-vuoto">Niente da recensire: ${conStato() ? 'quello che finisci o hai in corso' : 'quello che vedi in Sala'} compare qui, finché non ne scrivi la recensione.</div>`
+      : `<div class="rec-vuoto">${esc(nomeDi(chi))} non ha niente da recensire.</div>`;
     return;
   }
   if (inGiochi() && S.racOrdina === 'completamento'){
-    const pct = new Map(lista.map(x => [x, pctCompletamento({autore:S.me, tmdbId:x.tmdbId})]));
+    const pct = new Map(lista.map(x => [x, pctCompletamento({autore:chi, tmdbId:x.tmdbId})]));
     lista = [...lista].sort((a, b) => (pct.get(b) ?? -1) - (pct.get(a) ?? -1));
   }
-  barra.innerHTML = `<span>${conStato() ? 'Finiti o in corso, ancora senza recensione.' : (inSerie() ? 'Viste in Sala, ancora senza recensione.' : 'Visti in Sala, ancora senza recensione.')} Basta anche solo il voto.</span>
+  const cosa = conStato() ? 'Finiti o in corso' : (inSerie() ? 'Viste in Sala' : 'Visti in Sala');
+  barra.innerHTML = `<span>${mio ? cosa + ', ancora senza recensione. Basta anche solo il voto.' : cosa + ' da ' + esc(nomeDi(chi)) + ', ancora senza la sua recensione.'}</span>
     ${inGiochi() ? `<label class="rac-ord">Ordina <select id="rac-ordina"><option value="recenti">Più recenti</option><option value="completamento">Completamento</option></select></label>` : ''}
-    <button class="bottone piccolo secondario" id="rac-in-fila" title="Si apre il primo con «solo voto»; «Salva e prossimo» passa al successivo">⭐ Vota in fila, solo stelle</button>`;
+    ${mio ? `<button class="bottone piccolo secondario" id="rac-in-fila" title="Si apre il primo con «solo voto»; «Salva e prossimo» passa al successivo">⭐ Vota in fila, solo stelle</button>` : ''}`;
   const stato = x => conStato() ? (x.stato === 'corso' ? 'in corso' : 'finito') : (inSerie() ? 'vista' : 'visto');
   box.innerHTML = lista.map(x => {
-    const pct = inGiochi() ? pctCompletamento({autore:S.me, tmdbId:x.tmdbId}) : null;
-    return `<div class="rec-card rac-card${pct === 100 ? ' platino' : ''}" data-id="${x.tmdbId}">
+    const pct = inGiochi() ? pctCompletamento({autore:chi, tmdbId:x.tmdbId}) : null;
+    return `<div class="rec-card rac-card${pct === 100 ? ' platino' : ''}${mio ? '' : ' sola-lettura'}" data-id="${x.tmdbId}">
       <div class="rec-poster"><img hidden loading="lazy" decoding="async" alt=""><div class="segnaposto" style="background:url('${segnapostoSVG(x.titolo || '', x.tmdbId)}') center/cover"></div>
         ${pct === 100 ? platinoHTML() : badgeCompletamento(pct, {angolo:true})}</div>
       <div class="corpo"><h5 title="${esc(x.titolo || '')}">${esc(x.titolo || '')}</h5>
         <div class="sub">${stato(x)}${x.data ? (x.stato === 'corso' ? ' · ultima ' : ' il ') + esc(fmtGiorno(x.data)) : ''}</div>
-        ${trofeiScheda(S.me, x.tmdbId)}
-        <div class="rac-az">
+        ${trofeiScheda(chi, x.tmdbId)}
+        ${mio ? `<div class="rac-az">
           <button class="bottone piccolo" data-az="testo">✍ Recensisci</button>
           <button class="bottone piccolo secondario" data-az="voto" title="Solo il voto, senza testo">⭐</button>
-        </div></div>
+        </div>` : ''}</div>
     </div>`;
   }).join('');
   box.querySelectorAll('.rac-card').forEach(el => {
     const x = lista.find(y => String(y.tmdbId) === el.dataset.id);
     mostraLocandina(el.querySelector('.rec-poster'), {tmdbId:x.tmdbId, titolo:x.titolo, posterUrl:x.posterUrl});
-    el.onclick = e => {
+    if (mio) el.onclick = e => {
       const b = e.target.closest('[data-az]');
       avviaEditorDaTMDB(x.tmdbId, b && b.dataset.az === 'voto' ? {soloVoto:true} : {});
     };
   });
-  $('#rac-in-fila').onclick = () => avviaEditorDaTMDB(lista[0].tmdbId, {soloVoto:true});
+  if (mio) $('#rac-in-fila').onclick = () => avviaEditorDaTMDB(lista[0].tmdbId, {soloVoto:true});
   const ro = $('#rac-ordina');
   if (ro){ ro.value = S.racOrdina || 'recenti'; ro.onchange = () => { S.racOrdina = ro.value; disegnaRecensioni(); }; }
 }
@@ -6233,27 +6376,39 @@ function disegnaBachecaTrofei(sel, lista){
 function disegnaRecensioni(){
   if (!$('#rec-galleria')) return;
   disegnaStatoServizi();
-  const autori = [...new Set(S.recensioni.map(r => r.autore))];
-  const utenti = [S.me, ...autori.filter(a => a !== S.me)].filter(s => profiloDi(s));
-  const sel = (S.recUtente && profiloDi(S.recUtente)) ? S.recUtente : S.me;
-  $('#rec-utenti').innerHTML = utenti.map(s =>
-    `<button class="rec-utente${s===sel?' on':''}" data-u="${esc(s)}"><span class="pallino" style="background:${coloreDi(s)}"></span>${esc(nomeDi(s))}${s===S.me?' (io)':''}</button>`).join('');
-  const mio = sel === S.me;
-  $('#rec-nuova').style.display = mio ? '' : 'none';
-  $('#rec-export-tutte').style.display = (recensioniFiltrate(sel).length ? '' : 'none');
-
-  // da recensire (solo le mie) / recensiti: la prima volta si apre su quello che c'è da fare
+  // da recensire / recensiti (i miei) / persone: la prima volta si apre su quello che c'è da fare
   const nonRec = daRecensire();
   if (!S.racVista) S.racVista = nonRec.length ? 'dafare' : 'fatte';
-  $('#rec-utenti').hidden = utenti.length < 2;
+  // nelle Persone: l'elenco, oppure la pagina di una persona con le sue due parti
+  const persona = S.racVista === 'persone' && S.racPersona && profiloDi(S.racPersona) ? S.racPersona : null;
+  const sel = persona || S.me;
+  const daSel = persona && persona !== S.me ? daRecensire(persona) : nonRec;
+  const nRecSel = S.recensioni.filter(r => r.autore === sel).length;
+  const parte = persona ? (S.racPersonaVista || (nRecSel || !daSel.length ? 'fatte' : 'dafare')) : S.racVista;
+  $('#rec-nuova').style.display = sel === S.me ? '' : 'none';
   const tutteSel = recensioniFiltrate(sel);
+  $('#rec-export-tutte').style.display = tutteSel.length ? '' : 'none';
   $('#rac-n-dafare').textContent = nonRec.length || '';
   $('#rac-n-fatte').textContent = S.recensioni.filter(r => r.autore === S.me).length || '';
   $$('#rac-macro .rac-tab').forEach(t => { const on = t.dataset.rac === S.racVista; t.classList.toggle('on', on); t.setAttribute('aria-selected', on); });
-  $('#rac-macro').onclick = e => { const t = e.target.closest('[data-rac]'); if (!t) return; S.racVista = t.dataset.rac; disegnaRecensioni(); };
-  $('#rac-pan-dafare').hidden = S.racVista !== 'dafare';
-  $('#rac-pan-fatte').hidden = S.racVista !== 'fatte';
-  if (S.racVista === 'dafare'){ disegnaDaRecensire(nonRec); return; }
+  $('#rac-macro').onclick = e => {
+    const t = e.target.closest('[data-rac]'); if (!t) return;
+    S.racVista = t.dataset.rac;
+    if (S.racVista === 'persone') S.racPersona = null;   // dal pulsante si torna sempre all'elenco
+    disegnaRecensioni();
+  };
+  $('#rac-pan-persone').hidden = S.racVista !== 'persone';
+  $('#pers-griglia').hidden = !!persona;
+  $('#pers-testa').hidden = !persona;
+  if (S.racVista === 'persone' && !persona){
+    $('#rac-pan-dafare').hidden = $('#rac-pan-fatte').hidden = true;
+    disegnaPersone();
+    return;
+  }
+  if (persona) disegnaTestaPersona(persona, nRecSel, daSel.length, parte);
+  $('#rac-pan-dafare').hidden = parte !== 'dafare';
+  $('#rac-pan-fatte').hidden = parte !== 'fatte';
+  if (parte === 'dafare'){ disegnaDaRecensire(daSel, sel); return; }
   disegnaBachecaTrofei(sel, tutteSel);
 
   const so = $('#rec-ordina');
@@ -8401,6 +8556,7 @@ function disegnaImpostazioni(){
     <input type="number" step="0.05" id="imp-c-${k}" value="${S.config[k]}"></div>`).join('');
   const mio = mioProfilo();
   if (mio){ $('#imp-chip').style.background = mio.colore; $('#imp-pw').value = mio.password || ''; }
+  disegnaFotoImp();
   $('#imp-host').checked = S.host;
   disegnaGruppiImp();
   disegnaModiMiei();
@@ -8410,7 +8566,8 @@ function disegnaImpostazioni(){
       p.colore = c;
       await salvaMioProfilo();
       $('#imp-chip').style.background = c;
-      $('#io-colore').style.background = c;
+      mostraIoChip();
+      disegnaFotoImp();
       disegnaSala();
     });
   };
@@ -8723,12 +8880,11 @@ function agganciaGlobali(){
   };
   $('#sg-q').oninput = e => { S.segnQ = e.target.value; disegnaSegnalazioni(); };
   // ── Archivio recensioni ──
-  $('#rec-utenti').onclick = e => { const b = e.target.closest('[data-u]'); if (!b) return; S.recUtente = b.dataset.u; disegnaRecensioni(); };
   $('#rec-q').oninput = e => { S.recFiltri.q = e.target.value; disegnaRecensioni(); };
   $('#rec-ordina').onchange = e => { S.recFiltri.ordina = e.target.value; disegnaRecensioni(); };
   $('#rec-dir').onclick = () => { S.recFiltri.dir = S.recFiltri.dir === 'desc' ? 'asc' : 'desc'; $('#rec-dir').textContent = S.recFiltri.dir === 'desc' ? '↓ decr.' : '↑ cresc.'; disegnaRecensioni(); };
   $('#rec-nuova').onclick = modaleNuovaRecensione;
-  $('#rec-export-tutte').onclick = () => esportaTutteRecensioni((S.recUtente && profiloDi(S.recUtente)) ? S.recUtente : S.me);
+  $('#rec-export-tutte').onclick = () => esportaTutteRecensioni(chiRaccolta());
   // ── filtri Catalogo (tempo reale) ──
   $('#cat-q').oninput = e => { S.catFiltri.q = e.target.value; disegnaCatalogo(); };
   $('#cat-ordina').onchange = e => { S.catFiltri.ordina = e.target.value; disegnaCatalogo(); };
