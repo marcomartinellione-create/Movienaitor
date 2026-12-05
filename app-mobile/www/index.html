@@ -369,6 +369,7 @@
   .pchip{font-size:12.5px; padding:7px 11px; border-radius:999px; border:1px solid var(--linea); background:var(--bg2); color:var(--dim)}
   .pchip.con{border-color:var(--ok); color:#d3e8cc; background:#20301c}
   .pchip.non{border-color:var(--rosso2); color:#f2cecc; background:#331919}
+  .re-modo2{display:flex; gap:8px; margin:4px 0 10px}
   .etich{font-size:12px; letter-spacing:.12em; color:var(--dim); margin-top:12px}
   .etich.sotto{font-size:11px; letter-spacing:.06em; text-transform:uppercase; margin:8px 0 2px; color:var(--dim); opacity:.8}
   .pw-in{width:100%; background:var(--bg2); border:1px solid var(--linea); color:var(--testo); padding:12px; border-radius:10px; font:inherit; margin-top:8px}
@@ -5070,6 +5071,11 @@ function editorRecMobile(recOrig, opts={}){
   let streamRilevato=false;   // rilevo i servizi da TMDB una volta sola all'apertura
   // `null` = non ancora chiesti a RAWG; lista vuota = questo gioco non ha trofei
   let trofei=null, trofeiChiesti=false;
+  // con o senza testo: una recensione può essere anche solo il voto (come sul PC)
+  let soloVoto = ed && (opts.soloVoto != null ? !!opts.soloVoto
+    : (!opts.nuova && !!recOrig.votoPersonale && !(recOrig.sezioni || []).some(x => !sezioneVuota(x))));
+  if (soloVoto) bozza.sezioni = [];
+  const prossimoDaRec = () => filmVistiNonRecM().find(x => x.tmdbId !== bozza.tmdbId) || null;
   const complStato=()=>bozza.completamento||{};
   const presiOra=()=>(complStato().presi||[]);
   const pctOra=()=>{ const cm=complStato();
@@ -5145,6 +5151,9 @@ function editorRecMobile(recOrig, opts={}){
         </div>
         <button class="cambia" id="m-re-chiudi" style="font-size:18px">✕</button>
       </div>
+      ${ed ? `<div class="re-modo2" id="m-re-modo">
+        <button type="button" class="pchip${soloVoto ? '' : ' con'}" data-modo="testo">✍ Con testo</button>
+        <button type="button" class="pchip${soloVoto ? ' con' : ''}" data-modo="voto">⭐ Solo voto</button></div>` : ''}
       ${(inSerie() && bozza.tmdbId != null && stagioniDellaSerie(bozza.tmdbId).length) ? `
       <div class="re-stagioni2">
         <label><input type="checkbox" id="m-re-perstag"${bozza.stagione?' checked':''}${ed?'':' disabled'}> per stagioni</label>
@@ -5166,6 +5175,7 @@ function editorRecMobile(recOrig, opts={}){
         :`<div class="meta">${bozza.ultimaVisione?'👁 '+esc(dataBreve(bozza.ultimaVisione))+'  ':''}${conDoveVederlo() ? doveTestoM(bozza.doveVederlo) : ''}</div>`}
       ${inGiochi()?`<div class="etich">COMPLETAMENTO</div><div id="m-compl">${complHTML()}</div>`:''}
       ${ed?`<div style="margin:4px 0 8px">${bozza.tmdbId==null?'<span style="color:var(--rosso2);font-size:12px">⚠ nessun film collegato · </span>':''}<button class="linkbtn" id="m-re-collega" style="padding:2px 0">🔗 ${bozza.tmdbId!=null?'Cambia film':'Collega a TMDB'}</button></div>`:''}
+      <div id="m-re-testo-box"${soloVoto ? ' style="display:none"' : ''}>
       ${ed?`<div class="re-toolbar" id="m-re-toolbar">
         <button type="button" data-cmd="bold"><b>B</b></button>
         <button type="button" data-cmd="underline"><span style="text-decoration:underline">U</span></button>
@@ -5178,12 +5188,13 @@ function editorRecMobile(recOrig, opts={}){
       <div id="m-re-sezioni">${bozza.sezioni.map((s,i)=>sezioneHTMLm(s,i,ed)).join('')}</div>
       ${ed?`<button class="linkbtn" id="m-re-add-sez">＋ aggiungi sezione</button>
         <p class="meta" style="font-size:12px; margin:2px 0 0">Scrivi <b>[[</b> per citare un'altra recensione: si sceglie dall'elenco e diventa un rimando.</p>`:''}
+      </div>
       ${citate.length ? `<div class="re-citata">↩ Citata in ${citate.map((r, i) =>
           `<button data-cita="${i}">${modoDi(r) !== S.modo ? datiModo(modoDi(r)).ic + ' ' : ''}${
             esc((r.meta||{}).titolo || '—')}${r.stagione ? ' · S'+r.stagione : ''}${
             r.autore === S.me.slug ? '' : ' ('+esc(nomeDi(r.autore))+')'}</button>`).join('')}</div>` : ''}
       <div class="m-az" style="flex-wrap:wrap;gap:8px">
-        ${ed?`${bozza.creato?`<button class="ghost" id="m-re-del" style="color:var(--rosso2)">Elimina</button>`:''}<button class="primario" id="m-re-salva">Salva</button>`:`<button class="primario" id="m-re-chiudi2">Chiudi</button>`}
+        ${ed?`${bozza.creato?`<button class="ghost" id="m-re-del" style="color:var(--rosso2)">Elimina</button>`:''}${prossimoDaRec() ? '<button class="ghost" id="m-re-salva-pross">Salva e prossimo ›</button>' : ''}<button class="primario" id="m-re-salva">Salva</button>`:`<button class="primario" id="m-re-chiudi2">Chiudi</button>`}
       </div>`);
     $('#m-re-chiudi').onclick=chiudiModale;
     if($('#m-re-chiudi2')) $('#m-re-chiudi2').onclick=chiudiModale;
@@ -5302,10 +5313,30 @@ function editorRecMobile(recOrig, opts={}){
       vaiAStagione(e.target.checked ? (st[0] || 1) : null);
     };
     if ($('#m-re-stag-sel')) $('#m-re-stag-sel').onchange = e => vaiAStagione(parseInt(e.target.value, 10) || 1);
-    $('#m-re-salva').onclick=async()=>{ leggiCampi(); if(!voto && !bozza.sezioni.some(s=>!sezioneVuota(s))){ toast('Metti un voto o del testo',true); return; }
+    $$('#m-re-modo [data-modo]').forEach(b => b.onclick = () => {
+      leggiCampi();
+      const vuole = b.dataset.modo === 'voto';
+      if (vuole === soloVoto) return;
+      if (vuole && bozza.sezioni.some(x => !sezioneVuota(x))
+          && !confirm('Passare al solo voto? Il testo scritto finora viene tolto da questa recensione.')) return;
+      soloVoto = vuole;
+      bozza.sezioni = soloVoto ? [] : SEZIONI_DEFAULT.map(t => ({titolo:t, testo:''}));
+      render();
+    });
+    const salva = async (eProssimo) => {
+      leggiCampi();
+      if (soloVoto){
+        if (!voto){ toast('Metti il voto: con «solo voto» è quello che conta', true); return; }
+        bozza.sezioni = [];
+      } else if(!voto && !bozza.sezioni.some(s=>!sezioneVuota(s))){ toast('Metti un voto o del testo',true); return; }
+      const pross = eProssimo ? prossimoDaRec() : null;
       $('#m-re-salva').disabled=true; $('#m-re-salva').innerHTML='<span class="spin"></span>';
       try { await salvaRecensioneMobile(bozza); chiudiModale(); disegnaRecMobile(); toast('Recensione salvata 🎞'); }
-      catch(e){ $('#m-re-salva').disabled=false; $('#m-re-salva').textContent='Salva'; toast('Salvataggio non riuscito: '+e.message,true); } };
+      catch(e){ $('#m-re-salva').disabled=false; $('#m-re-salva').textContent='Salva'; return toast('Salvataggio non riuscito: '+e.message,true); }
+      if (pross) avviaEditorDaTMDBM(pross.tmdbId, {soloVoto});
+    };
+    $('#m-re-salva').onclick = () => salva(false);
+    if ($('#m-re-salva-pross')) $('#m-re-salva-pross').onclick = () => salva(true);
     if($('#m-re-del')) $('#m-re-del').onclick=()=>{ apriModale(`<div class="cap-titolo">
         <div class="cap-poster">${m.posterUrl ? `<img src="${esc(m.posterUrl)}" alt="">` : `<div class="cap-seg">${esc(m.titolo)}</div>`}</div>
         <div class="cap-testo"><h3 style="margin:0">Eliminare?</h3>
@@ -5329,14 +5360,14 @@ function modaleCercaFilmM(onScegli, opts={}){
   $('#rnm-q').oninput=cerca; if(opts.query){ $('#rnm-q').value=opts.query; cerca(); }
   setTimeout(()=>$('#rnm-q').focus(),50);
 }
-async function avviaEditorDaTMDBM(id){
-  const mia=miaRecMobile(id); if(mia) return editorRecMobile(mia);
+async function avviaEditorDaTMDBM(id, opts={}){
+  const mia=miaRecMobile(id); if(mia) return editorRecMobile(mia, opts);
   apriModale('<h3>Un attimo…</h3><p class="meta"><span class="spin"></span> recupero il film</p>');
   let d; try{ d=await dettagliFilm(id); }catch(e){ return toast('Scheda non recuperata',true); }
   const rec={ tmdbId:d.tmdbId, votoPersonale:0, doveVederlo:{streaming:[],fisico:[],percorso:''}, ultimaVisione:ultimaVisioneMia(d.tmdbId)||new Date().toISOString().slice(0,10),
     meta:{ titolo:d.titolo, anno:d.anno, generi:d.generi, regista:d.regista, durata:d.durata, paese:d.paese||'', cast:d.cast||[], keywords:d.keywords||[], voto:d.voto, votoFonte:d.votoFonte, locandina:d.locandina, posterUrl:d.posterUrl },
     sezioni: SEZIONI_DEFAULT.map(tt=>({titolo:tt,testo:''})), link:[] };
-  editorRecMobile(rec,{nuova:true});
+  editorRecMobile(rec,{...opts, nuova:true});
 }
 async function collegaTMDBM(bozza,id){
   apriModale('<h3>Un attimo…</h3><p class="meta"><span class="spin"></span> recupero il film</p>');

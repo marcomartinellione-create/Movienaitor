@@ -586,6 +586,32 @@ header .spazio{flex:1; min-width:0}
 .lib-num{font-size:12px; color:var(--dim)}
 .lib-az{font-size:12px; margin-top:2px; display:flex; flex-wrap:wrap; gap:4px 10px; align-items:center}
 .lib-stato{color:var(--dim2)}
+/* il menu dei giochi letti */
+.mg-testa{display:flex; align-items:center; gap:12px}
+.mg-testa h3{margin:0; flex:1}
+.mg-passo{font-size:12px; color:var(--dim2)}
+.mg-riepilogo{display:flex; flex-direction:column; gap:6px; margin:6px 0 12px}
+.mg-riepilogo b{display:inline-block; min-width:34px; color:var(--oro2)}
+.mg-barra{display:flex; align-items:center; gap:12px; margin:4px 0 6px}
+.mg-griglia{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:18px 14px;
+  max-height:56vh; overflow:auto; padding:6px 6px 10px}
+.mg-card{display:flex; flex-direction:column; gap:4px; min-width:0}
+.mg-cop-box{position:relative; aspect-ratio:2/3; border-radius:10px; overflow:hidden; background:var(--velluto3);
+  box-shadow:0 6px 18px rgba(0,0,0,.4); border:2px solid transparent; transition:border-color .15s, transform .15s}
+.mg-card:not(.lib-card) .mg-cop-box{cursor:pointer}
+.mg-cop{width:100%; height:100%; object-fit:cover; display:block}
+.mg-card.sel .mg-cop-box{border-color:var(--oro2); transform:translateY(-3px)}
+.mg-spunta{position:absolute; top:8px; left:8px; width:22px; height:22px; margin:0; accent-color:var(--oro2); cursor:pointer}
+.mg-srv{position:absolute; left:0; right:0; bottom:0; padding:18px 8px 6px; font-size:11px; color:#fff;
+  background:linear-gradient(transparent, rgba(0,0,0,.8)); pointer-events:none}
+.mg-tit{font-weight:600; font-size:14px; line-height:1.25; margin-top:4px; display:-webkit-box; -webkit-line-clamp:2;
+  -webkit-box-orient:vertical; overflow:hidden}
+.mg-num{font-size:12px; color:var(--dim)}
+.mg-sel{margin-top:3px; font-size:12px; padding:4px 6px; width:100%}
+.mg-cand{display:flex; flex-direction:column; gap:4px; margin-top:3px; font-size:12.5px}
+.mg-trova{font-size:12px; align-self:flex-start}
+.lib-card .lib-az{font-size:11.5px}
+.visto-servizi{font-size:11px; color:var(--dim); margin-top:2px}
 .risultato:hover{background:var(--velluto2)}
 .risultato img,.risultato .mini{width:40px; height:60px; object-fit:cover; border-radius:6px; background:var(--velluto3); flex:none}
 .risultato .r-anno{color:var(--dim2); font-size:13px}
@@ -695,6 +721,7 @@ header .spazio{flex:1; min-width:0}
 .re-stelle span.piena{color:var(--oro2)}
 .re-stelle span.mezza{background:linear-gradient(90deg,var(--oro2) 50%, var(--stella-off) 50%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent}
 .re-voto-num{color:var(--dim); font-size:13px}
+.re-modo{display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin:2px 0 10px}
 .re-riga{display:flex; gap:14px; flex-wrap:wrap; margin:4px 0 10px}
 .re-riga label{display:flex; align-items:center; gap:7px; color:var(--dim); font-size:13px}
 .re-riga input{background:var(--bg2); border:1px solid var(--velluto3); color:var(--crema); border-radius:8px; padding:7px 9px; font:inherit; font-size:13px}
@@ -2900,7 +2927,8 @@ async function sincronizzaPSN(lib){
     const {obiettivi, ...v} = vecchie.get(id) || {};
     nuove.set(id, {...v, servizio:'psn', id, titolo:g.name || g.localizedName || v.titolo || id,
       ore:orePSN(g.playDuration), ultima:giorno(g.lastPlayedDateTime) || v.ultima || null,
-      piattaforma:g.category === 'ps5_native_game' ? 'PS5' : 'PS4'});
+      piattaforma:g.category === 'ps5_native_game' ? 'PS5' : 'PS4',
+      immagine:g.imageUrl || g.localizedImageUrl || v.immagine || null});
   }
   const perTitolo = new Map();
   for (const f of nuove.values()){
@@ -2915,11 +2943,12 @@ async function sincronizzaPSN(lib){
     const piatt = String(r.trophyTitlePlatform || '');
     const cand = (perTitolo.get(normTitolo(r.trophyTitleName)) || []).filter(f => !f.obiettivi);
     const f = cand.find(x => piatt.includes(x.piattaforma)) || cand[0];
-    if (f){ f.obiettivi = ob; continue; }
+    if (f){ f.obiettivi = ob; if (!f.immagine) f.immagine = r.trophyTitleIconUrl || null; continue; }
     const id = String(r.npCommunicationId || ''); if (!id) continue;
     const v = vecchie.get(id) || {};
     nuove.set(id, {...v, servizio:'psn', id, titolo:r.trophyTitleName || v.titolo || id, ore:0,
-      ultima:giorno(r.lastUpdatedDateTime) || v.ultima || null, piattaforma:piatt.split(',')[0] || null, obiettivi:ob});
+      ultima:giorno(r.lastUpdatedDateTime) || v.ultima || null, piattaforma:piatt.split(',')[0] || null, obiettivi:ob,
+      immagine:r.trophyTitleIconUrl || v.immagine || null});
   }
   const pulite = [...nuove.values()];
   lib.fonti = [...lib.fonti.filter(f => f.servizio !== 'psn'), ...pulite];
@@ -2960,6 +2989,33 @@ function giocoDellaFonte(f, ind){
 }
 // Gli obiettivi presi: Steam li elenca uno per uno, PlayStation ne dà solo il numero.
 const nPresi = o => !o ? 0 : Array.isArray(o.presi) ? o.presi.length : (o.nPresi || 0);
+// ── Le copertine dei giochi letti ──
+// Steam ha la copertina verticale di ogni gioco (e il banner come ripiego); PlayStation dà
+// l'immagine del gioco con la lettura; poi la copertina dell'app; per ultimo il segnaposto.
+const STEAM_IMG = 'https://cdn.cloudflare.steamstatic.com/steam/apps/';
+function copertineFonte(f){
+  if (f.servizio === 'steam' && /^\d+$/.test(String(f.id))) return [STEAM_IMG + f.id + '/library_600x900.jpg', STEAM_IMG + f.id + '/header.jpg'];
+  return f.immagine ? [f.immagine] : [];
+}
+function copertinaApp(id){
+  if (id == null) return null;
+  for (const p of S.profili) for (const v of listaDiProfilo(p)) if (v.tmdbId === id && v.posterUrl) return v.posterUrl;
+  const r = S.recensioni.find(x => x.tmdbId === id && x.meta && x.meta.posterUrl);
+  if (r) return r.meta.posterUrl;
+  const v = S.storico.find(x => x.tmdbId === id && x.posterUrl);
+  return v ? v.posterUrl : null;
+}
+// Un'immagine con i suoi ripieghi: se una copertina manca, prova la successiva.
+function imgCopertina(urls, titolo, seme, cls){
+  const lista = [...new Set(urls.filter(Boolean))];
+  const seg = segnapostoSVG(titolo, seme);
+  return `<img class="${cls}" loading="lazy" alt="" src="${esc(lista[0] || seg)}" data-alt="${esc(lista.slice(1).join(' '))}" data-seg="${esc(seg)}" onerror="altraCopertina(this)">`;
+}
+function altraCopertina(img){
+  const resto = (img.dataset.alt || '').split(' ').filter(Boolean);
+  if (resto.length){ img.dataset.alt = resto.slice(1).join(' '); img.src = resto[0]; }
+  else { img.onerror = null; img.src = img.dataset.seg; }
+}
 // Le fonti di una persona per un gioco, e il loro riassunto: ore sommate, ultima partita
 // più recente, gli obiettivi del servizio dove si è più avanti.
 function riepilogoServizi(slug, id, ind){
@@ -3027,7 +3083,9 @@ async function disegnaServiziGioco(){
         <div class="aiuto">Su Steam: Profilo → Modifica profilo → Privacy → «Dettagli dei giochi» su <b>Pubblico</b>.
           Serve anche una chiave Steam (qui sopra, del gruppo, o fra le tue).</div>`}
     </div>
-    ${await campoPSN(lib)}`;
+    ${await campoPSN(lib)}
+    ${lib.fonti.some(f => f.servizio !== 'manuale') ? `<div class="campo"><button class="bottone piccolo secondario" id="sv-menu">🧭 Sistema i giochi letti</button>
+      <div class="aiuto">Confronta i giochi letti con la tua storia e ti propone cosa registrare.</div></div>` : ''}`;
   const occupa = (b, testo) => { if (b){ b.disabled = true; b.textContent = testo; } };
   if ($('#sv-steam-collega')) $('#sv-steam-collega').onclick = async () => {
     occupa($('#sv-steam-collega'), '⏳');
@@ -3047,6 +3105,7 @@ async function disegnaServiziGioco(){
       const r = await sincronizzaSteam(lib);
       toast(`Steam: ${r.giochi} giochi letti${r.obiettivi ? `, obiettivi di ${r.obiettivi}` : ''} 🎮`);
       if (inGiochi()){ disegnaCatalogo(); disegnaRecensioni(); }
+      await forseMenuLetti();
     } catch(e){ guastoServizio(e); }
     disegnaServiziGioco();
   };
@@ -3061,6 +3120,7 @@ async function disegnaServiziGioco(){
     if (inGiochi()){ disegnaCatalogo(); disegnaRecensioni(); }
   };
   agganciaPSN(lib, occupa);
+  if ($('#sv-menu')) $('#sv-menu').onclick = () => menuGiochiLetti();
 }
 
 // La voce PlayStation del pannello. Collegato «qui» vuol dire che la chiave sta su questo PC:
@@ -3120,6 +3180,7 @@ function agganciaPSN(lib, occupa){
       const r = await sincronizzaPSN(lib);
       toast(`PlayStation: ${r.giochi} giochi giocati, ${r.trofei} raccolte di trofei 🎮`);
       ridisegna();
+      await forseMenuLetti();
     } catch(e){ guastoServizio(e); }
     disegnaServiziGioco();
   };
@@ -3153,6 +3214,10 @@ async function modaleLibreria(){
     tutti:    () => true,
   };
   const mostrate = tutte.filter(viste[filtroLibreria.vista] || viste.tutti).filter(f => !q || normTitolo(f.titolo).includes(q));
+  // le copertine di ogni gioco da tutti i servizi: una scheda PlayStation senza immagine
+  // prende quella di Steam dello stesso gioco
+  const copPerGioco = new Map();
+  for (const f of tutte){ const id = giocoDellaFonte(f, ind); if (id != null) copPerGioco.set(id, [...(copPerGioco.get(id) || []), ...copertineFonte(f)]); }
   const riga = (f, i) => {
     const id = giocoDellaFonte(f, ind);
     const o = f.obiettivi;
@@ -3166,9 +3231,13 @@ async function modaleLibreria(){
            <button class="testo-link" data-az="no" data-i="${i}">non collegare</button>`
         : `<span class="lib-stato">da collegare</span> <button class="testo-link" data-az="collega" data-i="${i}">collega a…</button>
            <button class="testo-link" data-az="no" data-i="${i}">non collegare</button>`;
-    return `<div class="lib-riga">
-      <div class="lib-tit">${esc(f.titolo)} <span class="lib-srv">${esc(NOMI_SERVIZI[f.servizio] || f.servizio)}</span></div>
-      <div class="lib-num">${esc(numeri)}</div>
+    return `<div class="mg-card lib-card">
+      <div class="mg-cop-box">
+        ${imgCopertina([...copertineFonte(f), ...(copPerGioco.get(id) || []), copertinaApp(id)], f.titolo, f.servizio + f.id, 'mg-cop')}
+        <span class="mg-srv">${esc(NOMI_SERVIZI[f.servizio] || f.servizio)}</span>
+      </div>
+      <div class="mg-tit" title="${esc(f.titolo)}">${esc(f.titolo)}</div>
+      <div class="mg-num">${esc(numeri)}</div>
       <div class="lib-az">${stato}${(id != null && mie.has(id)) ? ' <span class="lib-stato">· in lista ✓</span>'
         : ` <button class="testo-link" data-az="lista" data-i="${i}">＋ in lista</button>`}</div>
     </div>`;
@@ -3184,11 +3253,20 @@ async function modaleLibreria(){
       ${[['giocati', 'Giocati'], ['collegare', 'Da collegare'], ['tutti', 'Tutti']].map(([k, t]) =>
         `<button class="pchip${filtroLibreria.vista === k ? ' con' : ''}" data-vista="${k}">${t}</button>`).join('')}
     </div>
-    <div class="lib-elenco" id="lib-elenco">${mostrate.slice(0, 300).map(f => riga(f, tutte.indexOf(f))).join('')
+    <div class="mg-griglia" id="lib-elenco">${mostrate.slice(0, 300).map(f => riga(f, tutte.indexOf(f))).join('')
       || '<div class="aiuto" style="padding:10px">Niente da mostrare qui.</div>'}${
       mostrate.length > 300 ? `<div class="aiuto" style="padding:10px">…e altri ${mostrate.length - 300}: filtra per titolo.</div>` : ''}</div>
-    <div class="m-azioni"><button class="bottone piccolo" id="lib-chiudi">Chiudi</button></div>`);
+    <div class="m-azioni" style="flex-wrap:wrap; gap:8px">
+      ${S.storico.some(v => v.importato && (v.partecipanti || []).includes(S.me)) ? '<button class="testo-link pericolo" id="lib-togli-imp">togli le partite registrate dai servizi</button>' : ''}
+      <span style="flex:1"></span>
+      ${inGiochi() ? '<button class="bottone piccolo secondario" id="lib-menu">🧭 Sistema i giochi letti</button>' : ''}
+      <button class="bottone piccolo" id="lib-chiudi">Chiudi</button></div>`);
+  $('#modale').classList.add('editor-grande');
   $('#lib-chiudi').onclick = chiudiModale;
+  if ($('#lib-menu')) $('#lib-menu').onclick = () => menuGiochiLetti();
+  if ($('#lib-togli-imp')) $('#lib-togli-imp').onclick = () => confermaModale(
+    'Togliere dallo storico tutte le partite che hai registrato dal menu dei giochi letti? Liste, recensioni e serate col gruppo restano; il menu te le riproporrà.',
+    'Togli', async () => { const n = await togliPartiteImportate(); toast(`${n} partite tolte dallo storico`); });
   $('#lib-q').oninput = e => { filtroLibreria.q = e.target.value; clearTimeout(modaleLibreria._t);
     modaleLibreria._t = setTimeout(async () => { await modaleLibreria(); const i = $('#lib-q'); if (i){ i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }, 250); };
   $$('.lib-filtri [data-vista]').forEach(b => b.onclick = () => { filtroLibreria.vista = b.dataset.vista; modaleLibreria(); });
@@ -3214,28 +3292,442 @@ async function modaleLibreria(){
     }
   };
 }
-// L'id del gioco dell'app per una fonte non collegata: lo slug RAWG che Wikidata conosce
-// (o, se RAWG è giù, il gioco provvisorio di Wikidata). null se non si sa con certezza.
-async function giocoPerFonte(f){
+// Il gioco dell'app per una fonte non collegata, con titolo e copertina: lo slug RAWG che
+// Wikidata conosce (o, se RAWG è giù, il gioco provvisorio di Wikidata), oppure il titolo
+// se la ricerca ne trova uno solo identico. null se non si sa con certezza.
+async function schedaPerFonte(f){
   if (!f.wdLetto) await completaDaWikidata([f]);
   if (f.rawgSlug){
-    try { return schedaRAWG(await chiamaRAWG(`games/${encodeURIComponent(f.rawgSlug)}`)).tmdbId; }
-    catch(e){ if (e.message === 'rawggiu' && f.wikidata) return idDaQ(f.wikidata); }
+    try { const d = schedaRAWG(await chiamaRAWG(`games/${encodeURIComponent(f.rawgSlug)}`)); return {id:d.tmdbId, titolo:d.titolo, posterUrl:d.posterUrl}; }
+    catch(e){ if (e.message === 'rawggiu' && f.wikidata) return {id:idDaQ(f.wikidata), titolo:f.titolo, posterUrl:null}; }
   } else if (f.wikidata && Date.now() < rawgGiuFinoA){
-    return idDaQ(f.wikidata);      // RAWG è giù da poco: il provvisorio, che poi si converte
+    return {id:idDaQ(f.wikidata), titolo:f.titolo, posterUrl:null};   // RAWG è giù da poco: il provvisorio
   } else if (!f.wikidata){
-    // nessun identificativo (PlayStation, o un gioco che Wikidata non conosce): il titolo,
-    // se la ricerca ne trova uno solo identico
+    // nessun identificativo (PlayStation, o un gioco che Wikidata non conosce): il titolo
     try {
       const t = normTitolo(f.titolo);
       const uguali = (await cercaGiochi(f.titolo)).filter(g => normTitolo(g.title) === t);
-      if (uguali.length === 1) return uguali[0].id;
+      if (uguali.length === 1) return {id:uguali[0].id, titolo:uguali[0].title, posterUrl:uguali[0].posterUrl || null};
     } catch(e){ /* si sceglie a mano */ }
   }
   return null;
 }
+const giocoPerFonte = async f => { const s = await schedaPerFonte(f); return s ? s.id : null; };
 const idDaQ = q => -parseInt(String(q).replace(/^Q/, ''), 10);
 const listaDiProfilo = p => (p && p[CHIAVI_MODO.giochi.lista]) || [];
+
+/* ════════════════ IL MENU DEI GIOCHI LETTI ════════════════
+   Dopo una lettura, l'app mette a confronto quello che dicono i servizi con la tua storia
+   (lista, partite, recensioni) e propone cosa registrare, una schermata per ogni caso. È
+   l'unico punto in cui i dati dei servizi diventano storia, ed è sempre una scelta tua:
+   la lettura, da sola, continua a non toccare niente. */
+const SOGLIA_PROVATO = 1;     // ore: sotto, il gioco è «provato appena»
+const GIORNI_RECENTE = 30;    // giocato da meno di così: si propone «in corso»
+const MESI_FERMO = 6;         // in corso, ma fermo sul servizio da più di così
+const giorniDaUltima = iso => iso ? giorniDa(iso) : Infinity;   // nessuna data: «tanto tempo fa»
+
+const CASI_LETTI = [
+  {k:'incerti', tit:'Abbinamenti incerti', azione:'Collega',
+   spiega:'Il titolo corrisponde a più giochi dell\'app. Scegli quello giusto, così ore e trofei vanno al posto giusto; «nessuno» lo tratta come un gioco nuovo.'},
+  {k:'inLista', tit:'In lista, e ci stai già giocando', azione:'Registra', stato:true, tutti:true,
+   spiega:'Sono nella tua lista da giocare, ma il servizio dice che ci hai già giocato. Registrali in corso (restano in lista) o finiti (passano fra i giocati).'},
+  {k:'finiti', tit:'Finiti sul servizio', azione:'Segna finiti', tutti:true,
+   spiega:'Hai tutti gli obiettivi o il platino, ma per l\'app sono ancora da giocare o in corso.'},
+  {k:'noti', tit:'Giocati, già nell\'app ma non nella tua storia', azione:'Registra', stato:true, tutti:true, cerca:true,
+   spiega:'Qualcuno del gruppo li conosce già; tu non li hai mai registrati.'},
+  {k:'nuovi', tit:'Giocati, sconosciuti all\'app', azione:'Registra', stato:true, tutti:true, cerca:true,
+   spiega:'Nessuno del gruppo li ha in lista: registrandoli l\'app li cerca su RAWG e li crea.'},
+  {k:'provati', tit:'Provati appena', azione:'Registra', stato:true, cerca:true,
+   spiega:`Meno di ${SOGLIA_PROVATO === 1 ? 'un\'ora' : SOGLIA_PROVATO + ' ore'} di gioco. Di solito non vale la pena di registrarli: spunta quelli che invece vuoi.`},
+  {k:'mai', tit:'Posseduti, mai giocati', azione:'Metti in lista', cerca:true,
+   spiega:'Li hai ma non li hai mai avviati. Puoi metterli nella tua lista da giocare.'},
+  {k:'fermi', tit:'Fermi da tempo', azione:'Applica', fermo:true,
+   spiega:`Per l'app sono in corso, ma sul servizio non ci giochi da più di ${MESI_FERMO} mesi.`},
+];
+const casoLetto = k => CASI_LETTI.find(c => c.k === k);
+
+// I giochi letti raggruppati: uno per gioco dell'app (o per titolo, se non è collegato),
+// con le fonti di tutti i servizi insieme, così lo stesso gioco su Steam e PlayStation
+// si sistema una volta sola.
+function gruppiLetti(lib, ind){
+  const per = new Map();
+  for (const f of lib.fonti){
+    if (f.servizio === 'manuale' || f.collegato === 'no') continue;
+    const id = giocoDellaFonte(f, ind);
+    const chiave = id != null ? 'g' + id : 't' + normTitolo(f.titolo);
+    let g = per.get(chiave);
+    if (!g){ g = {chiave, id, titolo:id != null ? (ind.titolo.get(id) || f.titolo) : f.titolo, fonti:[]}; per.set(chiave, g); }
+    g.fonti.push(f);
+  }
+  for (const g of per.values()){
+    g.ore = Math.round(g.fonti.reduce((s, f) => s + (f.ore || 0), 0) * 10) / 10;
+    g.trofei = g.fonti.reduce((s, f) => s + nPresi(f.obiettivi), 0);
+    g.ultima = g.fonti.map(f => f.ultima).filter(Boolean).sort().pop() || null;
+    g.completo = g.fonti.some(f => { const o = f.obiettivi; return o && o.totale && (o.platino || nPresi(o) >= o.totale); });
+    g.giocato = g.ore > 0 || g.trofei > 0;
+    g.provato = g.giocato && g.ore < SOGLIA_PROVATO && !g.trofei;
+    g.servizi = [...new Set(g.fonti.map(f => f.servizio))];
+    g.candidati = g.id == null ? [...(ind.perTitolo.get(normTitolo(g.titolo)) || [])] : [];
+  }
+  return [...per.values()];
+}
+// Il caso di un gruppo, o null se servizio e app già dicono la stessa cosa. Un gioco
+// finito non torna mai qui: le sue ore e i suoi trofei continuano ad aggiornarsi e basta.
+function casoDelGruppo(g, dec){
+  if (g.id == null){
+    if (g.candidati.length > 1 && dec[g.chiave + '|incerti'] !== 'nessuno') return 'incerti';
+    if (!g.giocato) return 'mai';
+    return g.provato ? 'provati' : 'nuovi';
+  }
+  const id = g.id;
+  if (giocoFinito(id, S.me)) return null;
+  if (giocoInCorso(id, S.me)){
+    if (g.completo) return 'finiti';
+    return (g.giocato && giorniDaUltima(g.ultima) > MESI_FERMO * 30.5) ? 'fermi' : null;
+  }
+  if (listaDi(mioProfilo()).some(v => v.tmdbId === id && entryAttiva(v, S.me))){
+    if (g.completo) return 'finiti';
+    return (g.giocato && !g.provato) ? 'inLista' : null;
+  }
+  if (miaRecensione(id)) return null;            // recensito: per l'app è già giocato
+  if (!g.giocato) return 'mai';
+  return g.provato ? 'provati' : 'noti';
+}
+const statoProposto = g => g.completo ? 'finito' : (giorniDaUltima(g.ultima) <= GIORNI_RECENTE ? 'corso' : 'finito');
+
+function casiDaSistemare(lib){
+  const ind = indiceGiochiNoti(), dec = lib.decisioni || {};
+  const per = Object.fromEntries(CASI_LETTI.map(c => [c.k, []]));
+  for (const g of gruppiLetti(lib, ind)){
+    const k = casoDelGruppo(g, dec);
+    if (!k || (dec[g.chiave + '|' + k] && dec[g.chiave + '|' + k] !== 'nessuno')) continue;
+    g.caso = k; per[k].push(g);
+  }
+  for (const k in per) per[k].sort((a, b) => String(b.ultima || '').localeCompare(String(a.ultima || '')) || b.ore - a.ore);
+  return per;
+}
+// Il menu si apre da solo dopo una lettura solo se c'è qualcosa che non ti ha mai mostrato.
+function novitaLetti(lib){
+  const m = lib.mostrati || {};
+  return Object.values(casiDaSistemare(lib)).flat().some(g => !m[g.chiave + '|' + g.caso]);
+}
+// Dopo una lettura: se ci sono novità, il menu (nei videogiochi, dove vive la storia dei giochi).
+async function forseMenuLetti(){
+  if (!inGiochi()){
+    toast('Giochi letti: apri i 🎮 Videogiochi per sistemarli (📚 La mia libreria → 🧭 Sistema)');
+    return;
+  }
+  const lib = await miaLibreria();
+  if (novitaLetti(lib)) menuGiochiLetti();
+}
+
+// Le informazioni per distinguere due giochi con lo stesso titolo.
+function infoGioco(id){
+  for (const p of S.profili) for (const v of listaDiProfilo(p)) if (v.tmdbId === id)
+    return [v.anno, (v.piattaforme || []).slice(0, 3).join(', '), v.regista].filter(Boolean).join(' · ');
+  const r = S.recensioni.find(x => x.tmdbId === id);
+  if (r && r.meta) return [r.meta.anno, r.meta.regista].filter(Boolean).join(' · ');
+  return 'gioco #' + id;
+}
+
+// Scrive più partite nello storico in un colpo solo (un'importazione ne porta centinaia).
+async function registraVisioni(voci){
+  if (!voci.length) return;
+  const attuale = await FS.readJSON(P('storico.json')) || {visioni:[]};
+  if (!Array.isArray(attuale.visioni)) attuale.visioni = [];
+  const ids = new Set(attuale.visioni.map(v => v.id));
+  for (const v of S.storico) if (!ids.has(v.id)){ attuale.visioni.push(v); ids.add(v.id); }
+  attuale.visioni.push(...voci);
+  await FS.writeJSON(P('storico.json'), attuale);
+  S.storico = attuale.visioni.sort((a, b) => String(a.data).localeCompare(String(b.data)));
+}
+async function togliVisioni(pred){
+  const attuale = await FS.readJSON(P('storico.json')) || {visioni:[]};
+  const viste = Array.isArray(attuale.visioni) ? attuale.visioni : [];
+  const ids = new Set(viste.map(v => v.id));
+  for (const v of S.storico) if (!ids.has(v.id)) viste.push(v);
+  const rimaste = viste.filter(v => !pred(v));
+  await FS.writeJSON(P('storico.json'), {...attuale, visioni:rimaste});
+  S.storico = rimaste.sort((a, b) => String(a.data || '').localeCompare(String(b.data || '')));
+  return viste.length - rimaste.length;
+}
+
+async function menuGiochiLetti(){
+  if (!inGiochi()) await cambiaModo('giochi');
+  const lib = await miaLibreria();
+  lib.decisioni = lib.decisioni || {};
+  lib.mostrati = lib.mostrati || {};
+  let per = casiDaSistemare(lib);
+  const iniziali = Object.fromEntries(CASI_LETTI.map(c => [c.k, per[c.k].length]));
+  for (const g of Object.values(per).flat()) lib.mostrati[g.chiave + '|' + g.caso] = 1;
+  await salvaMiaLibreria(lib);
+
+  // quello che questo giro scrive, per poterlo annullare
+  const giro = {storico:[], aggiunti:[], tolti:[], collegamenti:[], decisioni:[], conta:{finito:0, corso:0, lista:0, tolti:0, collegati:0}};
+  let passo = -1;                 // -1 riepilogo; poi l'indice in CASI_LETTI; CASI_LETTI.length = fine
+  let scelte = new Map();         // chiave → scelta della riga (stato, candidato, «togli»)
+  let spunte = new Set();         // chiavi spuntate
+
+  const numeri = g => [g.ore ? fmtOre(g.ore) + ' h' : (g.trofei ? 'ore non dette' : '0 h'),
+    g.trofei ? '🏆 ' + g.trofei + (g.completo ? ' 💎' : '') : '', g.ultima ? 'ultima ' + fmtGiorno(g.ultima) : ''].filter(Boolean).join(' · ');
+  const servizi = g => g.servizi.map(s => `<span class="lib-srv">${esc(NOMI_SERVIZI[s] || s)}</span>`).join(' ');
+
+  function prossimo(da){
+    per = casiDaSistemare(lib);
+    for (let i = da; i < CASI_LETTI.length; i++) if (per[CASI_LETTI[i].k].length) return i;
+    return CASI_LETTI.length;
+  }
+  function vai(i){
+    passo = i;
+    scelte = new Map(); spunte = new Set();
+    const c = CASI_LETTI[i];
+    if (c) for (const g of per[c.k]){
+      if (c.stato) scelte.set(g.chiave, statoProposto(g));
+      if (c.fermo) scelte.set(g.chiave, 'finito');
+      if (c.tutti) spunte.add(g.chiave);
+    }
+    mostra();
+  }
+
+  function rigaHTML(c, g){
+    const sc = scelte.get(g.chiave);
+    let scelta = '';
+    if (c.k === 'incerti') scelta = `<div class="mg-cand">${g.candidati.map(id =>
+        `<label><input type="radio" name="c-${esc(g.chiave)}" value="${id}"${sc === id ? ' checked' : ''}> ${esc(infoGioco(id))}</label>`).join('')}
+        <label><input type="radio" name="c-${esc(g.chiave)}" value="nessuno"${sc === 'nessuno' ? ' checked' : ''}> nessuno di questi</label></div>`;
+    else if (c.stato) scelta = `<select class="mg-sel" data-k="${esc(g.chiave)}">
+        <option value="finito"${sc === 'finito' ? ' selected' : ''}>✓ finito</option>
+        <option value="corso"${sc === 'corso' ? ' selected' : ''}>▶ in corso</option></select>`;
+    else if (c.fermo) scelta = `<select class="mg-sel" data-k="${esc(g.chiave)}">
+        <option value="finito"${sc === 'finito' ? ' selected' : ''}>✓ segna finito</option>
+        <option value="togli"${sc === 'togli' ? ' selected' : ''}>✕ togli dalla lista</option></select>`;
+    const spuntabile = c.k !== 'incerti', preso = spuntabile && spunte.has(g.chiave);
+    return `<div class="mg-card${preso ? ' sel' : ''}" data-k="${esc(g.chiave)}">
+      <div class="mg-cop-box"${spuntabile ? ' title="Clic per selezionare"' : ''}>
+        ${imgCopertina([...g.fonti.flatMap(copertineFonte), copertinaApp(g.id)], g.titolo, g.chiave, 'mg-cop')}
+        ${spuntabile ? `<input type="checkbox" class="mg-spunta" data-k="${esc(g.chiave)}"${preso ? ' checked' : ''}>` : ''}
+        <span class="mg-srv">${esc(g.servizi.map(x => NOMI_SERVIZI[x] || x).join(' + '))}</span>
+      </div>
+      <div class="mg-tit" title="${esc(g.titolo)}">${esc(g.titolo)}</div>
+      <div class="mg-num">${esc(numeri(g))}</div>
+      ${scelta}
+      ${c.cerca && g.id == null ? `<button class="testo-link mg-trova" data-k="${esc(g.chiave)}" title="Scegli tu il gioco giusto">trova…</button>` : ''}
+    </div>`;
+  }
+
+  function mostra(){
+    if (passo === -1){
+      const tot = Object.values(iniziali).reduce((s, n) => s + n, 0);
+      apriModale(`<h3>🧭 Sistemiamo i giochi letti</h3>
+        ${tot ? `<p class="aiuto-p">Ho confrontato i giochi letti dai servizi con la tua storia: ${tot} sono da sistemare.
+          Ti mostro un caso alla volta; in ogni schermata scegli se applicare a uno, ad alcuni o a tutti.</p>
+          <div class="mg-riepilogo">${CASI_LETTI.filter(c => iniziali[c.k]).map(c =>
+            `<div><b>${iniziali[c.k]}</b> ${esc(c.tit)}</div>`).join('')}</div>
+          <p class="aiuto">Quello che salti resta qui per la prossima volta; quello che ignori non viene più chiesto.</p>`
+        : `<p class="aiuto-p">Servizi e storia dicono la stessa cosa: non c'è niente da sistemare. ✓</p>`}
+        <div class="m-azioni">
+          <button class="bottone piccolo secondario" id="mg-dopo">${tot ? 'Più tardi' : 'Chiudi'}</button>
+          ${tot ? '<button class="bottone piccolo" id="mg-via">Inizia</button>' : ''}
+        </div>`);
+      $('#mg-dopo').onclick = chiudiModale;
+      if ($('#mg-via')) $('#mg-via').onclick = () => vai(prossimo(0));
+      return;
+    }
+    if (passo >= CASI_LETTI.length) return mostraFine();
+    const c = CASI_LETTI[passo], gruppi = per[c.k];
+    const restanti = CASI_LETTI.slice(passo).filter(x => per[x.k].length).length;
+    apriModale(`<div class="mg-testa"><h3>${esc(c.tit)}</h3>
+        <span class="mg-passo">${restanti > 1 ? `ancora ${restanti - 1} dopo questo` : 'ultimo'}</span>
+        <button class="re-x" id="mg-x" title="Chiudi">✕</button></div>
+      <p class="aiuto-p">${esc(c.spiega)}</p>
+      ${c.k === 'incerti' ? '' : `<div class="mg-barra"><button class="testo-link" id="mg-tutti">seleziona tutti</button>
+        <button class="testo-link" id="mg-nessuno">nessuno</button><span class="aiuto" id="mg-conta"></span></div>`}
+      <div class="mg-griglia" id="mg-elenco">${gruppi.map(g => rigaHTML(c, g)).join('')}</div>
+      <div class="aiuto" id="mg-stato"></div>
+      <div class="m-azioni" style="flex-wrap:wrap; gap:8px">
+        <button class="bottone piccolo secondario" id="mg-salta">Salta</button>
+        ${c.k === 'incerti' ? '' : '<button class="testo-link" id="mg-ignora">ignora i selezionati</button>'}
+        <span style="flex:1"></span>
+        ${c.k === 'incerti' ? '' : `<button class="bottone piccolo secondario" id="mg-tutto">${esc(c.azione)} a tutti (${gruppi.length})</button>`}
+        <button class="bottone piccolo" id="mg-sel">${esc(c.azione)}${c.k === 'incerti' ? '' : ' ai selezionati'}</button>
+      </div>`);
+    $('#modale').classList.add('editor-grande');
+    const conta = () => { const n = $('#mg-conta'); if (n) n.textContent = `${spunte.size} di ${gruppi.length} selezionati`; };
+    conta();
+    $('#mg-x').onclick = () => { chiudiModale(); ridisegnaDopoMenu(); };
+    $('#mg-salta').onclick = () => vai(prossimo(passo + 1));
+    if ($('#mg-tutti')) $('#mg-tutti').onclick = () => { gruppi.forEach(g => spunte.add(g.chiave)); mostra(); };
+    if ($('#mg-nessuno')) $('#mg-nessuno').onclick = () => { spunte.clear(); mostra(); };
+    $('#mg-elenco').onchange = e => {
+      const t = e.target;
+      if (t.classList.contains('mg-spunta')){
+        t.checked ? spunte.add(t.dataset.k) : spunte.delete(t.dataset.k);
+        t.closest('.mg-card').classList.toggle('sel', t.checked); conta();
+      }
+      else if (t.classList.contains('mg-sel')) scelte.set(t.dataset.k, t.value);
+      else if (t.type === 'radio') scelte.set(t.name.slice(2), t.value === 'nessuno' ? 'nessuno' : parseInt(t.value, 10));
+    };
+    $('#mg-elenco').onclick = e => {
+      // un clic sulla copertina la seleziona (o la toglie)
+      const cop = e.target.closest('.mg-cop-box');
+      if (cop && !e.target.classList.contains('mg-spunta')){ const cb = cop.querySelector('.mg-spunta'); if (cb) cb.click(); return; }
+      const b = e.target.closest('.mg-trova'); if (!b) return;
+      const g = gruppi.find(x => x.chiave === b.dataset.k); if (!g) return;
+      modaleCercaFilm(async id => {
+        collegaGruppo(g, id);
+        await salvaMiaLibreria(lib);
+        vai(prossimo(passo));                       // il gioco ora è collegato: può cambiare caso
+      }, {titolo:`Quale gioco è «${g.titolo}»?`, sub:'Scegli il gioco giusto: ore e trofei andranno lì.', query:g.titolo});
+    };
+    const esegui = async (quali) => {
+      if (!quali.length) return toast('Non hai scelto niente', true);
+      $$('#modale .m-azioni button').forEach(b => b.disabled = true);
+      try { await applicaCaso(c, quali); }
+      catch(e){ toast('Non riuscito: ' + e.message, true); }
+      await salvaMiaLibreria(lib);
+      vai(prossimo(passo));                         // stessa schermata se è rimasto qualcosa
+    };
+    $('#mg-sel').onclick = () => esegui(c.k === 'incerti'
+      ? gruppi.filter(g => scelte.has(g.chiave)) : gruppi.filter(g => spunte.has(g.chiave)));
+    if ($('#mg-tutto')) $('#mg-tutto').onclick = () => esegui(gruppi);
+    if ($('#mg-ignora')) $('#mg-ignora').onclick = async () => {
+      const quali = gruppi.filter(g => spunte.has(g.chiave));
+      if (!quali.length) return toast('Non hai scelto niente', true);
+      for (const g of quali) decidi(g, c.k, 'ignora');
+      await salvaMiaLibreria(lib);
+      vai(prossimo(passo));
+    };
+  }
+
+  function decidi(g, k, valore){
+    const ch = g.chiave + '|' + k;
+    giro.decisioni.push([ch, lib.decisioni[ch]]);
+    lib.decisioni[ch] = valore;
+  }
+  function collegaGruppo(g, id){
+    for (const f of g.fonti){
+      giro.collegamenti.push({f, gioco:f.gioco, collegato:f.collegato});
+      f.gioco = id; f.collegato = 'manuale';
+    }
+    giro.conta.collegati++;
+  }
+  const avanza = (i, n) => { const s = $('#mg-stato'); if (s) s.textContent = `⏳ ${i} di ${n}…`; };
+
+  // Il gioco dell'app di un gruppo non collegato: lo slug RAWG, il Q di Wikidata o il titolo.
+  async function schedaDelGruppo(g){
+    for (const f of g.fonti){ const s = await schedaPerFonte(f); if (s) return s; }
+    return null;
+  }
+
+  async function applicaCaso(c, quali){
+    const nuove = [], mancati = [];
+    const ora = new Date().toISOString();
+    if (c.k === 'incerti'){
+      for (const g of quali){
+        const sc = scelte.get(g.chiave);
+        if (sc === 'nessuno') decidi(g, 'incerti', 'nessuno');
+        else if (sc != null) collegaGruppo(g, sc);
+      }
+      return;
+    }
+    const mio = mioProfilo();
+    let profiloCambiato = false;
+    for (let i = 0; i < quali.length; i++){
+      const g = quali[i];
+      avanza(i + 1, quali.length);
+      let id = g.id, titolo = g.titolo, posterUrl = null;
+      if (id == null){
+        const s = await schedaDelGruppo(g);
+        if (!s){ mancati.push(g); continue; }
+        id = s.id; titolo = s.titolo || titolo; posterUrl = s.posterUrl || null;
+        collegaGruppo(g, id);
+      }
+      if (c.k === 'mai'){
+        if (listaDi(mio).some(v => v.tmdbId === id && entryAttiva(v, S.me))){ decidi(g, c.k, 'fatto'); continue; }
+        let d;
+        try { d = await dettagliFilm(id); } catch(e){ mancati.push(g); continue; }
+        const voce = {...d, desiderio:3, conChi:[], nonCon:[], aggiunto:ora};
+        listaDi(mio).push(voce); giro.aggiunti.push(voce); giro.conta.lista++;
+        profiloCambiato = true;
+        decidi(g, c.k, 'fatto');
+        continue;
+      }
+      const sc = c.fermo || c.stato ? scelte.get(g.chiave) : 'finito';
+      if (sc === 'togli'){
+        const L = listaDi(mio);
+        for (let j = L.length - 1; j >= 0; j--) if (L[j].tmdbId === id){ giro.tolti.push(L[j]); L.splice(j, 1); profiloCambiato = true; }
+        giro.conta.tolti++;
+        decidi(g, c.k, 'fatto');
+        continue;
+      }
+      // la data è quella dell'ultima partita sul servizio; il momento della registrazione
+      // (ts) è adesso, ed è quello che fa uscire il gioco dalla lista se è finito
+      const voce = {id:`${Date.now().toString(36)}-${i}-${S.me}`, data:g.ultima || oggiISO(), ts:ora,
+        tmdbId:id, titolo, partecipanti:[S.me], proponenti:[S.me], solo:true,
+        stato:sc === 'corso' ? 'corso' : 'finito', importato:g.servizi};
+      if (posterUrl) voce.posterUrl = posterUrl;
+      nuove.push(voce);
+      giro.conta[voce.stato === 'corso' ? 'corso' : 'finito']++;
+      decidi(g, c.k, 'fatto');
+    }
+    if (nuove.length){ await registraVisioni(nuove); giro.storico.push(...nuove.map(v => v.id)); }
+    if (profiloCambiato) await salvaMioProfilo();
+    if (mancati.length) toast(`${mancati.length} ${mancati.length === 1 ? 'gioco non trovato' : 'giochi non trovati'} su RAWG: usa «trova…» per sceglierli a mano`, true);
+  }
+
+  function mostraFine(){
+    const k = giro.conta;
+    const fatto = [k.finito && `${k.finito} registrati come finiti`, k.corso && `${k.corso} in corso`,
+      k.lista && `${k.lista} messi in lista`, k.tolti && `${k.tolti} tolti dalla lista`,
+      k.collegati && `${k.collegati} collegati`].filter(Boolean);
+    const qualcosa = giro.storico.length || giro.aggiunti.length || giro.tolti.length || giro.collegamenti.length || giro.decisioni.length;
+    apriModale(`<h3>🧭 Fatto</h3>
+      <p class="aiuto-p">${fatto.length ? esc(fatto.join(', ')) + '.' : 'Niente di registrato.'}</p>
+      ${k.finito + k.corso ? `<p class="aiuto">I giochi registrati sono fra i da recensire, nella pagina Recensioni: basta anche solo il voto.</p>` : ''}
+      <p class="aiuto">Ore e trofei continuano ad aggiornarsi a ogni lettura, anche sui giochi finiti.</p>
+      <div class="m-azioni">
+        ${qualcosa ? '<button class="testo-link pericolo" id="mg-annulla">annulla quello che ho fatto ora</button><span style="flex:1"></span>' : ''}
+        <button class="bottone piccolo" id="mg-chiudi">Chiudi</button>
+      </div>`);
+    $('#mg-chiudi').onclick = () => { chiudiModale(); ridisegnaDopoMenu(); };
+    if ($('#mg-annulla')) $('#mg-annulla').onclick = async () => {
+      $('#mg-annulla').disabled = true;
+      try {
+        if (giro.storico.length){ const ids = new Set(giro.storico); await togliVisioni(v => ids.has(v.id)); }
+        const mio = mioProfilo(), L = listaDi(mio);
+        if (giro.aggiunti.length || giro.tolti.length){
+          for (const v of giro.aggiunti){ const i = L.indexOf(v); if (i >= 0) L.splice(i, 1); }
+          L.push(...giro.tolti);
+          await salvaMioProfilo();
+        }
+        for (const x of giro.collegamenti.reverse()){
+          x.f.gioco = x.gioco; x.f.collegato = x.collegato;
+          if (x.gioco === undefined) delete x.f.gioco;
+          if (x.collegato === undefined) delete x.f.collegato;
+        }
+        for (const [ch, prima] of giro.decisioni.reverse()){ if (prima === undefined) delete lib.decisioni[ch]; else lib.decisioni[ch] = prima; }
+        await salvaMiaLibreria(lib);
+        toast('Annullato: tutto com\'era prima del menu');
+      } catch(e){ toast('Annullamento non riuscito: ' + e.message, true); }
+      chiudiModale(); ridisegnaDopoMenu();
+    };
+  }
+  mostra();
+}
+function ridisegnaDopoMenu(){
+  if (!inGiochi()) return;
+  disegnaCatalogo(); disegnaFiltri(); disegnaSala(); disegnaRecensioni(); disegnaArchivio();
+}
+// Toglie dallo storico tutte le partite che il menu ha registrato dai servizi (solo le mie,
+// solo quelle personali) e azzera le decisioni, così il menu le ripropone.
+async function togliPartiteImportate(){
+  const n = await togliVisioni(v => v.importato && v.solo && (v.partecipanti || []).length === 1 && v.partecipanti[0] === S.me);
+  const lib = await miaLibreria();
+  lib.decisioni = {}; lib.mostrati = {};
+  await salvaMiaLibreria(lib);
+  ridisegnaDopoMenu();
+  return n;
+}
 
 async function salvaImmagini(){ /* niente cache poster: gli URL remoti bastano */ }
 
@@ -4834,15 +5326,7 @@ function badgeStreaming(servizi){
   }).join('')}</span>`;
 }
 
-async function registraVisione(voce){
-  const attuale = await FS.readJSON(P('storico.json')) || {visioni:[]};
-  if (!Array.isArray(attuale.visioni)) attuale.visioni = [];
-  const ids = new Set(attuale.visioni.map(v => v.id));
-  for (const v of S.storico) if (!ids.has(v.id)){ attuale.visioni.push(v); ids.add(v.id); }
-  attuale.visioni.push(voce);
-  await FS.writeJSON(P('storico.json'), attuale);
-  S.storico = attuale.visioni.sort((a,b) => a.data.localeCompare(b.data));
-}
+const registraVisione = voce => registraVisioni([voce]);
 
 /* ════════════════════════ GATE ════════════════════════ */
 function gateBenvenuto(msg){
@@ -5300,6 +5784,12 @@ function editorRecensione(recOrig, opts={}){
   // `null` vuol dire «non ancora chiesti a RAWG»; una lista vuota vuol dire «questo gioco
   // non ha trofei», ed e' il caso in cui la percentuale la mette a mano una barra.
   let trofei = null, trofeiChiesti = false;
+  // con o senza testo: una recensione può essere anche solo il voto. Una già scritta col
+  // solo voto si riapre così; una nuova parte col testo, salvo che si arrivi da «salva e
+  // prossimo» in modalità solo voto
+  let soloVoto = editabile && (opts.soloVoto != null ? !!opts.soloVoto
+    : (!opts.nuova && !!recOrig.votoPersonale && !(recOrig.sezioni || []).some(x => !sezioneVuota(x))));
+  if (soloVoto) bozza.sezioni = [];
 
   function leggiCampi(){
     if (!editabile) return;
@@ -5428,6 +5918,10 @@ function editorRecensione(recOrig, opts={}){
         </div>
         <button class="re-x" id="re-chiudi" title="Chiudi">✕</button>
       </div>
+      ${editabile ? `<div class="re-modo" id="re-modo">
+        <button type="button" class="pchip${soloVoto ? '' : ' con'}" data-modo="testo">✍ Con testo</button>
+        <button type="button" class="pchip${soloVoto ? ' con' : ''}" data-modo="voto">⭐ Solo voto</button>
+        <span class="aiuto">${soloVoto ? 'basta il voto: niente testo da scrivere' : 'voto e testo, a sezioni'}</span></div>` : ''}
       ${(inSerie() && bozza.tmdbId != null && stagioniDellaSerie(bozza.tmdbId).length) ? `
       <div class="re-stagioni">
         <label class="re-perstag" title="Una recensione per stagione invece di una sola per tutta la serie">
@@ -5453,6 +5947,7 @@ function editorRecensione(recOrig, opts={}){
         : `<div class="m-meta">${bozza.ultimaVisione?'👁 '+esc(dataBreve(bozza.ultimaVisione))+'   ':''}${conDoveVederlo() ? doveTesto(bozza.doveVederlo) : ''}</div>`}
       ${inGiochi() ? `<div class="etich">COMPLETAMENTO</div><div id="re-compl">${complHTML()}</div>` : ''}
       ${editabile ? `<div style="margin:2px 0 10px">${bozza.tmdbId==null?`<span style="color:var(--rosso2);font-size:12px">⚠ ${NESSUN_COSA().toLowerCase()} ${LIBRERIA()} collegat${inSerie()?'a':'o'} (niente locandina) · </span>`:''}<button class="testo-link" id="re-collega">🔗 ${bozza.tmdbId!=null?`Cambia ${COSA()} collegat${inSerie()?'a':'o'}`:`Collega a ${LIBRERIA()}`}</button></div>` : ''}
+      <div id="re-testo-box"${soloVoto ? ' style="display:none"' : ''}>
       ${editabile ? `<div class="re-toolbar" id="re-toolbar">
         <button type="button" data-cmd="bold" title="Grassetto"><b>B</b></button>
         <button type="button" data-cmd="underline" title="Sottolineato"><span style="text-decoration:underline">U</span></button>
@@ -5465,13 +5960,14 @@ function editorRecensione(recOrig, opts={}){
       <div id="re-sezioni">${bozza.sezioni.map((s,i)=>sezioneHTML(s,i,editabile)).join('')}</div>
       ${editabile?`<button class="testo-link" id="re-add-sez" style="margin:6px 0 4px">＋ aggiungi sezione</button>
         <p class="aiuto" style="margin:2px 0 0">Scrivi <b>[[</b> per citare un'altra recensione: si sceglie dall'elenco e diventa un rimando.</p>`:''}
+      </div>
       ${citate.length ? `<div class="re-citata">↩ Citata in ${citate.map((r, i) =>
           `<button data-cita="${i}">${modoDi(r) !== S.modo ? datiModo(modoDi(r)).ic + ' ' : ''}${
             esc((r.meta||{}).titolo || '—')}${r.stagione ? ' · S'+r.stagione : ''}${
             r.autore === S.me ? '' : ' ('+esc(nomeDi(r.autore))+')'}</button>`).join('')}</div>` : ''}
       <div class="m-azioni" style="flex-wrap:wrap; gap:8px">
         <button class="bottone piccolo secondario" id="re-export">⬇ Esporta .md</button>
-        ${editabile?`<span style="flex:1"></span>${bozza.creato?`<button class="bottone piccolo secondario" id="re-del" style="color:var(--rosso2); border-color:var(--rosso2)">Elimina</button>`:''}<button class="bottone piccolo" id="re-salva">Salva</button>`:'<span style="flex:1"></span><button class="bottone piccolo" id="re-chiudi2">Chiudi</button>'}
+        ${editabile?`<span style="flex:1"></span>${bozza.creato?`<button class="bottone piccolo secondario" id="re-del" style="color:var(--rosso2); border-color:var(--rosso2)">Elimina</button>`:''}${prossimoDaRecensire() ? '<button class="bottone piccolo secondario" id="re-salva-pross" title="Salva e apri il prossimo titolo da recensire">Salva e prossimo ›</button>' : ''}<button class="bottone piccolo" id="re-salva">Salva</button>`:'<span style="flex:1"></span><button class="bottone piccolo" id="re-chiudi2">Chiudi</button>'}
       </div>`);
     $('#modale').classList.add('editor-grande');
     urlImmagine(m,'locandina').then(u => { const img = $('.re-poster img'); if (u && img){ img.src = u; img.hidden = false; const seg = $('.re-poster .segnaposto'); if (seg) seg.remove(); } });
@@ -5635,12 +6131,33 @@ function editorRecensione(recOrig, opts={}){
       vaiA(e.target.checked ? (stagioni[0] || 1) : null);
     };
     if ($('#re-stag-sel')) $('#re-stag-sel').onchange = e => vaiA(parseInt(e.target.value, 10) || 1);
-    $('#re-salva').onclick = async () => {
+    // il prossimo titolo visto e non ancora recensito (non questo), per recensirne tanti di fila
+    function prossimoDaRecensire(){
+      return filmVistiNonRecensiti().find(x => x.tmdbId !== bozza.tmdbId) || null;
+    }
+    $$('#re-modo [data-modo]').forEach(b => b.onclick = () => {
       leggiCampi();
-      if (!voto && !bozza.sezioni.some(s => !sezioneVuota(s))){ toast('Metti almeno un voto o una sezione', true); return; }
+      const vuole = b.dataset.modo === 'voto';
+      if (vuole === soloVoto) return;
+      if (vuole && bozza.sezioni.some(x => !sezioneVuota(x))
+          && !confirm('Passare al solo voto? Il testo scritto finora viene tolto da questa recensione.')) return;
+      soloVoto = vuole;
+      bozza.sezioni = soloVoto ? [] : SEZIONI_DEFAULT.map(t => ({titolo:t, testo:''}));
+      render();
+    });
+    const salva = async (eProssimo) => {
+      leggiCampi();
+      if (soloVoto){
+        if (!voto){ toast('Metti il voto: con «solo voto» è quello che conta', true); return; }
+        bozza.sezioni = [];
+      } else if (!voto && !bozza.sezioni.some(s => !sezioneVuota(s))){ toast('Metti almeno un voto o una sezione', true); return; }
+      const pross = eProssimo ? prossimoDaRecensire() : null;
       try { await salvaRecensione(bozza); chiudiModale(); disegnaRecensioni(); toast('Recensione salvata 🎞'); }
-      catch(e){ toast('Salvataggio non riuscito: '+e.message, true); }
+      catch(e){ return toast('Salvataggio non riuscito: '+e.message, true); }
+      if (pross) avviaEditorDaTMDB(pross.tmdbId, {soloVoto});
     };
+    $('#re-salva').onclick = () => salva(false);
+    if ($('#re-salva-pross')) $('#re-salva-pross').onclick = () => salva(true);
     if ($('#re-del')) $('#re-del').onclick = () => confermaModale(`Eliminare la recensione di «${m.titolo}»${bozza.stagione?` — Stagione ${bozza.stagione}`:''}?`, 'Elimina', async () => {
       try { await eliminaRecensione(bozza); chiudiModale(); disegnaRecensioni(); toast('Recensione eliminata'); }
       catch(e){ toast('Non riuscito: '+e.message, true); }
@@ -5686,16 +6203,16 @@ async function collegaTMDB(bozza, id){
   editorRecensione(bozza, {nuova: !bozza.creato});   // riapre l'editor coi metadati sovrascritti
   toast(`${COSA().charAt(0).toUpperCase()+COSA().slice(1)} collegat${inSerie()?'a':'o'}: metadati e copertina aggiornati ${datiModo(S.modo).ic}`);
 }
-async function avviaEditorDaTMDB(id){
+async function avviaEditorDaTMDB(id, opts = {}){
   const mia = miaRecensione(id);
-  if (mia) return editorRecensione(mia);
+  if (mia) return editorRecensione(mia, opts);
   apriModale(`<h3>Un attimo…</h3><p style="color:var(--dim)">Recupero i dati ${inSerie() ? 'della serie' : (inGiochi() ? 'del gioco' : (inLibri() ? 'del libro' : 'del film'))}.</p>`);
   let d; try { d = await dettagliFilm(id); } catch(e){ return apriModale(`<h3>Ahi</h3><p style="color:var(--dim)">Scheda non recuperata.</p><div class="m-azioni"><button class="bottone piccolo" onclick="chiudiModale()">Chiudi</button></div>`); }
   salvaImmagini(d).then(()=>{ S.urlCache.clear(); });
   const rec = { tmdbId:d.tmdbId, votoPersonale:0, doveVederlo:{streaming:[],fisico:[],percorso:''}, ultimaVisione:ultimaVisioneDi(d.tmdbId, S.me) || oggiISO(),
     meta:{ titolo:d.titolo, anno:d.anno, generi:d.generi, regista:d.regista, durata:d.durata, paese:d.paese||'', cast:d.cast||[], keywords:d.keywords||[], voto:d.voto, votoFonte:d.votoFonte, locandina:d.locandina, posterUrl:d.posterUrl },
     sezioni: SEZIONI_DEFAULT.map(tt => ({titolo:tt, testo:''})), link:[] };
-  editorRecensione(rec, {nuova:true});
+  editorRecensione(rec, {...opts, nuova:true});
 }
 
 // Markdown nel formato Obsidian di Marco (frontmatter + sezioni + voto /10)
@@ -6740,7 +7257,8 @@ function disegnaCatalogo(){
   // porta con sé anche la compagnia, la recensione no.
   const vistiMap = new Map();
   for (const vis of S.storico) if (vis.partecipanti.includes(S.me))
-    vistiMap.set(vis.tmdbId, {data:vis.data, titolo:vis.titolo, con:vis.partecipanti.filter(s => s !== S.me)});
+    vistiMap.set(vis.tmdbId, {data:vis.data, titolo:vis.titolo, con:vis.partecipanti.filter(s => s !== S.me),
+      posterUrl:vis.posterUrl || ((vistiMap.get(vis.tmdbId) || {}).posterUrl) || null});
   for (const r of S.recensioni){
     if (r.autore !== S.me) continue;
     const data = visioneRecensione(r.tmdbId, S.me);
@@ -6755,7 +7273,7 @@ function disegnaCatalogo(){
   const visti = [...vistiMap.entries()]
     .sort((a, b) => String(b[1].data).localeCompare(String(a[1].data)))
     .map(([id, vis]) => ({id, vis, voce:listaDi(mio).find(v => v.tmdbId === id)
-      || {tmdbId:id, ...(vis.meta || {}), titolo:vis.titolo}}));
+      || {tmdbId:id, ...(vis.meta || {}), titolo:vis.titolo, ...(vis.posterUrl ? {posterUrl:vis.posterUrl} : {})}}));
   $('#lista-visti').innerHTML = visti.map(({id, vis, voce}) => `<div class="scheda-film" data-visto="${id}">
       <div class="copertina">
         <img hidden><div class="segnaposto" style="background:url('${segnapostoSVG(voce.titolo, id)}') center/cover"></div>
@@ -6763,6 +7281,7 @@ function disegnaCatalogo(){
       </div>
       <div class="corpo">
         <h4>${esc(voce.titolo)}</h4>
+        ${inGiochi() && S.librerie.has(S.me) ? (t => t ? `<div class="visto-servizi">🎮 ${esc(t)}</div>` : '')(testoServizi(riepilogoServizi(S.me, id))) : ''}
         <div class="azioni">
           <button class="testo-link btn-riguarda" data-id="${id}">↺ ${inSerie() ? 'rimettila' : 'rimettilo'} in lista</button>
           <button class="testo-link pericolo btn-scorda" data-id="${id}" data-tit="${esc(vis.titolo || voce.titolo)}">rimuovi</button>

@@ -134,11 +134,13 @@ I parametri numerici sono modificabili in ⚙ Impostazioni e risiedono in `confi
 
 ## 7. Recensioni
 
-**In sintesi.** Ogni recensione è composta da un **voto** e da un testo articolato in **sezioni** rinominabili, riordinabili ed eliminabili. Le recensioni sono in sola lettura per i profili diversi dall'autore.
+**In sintesi.** Ogni recensione è composta da un **voto** e, facoltativamente, da un testo articolato in **sezioni** rinominabili, riordinabili ed eliminabili: una recensione può consistere anche nel solo voto. Le recensioni sono in sola lettura per i profili diversi dall'autore.
 
 ### Composizione
 
 - **Voto** — scala a mezze stelle; la frazione si ottiene selezionando la metà sinistra o destra della stella.
+- **Con testo o solo voto** — nell'editor si sceglie fra **✍ Con testo** e **⭐ Solo voto**, in tutte le categorie e anche sul telefono. Con «solo voto» la recensione consiste nel solo voto, che diventa obbligatorio; se è già stato scritto del testo, il passaggio al solo voto chiede conferma, perché il testo viene rimosso. Una recensione salvata senza testo si riapre in modalità «solo voto».
+- **Salva e prossimo** — se restano altri titoli da recensire, salva la recensione e apre subito il successivo, nella stessa modalità: consente di assegnare in sequenza i voti a molti titoli.
 - **Sezioni predefinite** — *Introduzione, Che ne penso, Momento preferito, Messaggio, A chi lo consiglio*. Le sezioni prive di contenuto non vengono salvate.
 - **Riferimenti incrociati** — la sequenza `[[` apre l'elenco delle recensioni esistenti e inserisce un collegamento. Il meccanismo opera **anche fra categorie diverse**. In calce è riportato l'elenco delle recensioni che citano quella corrente.
 - **Stato «in corso»** — mantiene la recensione in testa all'elenco fino al completamento.
@@ -192,8 +194,8 @@ Se RAWG non risponde, la ricerca dei videogiochi ripiega su **Wikidata**, che no
 
 - il profilo Steam deve avere i «Dettagli dei giochi» impostati su **Pubblico** ed è necessaria una chiave Steam, condivisa o personale;
 - per PlayStation si accede a playstation.com, si apre la pagina di Sony indicata nel pannello e se ne copia il codice `npsso`. Il codice viene usato una sola volta per ottenere da Sony una chiave di sola lettura, conservata **cifrata sul PC** e mai nella cartella condivisa; da un altro PC il codice va inserito di nuovo. PlayStation fornisce le ore dei giochi PS4 e PS5 e il numero di trofei di ogni titolo, compresi PS3 e PS Vita, per i quali le ore non sono disponibili. Sony non offre un servizio pubblico: il collegamento usa quello dell'app PlayStation e può smettere di funzionare se Sony lo modifica;
-- i dati letti risiedono nella libreria del profilo, `giochi/librerie/<nome>.json`, scritta soltanto dal titolare e visibile al gruppo; elenco, stato, recensioni e sessioni non vengono mai modificati dalla lettura;
-- ogni gioco del servizio viene associato a un titolo dell'applicazione in automatico, quando l'associazione è certa (identificativo RAWG tramite Wikidata, oppure titolo identico; per PlayStation vale soltanto il titolo). Il comando **📚 La mia libreria** consente di correggerla, escluderla o inserire un gioco nell'elenco;
+- i dati letti risiedono nella libreria del profilo, `giochi/librerie/<nome>.json`, scritta soltanto dal titolare e visibile al gruppo; la lettura, da sola, non modifica elenco, stato, recensioni e sessioni: questi cambiano soltanto con le scelte fatte nel menu **🧭 Sistema i giochi letti**, descritto più avanti;
+- ogni gioco del servizio viene associato a un titolo dell'applicazione in automatico, quando l'associazione è certa (identificativo RAWG tramite Wikidata, oppure titolo identico; per PlayStation vale soltanto il titolo). Il comando **📚 La mia libreria** mostra i giochi letti come griglia di copertine e consente di correggere l'associazione, escludere un gioco o inserirlo nell'elenco;
 - lo stesso titolo posseduto su più servizi conserva dati distinti: le ore si sommano, la percentuale mostrata è quella del servizio più avanzato;
 - la lettura è disponibile per ora soltanto nella versione desktop installata.
 
@@ -216,6 +218,22 @@ Se RAWG non risponde, la ricerca dei videogiochi ripiega su **Wikidata**, che no
 6. Se compare l'errore `SERV-04` (dopo alcune settimane, o dopo l'uscita da playstation.com su tutti i dispositivi), ripetere i passi da 1 a 4. Lo stesso vale per collegare PlayStation da un secondo PC.
 
 Il codice `npsso` equivale all'accesso al proprio account PlayStation: non va comunicato a nessuno né incollato altrove. Se è finito per errore in mani altrui, uscire da playstation.com lo rende inutilizzabile.
+
+#### Sistemare i giochi letti
+
+Dopo ogni lettura che porta novità si apre il menu **🧭 Sistema i giochi letti**, che confronta i dati dei servizi con la storia del profilo (elenco, partite, recensioni) e propone che cosa registrare. Il menu si riapre in qualsiasi momento dal pannello «Servizi di gioco» o da **📚 La mia libreria**; se la lettura avviene fuori dai Videogiochi, un avviso indica dove trovarlo.
+
+Il menu si apre con il riepilogo dei giochi da sistemare per ciascun caso, poi presenta **una schermata per caso**. I giochi compaiono come griglia di copertine, con ore, trofei e data dell'ultima sessione; un clic sulla copertina seleziona il gioco. In ogni schermata l'azione si applica **a tutti** i giochi del caso o **ai selezionati**; **ignora i selezionati** esclude i giochi dalla domanda in modo permanente, mentre **Salta** passa alla schermata successiva e lascia i giochi in attesa per la volta seguente. Dove la registrazione è la scelta ovvia i giochi sono già tutti selezionati; negli altri casi la selezione parte vuota.
+
+<table><thead><tr><th>Caso</th><th>Situazione</th><th>Azione</th></tr></thead><tbody><tr><td>Abbinamenti incerti</td><td>il titolo corrisponde a più giochi dell'applicazione</td><td>si sceglie il gioco giusto; «nessuno» lo tratta come gioco nuovo</td></tr><tr><td>In lista, e ci stai già giocando</td><td>il gioco è nell'elenco da giocare e il servizio riporta più di una semplice prova</td><td><strong>Registra</strong>: in corso (resta nell'elenco) o finito (passa fra i giocati)</td></tr><tr><td>Finiti sul servizio</td><td>tutti gli obiettivi o il platino, ma per l'applicazione il gioco è da giocare o in corso</td><td><strong>Segna finiti</strong></td></tr><tr><td>Giocati, già nell'app ma non nella tua storia</td><td>il gioco è noto al gruppo, ma il titolare non l'ha mai registrato</td><td><strong>Registra</strong></td></tr><tr><td>Giocati, sconosciuti all'app</td><td>nessun profilo del gruppo ha il gioco</td><td><strong>Registra</strong>: il titolo viene cercato su RAWG e creato; «trova…» consente di sceglierlo a mano</td></tr><tr><td>Provati appena</td><td>meno di un'ora di gioco e nessun trofeo</td><td><strong>Registra</strong>, soltanto i giochi selezionati</td></tr><tr><td>Posseduti, mai giocati</td><td>nessuna ora e nessun trofeo</td><td><strong>Metti in lista</strong>, con indice di preferenza 3</td></tr><tr><td>Fermi da tempo</td><td>in corso per l'applicazione, ma senza sessioni da oltre sei mesi</td><td><strong>segna finito</strong> oppure <strong>togli dalla lista</strong></td></tr></tbody></table>
+
+- la **data** della partita è quella dell'ultima sessione sul servizio (la più recente, se il gioco è su più servizi); in mancanza, la data del giorno;
+- lo **stato** proposto è *finito* se il gioco ha tutti gli obiettivi o il platino, *in corso* se l'ultima sessione risale a meno di 30 giorni, altrimenti *finito*; il menu sotto ciascuna copertina consente di cambiarlo gioco per gioco;
+- la partita risulta giocata dal solo titolare; un gioco registrato come finito esce dall'elenco da giocare;
+- ogni gioco registrato entra fra i **da recensire** della pagina Recensioni: ogni gioco deve avere la sua recensione, che può consistere anche nel solo voto (capitolo «Recensioni»);
+- un gioco finito non viene più proposto dal menu, ma ore e trofei continuano ad aggiornarsi a ogni lettura e restano visibili sotto la copertina fra i giocati e nella scheda del gioco.
+
+Al termine del menu, **annulla quello che ho fatto ora** riporta partite, elenco, collegamenti e scelte allo stato precedente. In **📚 La mia libreria**, **togli le partite registrate dai servizi** elimina tutte le partite registrate dal menu (soltanto quelle del titolare giocate da solo) e ripropone il menu da capo; le recensioni restano.
 
 ### Parametri della formula
 Coefficienti impiegati nel calcolo del punteggio: peso della coralità, entità del bonus di compagnia, passo di variazione dell'indice di soddisfazione. La definizione dei singoli fattori è riportata nel capitolo «Algoritmo di classifica». I valori risiedono in `config.json` e sono comuni a tutti i profili.
