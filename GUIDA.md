@@ -150,7 +150,7 @@ La recensione di un videogioco include un indice di completamento, determinato s
 
 - quando RAWG espone gli **obiettivi** del titolo, questi sono elencati e selezionabili singolarmente; la percentuale è calcolata sul rapporto fra selezionati e totale. Il comando **Platino** li seleziona integralmente;
 - in assenza di obiettivi la percentuale è impostata manualmente su scala 0–100;
-- quando un servizio collegato (Steam) fornisce gli obiettivi del titolo, la percentuale mostrata è la sua; quella impostata manualmente resta memorizzata e torna a valere se il servizio viene scollegato.
+- quando un servizio collegato (Steam, PlayStation) fornisce gli obiettivi del titolo, la percentuale mostrata è la sua; quella impostata manualmente resta memorizzata e torna a valere se il servizio viene scollegato.
 
 L'indice è rappresentato da un indicatore circolare a riempimento progressivo, completo al 100%.
 
@@ -183,18 +183,39 @@ Le chiavi abilitano l'interrogazione delle librerie online da cui provengono tit
 
 Le chiavi inserite in questa sezione sono **condivise** e valide per tutti i profili collegati alla stessa cartella. Ciascun profilo può in alternativa configurare **chiavi personali**, memorizzate nel proprio file e prevalenti su quelle condivise: la funzione consente di ripartire il carico ed evitare l'esaurimento della quota condivisa.
 
-<table><thead><tr><th>Categoria</th><th>Libreria</th><th>Chiave</th></tr></thead><tbody><tr><td>Film, Serie TV</td><td>TMDB</td><td>Gratuita — themoviedb.org → Impostazioni → API</td></tr><tr><td>Videogiochi</td><td>RAWG</td><td>Gratuita, 20.000 richieste mensili — rawg.io/apidocs</td></tr><tr><td>Videogiochi (Steam)</td><td>Steam</td><td>Gratuita — steamcommunity.com/dev/apikey; serve solo per collegare i profili Steam</td></tr><tr><td>Libri</td><td>Open Library</td><td>Non richiesta</td></tr></tbody></table>
+<table><thead><tr><th>Categoria</th><th>Libreria</th><th>Chiave</th></tr></thead><tbody><tr><td>Film, Serie TV</td><td>TMDB</td><td>Gratuita — themoviedb.org → Impostazioni → API</td></tr><tr><td>Videogiochi</td><td>RAWG</td><td>Gratuita, 20.000 richieste mensili — rawg.io/apidocs</td></tr><tr><td>Videogiochi (Steam)</td><td>Steam</td><td>Gratuita — steamcommunity.com/dev/apikey; serve solo per collegare i profili Steam</td></tr><tr><td>Videogiochi (PlayStation)</td><td>PlayStation Network</td><td>Non richiesta: si accede col codice npsso del proprio account</td></tr><tr><td>Libri</td><td>Open Library</td><td>Non richiesta</td></tr></tbody></table>
 
 Se RAWG non risponde, la ricerca dei videogiochi ripiega su **Wikidata**, che non richiede chiave: i risultati sono preceduti da un avviso e il titolo scelto entra in lista come **provvisorio** (⏳). La scheda provvisoria riporta titolo, anno, sviluppatore, editore, generi e piattaforme; mancano voto, ore di gioco, negozi e obiettivi. Al primo contatto riuscito con RAWG la voce viene completata automaticamente, conservando desiderio, compagnia e stato; nello stesso passaggio si aggiornano lo storico delle partite e le recensioni del titolo. Una chiave mancante o rifiutata non attiva il ripiego: va corretta.
 
 ### Servizi di gioco
-È possibile collegare il proprio profilo **Steam** (pannello «Servizi di gioco»). L'applicazione legge i giochi posseduti, le ore, la data dell'ultima sessione e gli obiettivi conseguiti, e li riporta accanto ai titoli dell'elenco, nella scheda del gioco («Chi ci ha giocato») e nella recensione. La lettura è **unidirezionale**: su Steam non viene scritto nulla, e l'applicazione desktop accetta soltanto richieste di lettura verso gli indirizzi del servizio.
+È possibile collegare il proprio profilo **Steam** e il proprio account **PlayStation** (pannello «Servizi di gioco»). L'applicazione legge i giochi, le ore, la data dell'ultima sessione e gli obiettivi o trofei conseguiti, e li riporta accanto ai titoli dell'elenco, nella scheda del gioco («Chi ci ha giocato») e nella recensione. La lettura è **unidirezionale**: sui servizi non viene scritto nulla, e l'applicazione desktop accetta soltanto richieste di lettura verso gli indirizzi previsti.
 
 - il profilo Steam deve avere i «Dettagli dei giochi» impostati su **Pubblico** ed è necessaria una chiave Steam, condivisa o personale;
+- per PlayStation si accede a playstation.com, si apre la pagina di Sony indicata nel pannello e se ne copia il codice `npsso`. Il codice viene usato una sola volta per ottenere da Sony una chiave di sola lettura, conservata **cifrata sul PC** e mai nella cartella condivisa; da un altro PC il codice va inserito di nuovo. PlayStation fornisce le ore dei giochi PS4 e PS5 e il numero di trofei di ogni titolo, compresi PS3 e PS Vita, per i quali le ore non sono disponibili. Sony non offre un servizio pubblico: il collegamento usa quello dell'app PlayStation e può smettere di funzionare se Sony lo modifica;
 - i dati letti risiedono nella libreria del profilo, `giochi/librerie/<nome>.json`, scritta soltanto dal titolare e visibile al gruppo; elenco, stato, recensioni e sessioni non vengono mai modificati dalla lettura;
-- ogni gioco del servizio viene associato a un titolo dell'applicazione in automatico, quando l'associazione è certa (identificativo RAWG tramite Wikidata, oppure titolo identico). Il comando **📚 La mia libreria** consente di correggerla, escluderla o inserire un gioco nell'elenco;
+- ogni gioco del servizio viene associato a un titolo dell'applicazione in automatico, quando l'associazione è certa (identificativo RAWG tramite Wikidata, oppure titolo identico; per PlayStation vale soltanto il titolo). Il comando **📚 La mia libreria** consente di correggerla, escluderla o inserire un gioco nell'elenco;
 - lo stesso titolo posseduto su più servizi conserva dati distinti: le ore si sommano, la percentuale mostrata è quella del servizio più avanzato;
 - la lettura è disponibile per ora soltanto nella versione desktop installata.
+
+#### Collegare Steam, passo per passo
+
+1. **La chiave Steam** (una volta sola, se il gruppo non ne ha già una): aprire `steamcommunity.com/dev/apikey`, accedere col proprio account Steam, scrivere come dominio un nome qualsiasi (per esempio `movienaitor`), accettare le condizioni e copiare la chiave. Steam la rilascia solo agli account che hanno speso almeno 5 dollari nel negozio e può chiedere la conferma dall'app Steam sul telefono.
+2. Incollare la chiave in ⚙ Impostazioni → «Chiavi API» → **Chiave Steam** e salvare: vale per tutto il gruppo. In alternativa può essere inserita fra le chiavi personali del proprio profilo.
+3. **La privacy del profilo**: su Steam, Profilo → Modifica profilo → Impostazioni privacy. Impostare «Il mio profilo» e «Dettagli dei giochi» su **Pubblico** e lasciare **non spuntata** la casella «Mantieni sempre privato il tempo di gioco totale», altrimenti le ore risultano a zero.
+4. **L'indirizzo del profilo**: aprire il proprio profilo Steam e copiarne l'indirizzo, del tipo `steamcommunity.com/id/<nome>` oppure `steamcommunity.com/profiles/7656…`. Nel programma Steam si ottiene col tasto destro sulla pagina → «Copia indirizzo pagina».
+5. In Movienaitor sul PC: ⚙ Impostazioni → «Servizi di gioco» → **Steam**, incollare l'indirizzo e premere **Collega**. La prima lettura parte da sola e può richiedere qualche minuto se i giochi sono molti.
+6. In seguito **🔄 Leggi da Steam** aggiorna ore e obiettivi; **📚 La mia libreria** mostra i giochi letti e consente di correggere i collegamenti.
+
+#### Collegare PlayStation, passo per passo
+
+1. Sul PC, nel browser abituale, accedere a **playstation.com** col proprio account (pulsante «Accedi» in alto a destra). Dal pannello di Movienaitor il collegamento «playstation.com» apre la pagina nel browser predefinito.
+2. Nello **stesso browser** aprire la pagina di Sony `ca.account.sony.com/api/v1/ssocookie` (collegamento «questa pagina di Sony» nel pannello). La pagina mostra una sola riga, del tipo `{"npsso":"…"}`.
+3. Copiare il codice fra le virgolette: 64 lettere e cifre. È accettata anche la riga intera.
+4. In Movienaitor sul PC: ⚙ Impostazioni → «Servizi di gioco» → **PlayStation**, incollare il codice nel campo «codice npsso» e premere **Collega**. Compare «Collegata come» seguito dal proprio nome PlayStation, e la prima lettura parte da sola.
+5. In seguito **🔄 Leggi da PlayStation** aggiorna ore e trofei; **📚 La mia libreria** mostra i giochi letti.
+6. Se compare l'errore `SERV-04` (dopo alcune settimane, o dopo l'uscita da playstation.com su tutti i dispositivi), ripetere i passi da 1 a 4. Lo stesso vale per collegare PlayStation da un secondo PC.
+
+Il codice `npsso` equivale all'accesso al proprio account PlayStation: non va comunicato a nessuno né incollato altrove. Se è finito per errore in mani altrui, uscire da playstation.com lo rende inutilizzabile.
 
 ### Parametri della formula
 Coefficienti impiegati nel calcolo del punteggio: peso della coralità, entità del bonus di compagnia, passo di variazione dell'indice di soddisfazione. La definizione dei singoli fattori è riportata nel capitolo «Algoritmo di classifica». I valori risiedono in `config.json` e sono comuni a tutti i profili.
@@ -249,7 +270,7 @@ Le due versioni espongono le **stesse funzioni**: chiavi di accesso, profilo, co
 
 In orientamento orizzontale, e su tablet, la Sala adotta una **disposizione a due colonne**: schermo a sinistra, partecipanti e riga di stato a destra.
 
-Il collegamento ai servizi di gioco (Steam) è per ora disponibile soltanto nella versione desktop.
+Il collegamento ai servizi di gioco (Steam, PlayStation) è per ora disponibile soltanto nella versione desktop.
 
 ---
 
@@ -276,7 +297,9 @@ Le validazioni («serve almeno un titolo») non hanno codice: non sono guasti.
 <tr><td>`RETE-03`</td><td>La libreria ha rifiutato la chiave.</td><td>Ricontrollare la chiave: spazi iniziali o finali ne determinano il rifiuto.</td></tr>
 <tr><td>`SERV-01`</td><td>Il profilo Steam non mostra i giochi.</td><td>Su Steam: Profilo → Modifica profilo → Privacy → «Dettagli dei giochi» su Pubblico.</td></tr>
 <tr><td>`SERV-02`</td><td>Profilo Steam non trovato.</td><td>Incollare l'indirizzo del profilo come appare nel browser.</td></tr>
-<tr><td>`SERV-03`</td><td>Steam si legge solo dall'applicazione installata.</td><td>Aprire Movienaitor installato sul PC, non la pagina nel browser.</td></tr>
+<tr><td>`SERV-03`</td><td>I servizi di gioco si leggono solo dall'applicazione installata.</td><td>Aprire Movienaitor installato sul PC, non la pagina nel browser.</td></tr>
+<tr><td>`SERV-04`</td><td>Il codice PlayStation non è più valido.</td><td>Accedere a playstation.com, riaprire la pagina di Sony col codice npsso e incollarlo di nuovo nelle Impostazioni.</td></tr>
+<tr><td>`SERV-05`</td><td>Il PC non può custodire la chiave PlayStation.</td><td>Serve il portachiavi di sistema: su Windows è sempre presente, su Linux va attivato (GNOME Keyring o KWallet).</td></tr>
 <tr><td>`CART-01`</td><td>Scrittura nella cartella condivisa non riuscita.</td><td>Verificare che la cartella sia raggiungibile e che vi sia spazio.</td></tr>
 <tr><td>`CART-02`</td><td>Lettura della cartella condivisa non riuscita.</td><td>Se la cartella è stata spostata, riselezionarla.</td></tr>
 <tr><td>`CART-03`</td><td>Il permesso sulla cartella non è più valido.</td><td>Riselezionare la cartella dalla schermata iniziale: i dati non subiscono alterazioni.</td></tr>
@@ -364,4 +387,4 @@ Lo schema è a tre cifre; le revisioni ordinarie incrementano l'ultima. Le due p
 
 ---
 
-*Manuale riferito alla versione 1.7.24. Le specifiche di dettaglio — formule, formati dei file, motivazioni delle scelte progettuali — sono documentate in SPECIFICA.md all'interno del progetto.*
+*Manuale riferito alla versione 1.7.25. Le specifiche di dettaglio — formule, formati dei file, motivazioni delle scelte progettuali — sono documentate in SPECIFICA.md all'interno del progetto.*

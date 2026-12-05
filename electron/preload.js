@@ -24,7 +24,12 @@ contextBridge.exposeInMainWorld('mvnFS', {
   apriPercorso:      (p)       => ipcRenderer.invoke('mvn:apriPercorso', p),
   versione:          ()        => ipcRenderer.invoke('mvn:versione'),
   // solo letture dai servizi di gioco: il main accetta GET verso un elenco fisso
-  leggiWeb:          (url)     => ipcRenderer.invoke('mvn:leggiWeb', url)
+  leggiWeb:          (url)     => ipcRenderer.invoke('mvn:leggiWeb', url),
+  // PlayStation: la chiave resta nel main, cifrata su questo PC; la pagina chiede solo letture
+  psnAccesso:        (slug, npsso) => ipcRenderer.invoke('mvn:psnAccesso', slug, npsso),
+  psnLeggi:          (slug, perc)  => ipcRenderer.invoke('mvn:psnLeggi', slug, perc),
+  psnScollega:       (slug)        => ipcRenderer.invoke('mvn:psnScollega', slug),
+  psnStato:          (slug)        => ipcRenderer.invoke('mvn:psnStato', slug)
 });
 
 contextBridge.exposeInMainWorld('mvnUpdate', {

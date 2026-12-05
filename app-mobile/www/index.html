@@ -856,7 +856,7 @@
 
 <script>
 /* ══════════════════ STATO ══════════════════ */
-const APP_VERSION = '1.7.24';
+const APP_VERSION = '1.7.25';
 const CONFIG_DEFAULT = { bonusCoralita:0.10, capCoralita:0.30, passoSoddisfazione:0.15, bonusCoppia:1.15, sogliaSpareggio:0.02 };
 const S = { treeUri:null, config:{}, profili:[], me:null, storico:[], modo:'film', gruppo:null,
   filtri:{ q:'', ordina:'aggiunto', dir:'desc', minDes:0, genere:[], annoDa:null, annoA:null },
@@ -3618,8 +3618,12 @@ const ERRORI = {
               rimedio:'Su Steam: Profilo → Modifica profilo → Privacy → «Dettagli dei giochi» su Pubblico.'},
   'SERV-02': {cosa:'Profilo Steam non trovato.',
               rimedio:'Incolla l\'indirizzo del profilo, come appare nel browser.'},
-  'SERV-03': {cosa:'Steam si legge solo dall\'app installata.',
+  'SERV-03': {cosa:'I servizi di gioco si leggono solo dall\'app installata.',
               rimedio:'Apri Movienaitor sul PC, non la pagina nel browser.'},
+  'SERV-04': {cosa:'Il codice PlayStation non vale più.',
+              rimedio:'Accedi a playstation.com, riapri la pagina di Sony col codice npsso e incollalo di nuovo in ⚙ Impostazioni.'},
+  'SERV-05': {cosa:'Questo PC non può custodire la chiave PlayStation.',
+              rimedio:'Serve il portachiavi del sistema: su Windows c\'è sempre, su Linux va attivato (GNOME Keyring o KWallet).'},
 
   // ── cartella condivisa ──
   'CART-01': {cosa:'Scrittura nella cartella condivisa non riuscita.',

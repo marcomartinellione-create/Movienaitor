@@ -577,6 +577,8 @@ header .spazio{flex:1; min-width:0}
 .m-meta .pallino{display:inline-block; width:10px; height:10px; border-radius:50%; vertical-align:middle}
 .lib-filtri{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:10px 0}
 .lib-filtri input{flex:1; min-width:160px}
+.passi-psn{margin:4px 0 10px; padding-left:20px}
+.passi-psn li{margin:2px 0}
 .lib-elenco{max-height:52vh; overflow:auto}
 .lib-riga{padding:8px 4px; border-bottom:1px solid rgba(255,255,255,.07)}
 .lib-tit{font-weight:600}
@@ -1287,7 +1289,7 @@ header .spazio{flex:1; min-width:0}
         <button class="bottone piccolo" id="imp-salva-api">Salva chiavi</button>
       </div>
       <div class="pannello">
-        <h3>SERVIZI DI GIOCO<span class="aiuto-q" tabindex="0">?<span class="tip">Collega il tuo profilo Steam: l'app legge i giochi che hai, le ore e gli obiettivi presi, e li mostra accanto ai giochi della lista e alle recensioni. Legge e basta: su Steam non scrive niente. I numeri finiscono nella tua libreria, nella cartella condivisa, e il gruppo li vede; la chiave resta dov'è sempre stata.</span></span></h3>
+        <h3>SERVIZI DI GIOCO<span class="aiuto-q" tabindex="0">?<span class="tip">Collega Steam e PlayStation: l'app legge i giochi che hai, le ore e gli obiettivi o trofei presi, e li mostra accanto ai giochi della lista e alle recensioni. Legge e basta: sui servizi non scrive niente. I numeri finiscono nella tua libreria, nella cartella condivisa, e il gruppo li vede; la chiave PlayStation resta cifrata su questo PC.</span></span></h3>
         <div id="imp-servizi-gioco"><div class="aiuto">…</div></div>
       </div>
       <div class="pannello">
@@ -1362,7 +1364,7 @@ header .spazio{flex:1; min-width:0}
 <script>
 'use strict';
 /* ════════════════════════ COSTANTI ════════════════════════ */
-const APP_VERSION = '1.7.24';
+const APP_VERSION = '1.7.25';
 const CONFIG_DEFAULT = {
   tmdbKey:'', rawgKey:'',
   sviluppo:false,        // true solo nella cartella di chi scrive l'app: vedi `segnInterne()`
@@ -2719,7 +2721,10 @@ function codiceServizio(e){
   if (m === 'steamkey')         return ['RETE-03', 'Steam'];
   if (m === 'steam-privato')    return ['SERV-01'];
   if (m === 'steam-nontrovato') return ['SERV-02'];
-  if (m === 'steam-browser')    return ['SERV-03'];
+  if (m === 'steam-browser' || m === 'servizio-browser') return ['SERV-03'];
+  if (m === 'psn-codice' || m === 'psn-scaduto')         return ['SERV-04'];
+  if (m === 'psn-cifratura')                             return ['SERV-05'];
+  if (/^psn/.test(m))           return ['RETE-02', 'PlayStation'];
   return ['RETE-02', 'Steam'];
 }
 const guastoServizio = e => guasto(...codiceServizio(e));
@@ -2834,6 +2839,95 @@ async function sincronizzaSteam(lib){
   return {giochi:pulite.length, obiettivi:daChiedere.length};
 }
 
+// ── PlayStation ──
+// Sony non ha un'API pubblica: le letture passano dal processo principale, che tiene la
+// chiave (cifrata su questo PC, mai nella cartella condivisa) e accetta solo i percorsi di
+// profilo, giochi e trofei. La pagina non vede mai né il codice né la chiave.
+const psnPronto = () => !!(window.mvnFS && window.mvnFS.psnLeggi);
+async function chiamaPSN(percorso){
+  if (!psnPronto()) throw new Error('servizio-browser');
+  const r = await window.mvnFS.psnLeggi(S.me, percorso);
+  if (r && (r.errore === 'scaduto' || r.errore === 'scollegato')) throw new Error('psn-scaduto');
+  if (!r || r.errore || r.status === 429 || r.status >= 500) throw new Error('psngiu');
+  if (r.status === 401 || r.status === 403) throw new Error('psn-scaduto');
+  if (r.status !== 200) throw new Error('psn ' + r.status);
+  try { return JSON.parse(r.testo); } catch(e){ throw new Error('psngiu'); }
+}
+// Tutte le pagine di un elenco PlayStation (limit/offset fino a totalItemCount). Si avanza
+// di quanto è arrivato davvero: Sony può dare pagine più corte di quelle chieste.
+async function paginePSN(percorso, chiave, passo){
+  const tutti = [];
+  for (let giro = 0; giro < 100; giro++){
+    const j = await chiamaPSN(`${percorso}${percorso.includes('?') ? '&' : '?'}limit=${passo}&offset=${tutti.length}`);
+    const pezzo = Array.isArray(j[chiave]) ? j[chiave] : [];
+    tutti.push(...pezzo);
+    const tot = j.totalItemCount;
+    if (!pezzo.length || (tot != null ? tutti.length >= tot : pezzo.length < passo)) break;
+  }
+  return tutti;
+}
+// «PT228H56M33S» (e, raramente, «P2DT3H…») → ore, con un decimale.
+function orePSN(d){
+  const m = /^P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:([\d.]+)S)?)?$/.exec(String(d || ''));
+  if (!m) return 0;
+  return Math.round(((+m[1] || 0) * 24 + (+m[2] || 0) + (+m[3] || 0) / 60 + (+m[4] || 0) / 3600) * 10) / 10;
+}
+const sommaTrofei = c => c ? (c.bronze || 0) + (c.silver || 0) + (c.gold || 0) + (c.platinum || 0) : 0;
+// Chi si è collegato: l'accountId e il nome PlayStation (il nome è solo per mostrarlo).
+async function profiloPSN(){
+  const s = await chiamaPSN('trophy/v1/users/me/trophySummary');
+  let onlineId = null;
+  try { onlineId = (await chiamaPSN(`userProfile/v1/internal/users/${encodeURIComponent(s.accountId)}/profiles`)).onlineId || null; }
+  catch(e){ /* il nome manca: il collegamento vale lo stesso */ }
+  return {accountId:s.accountId || null, onlineId};
+}
+/* La sincronizzazione con PlayStation: i giochi PS4/PS5 giocati (ore e ultima partita) e le
+   raccolte di trofei, che coprono anche PS3 e Vita. Bastano due elenchi, niente richieste per
+   gioco. I trofei vanno al gioco giocato con lo stesso titolo (e la stessa console, se ce
+   ne sono due); quelli rimasti senza diventano una fonte a sé, con le ore che non si sanno. */
+async function sincronizzaPSN(lib){
+  if (!psnPronto()) throw new Error('servizio-browser');
+  const [giocati, raccolte] = await Promise.all([
+    // l'elenco dei giocati può mancare (account vecchi, privacy): i trofei bastano lo stesso
+    paginePSN('gamelist/v2/users/me/titles?categories=ps4_game,ps5_native_game', 'titles', 200)
+      .catch(e => { if (/^psn \d/.test(e.message)) return []; throw e; }),
+    paginePSN('trophy/v1/users/me/trophyTitles', 'trophyTitles', 800)]);
+  const vecchie = new Map(lib.fonti.filter(f => f.servizio === 'psn').map(f => [f.id, f]));
+  const giorno = iso => iso ? String(iso).slice(0, 10) : null;
+  const nuove = new Map();
+  for (const g of giocati){
+    const id = String(g.titleId || ''); if (!id) continue;
+    const {obiettivi, ...v} = vecchie.get(id) || {};
+    nuove.set(id, {...v, servizio:'psn', id, titolo:g.name || g.localizedName || v.titolo || id,
+      ore:orePSN(g.playDuration), ultima:giorno(g.lastPlayedDateTime) || v.ultima || null,
+      piattaforma:g.category === 'ps5_native_game' ? 'PS5' : 'PS4'});
+  }
+  const perTitolo = new Map();
+  for (const f of nuove.values()){
+    const t = normTitolo(f.titolo);
+    if (!perTitolo.has(t)) perTitolo.set(t, []);
+    perTitolo.get(t).push(f);
+  }
+  for (const r of raccolte){
+    const totale = sommaTrofei(r.definedTrophies); if (!totale) continue;
+    const presi = r.earnedTrophies || {};
+    const ob = {totale, nPresi:sommaTrofei(presi), platino:!!presi.platinum, raccolta:r.npCommunicationId || null};
+    const piatt = String(r.trophyTitlePlatform || '');
+    const cand = (perTitolo.get(normTitolo(r.trophyTitleName)) || []).filter(f => !f.obiettivi);
+    const f = cand.find(x => piatt.includes(x.piattaforma)) || cand[0];
+    if (f){ f.obiettivi = ob; continue; }
+    const id = String(r.npCommunicationId || ''); if (!id) continue;
+    const v = vecchie.get(id) || {};
+    nuove.set(id, {...v, servizio:'psn', id, titolo:r.trophyTitleName || v.titolo || id, ore:0,
+      ultima:giorno(r.lastUpdatedDateTime) || v.ultima || null, piattaforma:piatt.split(',')[0] || null, obiettivi:ob});
+  }
+  const pulite = [...nuove.values()];
+  lib.fonti = [...lib.fonti.filter(f => f.servizio !== 'psn'), ...pulite];
+  lib.psn = {...lib.psn, sincronizzato:new Date().toISOString(), giochi:pulite.length};
+  await salvaMiaLibreria(lib);
+  return {giochi:giocati.length, trofei:raccolte.length};
+}
+
 // ── il collegamento fonte → gioco ──
 const normTitolo = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
   .replace(/[™®©]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
@@ -2864,6 +2958,8 @@ function giocoDellaFonte(f, ind){
   const c = ind.perTitolo.get(normTitolo(f.titolo));
   return (c && c.size === 1) ? [...c][0] : null;             // due giochi con quel titolo: non si indovina
 }
+// Gli obiettivi presi: Steam li elenca uno per uno, PlayStation ne dà solo il numero.
+const nPresi = o => !o ? 0 : Array.isArray(o.presi) ? o.presi.length : (o.nPresi || 0);
 // Le fonti di una persona per un gioco, e il loro riassunto: ore sommate, ultima partita
 // più recente, gli obiettivi del servizio dove si è più avanti.
 function riepilogoServizi(slug, id, ind){
@@ -2876,8 +2972,8 @@ function riepilogoServizi(slug, id, ind){
   for (const f of ff){
     const o = f.obiettivi;
     if (!o || !o.totale) continue;
-    const pct = Math.round((o.presi || []).length / o.totale * 100);
-    if (!obiettivi || pct > obiettivi.pct) obiettivi = {pct, presi:(o.presi || []).length, totale:o.totale, servizio:f.servizio};
+    const pct = Math.round(nPresi(o) / o.totale * 100);
+    if (!obiettivi || pct > obiettivi.pct) obiettivi = {pct, presi:nPresi(o), totale:o.totale, servizio:f.servizio};
   }
   return {fonti:ff, ore:Math.round(ff.reduce((s, f) => s + (f.ore || 0), 0) * 10) / 10,
     ultima:ff.map(f => f.ultima).filter(Boolean).sort().pop() || null, obiettivi};
@@ -2930,7 +3026,8 @@ async function disegnaServiziGioco(){
         </div>
         <div class="aiuto">Su Steam: Profilo → Modifica profilo → Privacy → «Dettagli dei giochi» su <b>Pubblico</b>.
           Serve anche una chiave Steam (qui sopra, del gruppo, o fra le tue).</div>`}
-    </div>`;
+    </div>
+    ${await campoPSN(lib)}`;
   const occupa = (b, testo) => { if (b){ b.disabled = true; b.textContent = testo; } };
   if ($('#sv-steam-collega')) $('#sv-steam-collega').onclick = async () => {
     occupa($('#sv-steam-collega'), '⏳');
@@ -2963,6 +3060,80 @@ async function disegnaServiziGioco(){
     disegnaServiziGioco();
     if (inGiochi()){ disegnaCatalogo(); disegnaRecensioni(); }
   };
+  agganciaPSN(lib, occupa);
+}
+
+// La voce PlayStation del pannello. Collegato «qui» vuol dire che la chiave sta su questo PC:
+// la libreria è condivisa, la chiave no, quindi da un altro PC serve di nuovo il codice.
+async function campoPSN(lib){
+  const ps = lib.psn || {};
+  const nome = ps.onlineId ? ` come <b>${esc(ps.onlineId)}</b>` : '';
+  if (!psnPronto()) return `<div class="campo"><label>PlayStation</label>
+    <div class="aiuto">${ps.accountId ? `Collegata${nome}. ` : ''}PlayStation si collega e si legge dall'app installata sul PC.</div></div>`;
+  const qui = !!((await window.mvnFS.psnStato(S.me).catch(() => null)) || {}).collegato;
+  const quando = ps.sincronizzato ? new Date(ps.sincronizzato).toLocaleString('it-IT', {dateStyle:'medium', timeStyle:'short'}) : null;
+  if (ps.accountId && qui) return `<div class="campo"><label>PlayStation</label>
+    <div class="aiuto">Collegata${nome} · ${quando ? `ultima lettura ${esc(quando)}, ${ps.giochi || 0} giochi` : 'mai letta'}</div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px">
+      <button class="bottone piccolo" id="sv-psn-sinc">🔄 Leggi da PlayStation</button>
+      <button class="bottone piccolo secondario" id="sv-psn-lib">📚 La mia libreria</button>
+      <button class="testo-link pericolo" id="sv-psn-togli">scollega</button>
+    </div></div>`;
+  return `<div class="campo"><label>PlayStation</label>
+    ${ps.accountId ? `<div class="aiuto">Collegata${nome} da un altro PC: per leggere da qui serve di nuovo il codice
+      (oppure <button class="testo-link pericolo" id="sv-psn-togli">scollega</button>).</div>` : ''}
+    <ol class="aiuto passi-psn">
+      <li>Accedi a <button class="testo-link" data-esterno="https://www.playstation.com/">playstation.com</button> col tuo account.</li>
+      <li>Nello stesso browser apri <button class="testo-link" data-esterno="https://ca.account.sony.com/api/v1/ssocookie">questa pagina di Sony</button>: mostra <code>{"npsso":"…"}</code>.</li>
+      <li>Copia il codice fra le virgolette (64 lettere e cifre) e incollalo qui.</li>
+    </ol>
+    <div style="display:flex; gap:10px">
+      <input type="password" id="sv-psn-codice" placeholder="codice npsso" style="flex:1" spellcheck="false" autocomplete="off">
+      <button class="bottone piccolo" id="sv-psn-collega">Collega</button>
+    </div>
+    <div class="aiuto">Il codice serve una volta sola: l'app lo scambia con Sony per una chiave di sola lettura, che resta
+      cifrata su questo PC e non finisce nella cartella condivisa. Il codice apre il tuo account: non darlo a nessun altro.</div></div>`;
+}
+function agganciaPSN(lib, occupa){
+  const box = $('#imp-servizi-gioco'); if (!box) return;
+  box.querySelectorAll('[data-esterno]').forEach(a => a.onclick = e => { e.preventDefault(); apriEsterno(a.dataset.esterno); });
+  const ridisegna = () => { if (inGiochi()){ disegnaCatalogo(); disegnaRecensioni(); } };
+  if ($('#sv-psn-collega')) $('#sv-psn-collega').onclick = async () => {
+    const codice = $('#sv-psn-codice').value;
+    occupa($('#sv-psn-collega'), '⏳');
+    try {
+      const r = await window.mvnFS.psnAccesso(S.me, codice);
+      if (!r || !r.ok) throw new Error(!r ? 'psngiu' : r.errore === 'codice' ? 'psn-codice' : r.errore === 'cifratura' ? 'psn-cifratura' : 'psngiu');
+      const p = await profiloPSN();
+      // un altro account PlayStation al posto del precedente: i suoi dati non valgono più
+      if (lib.psn && lib.psn.accountId && lib.psn.accountId !== p.accountId) lib.fonti = lib.fonti.filter(f => f.servizio !== 'psn');
+      lib.psn = {...(lib.psn && lib.psn.accountId === p.accountId ? lib.psn : {}), ...p};
+      await salvaMiaLibreria(lib);
+      toast('PlayStation collegata: leggo giochi e trofei…');
+      await disegnaServiziGioco();
+      $('#sv-psn-sinc') && $('#sv-psn-sinc').click();
+    } catch(e){ guastoServizio(e); disegnaServiziGioco(); }
+  };
+  if ($('#sv-psn-sinc')) $('#sv-psn-sinc').onclick = async () => {
+    occupa($('#sv-psn-sinc'), '⏳ leggo…');
+    try {
+      const r = await sincronizzaPSN(lib);
+      toast(`PlayStation: ${r.giochi} giochi giocati, ${r.trofei} raccolte di trofei 🎮`);
+      ridisegna();
+    } catch(e){ guastoServizio(e); }
+    disegnaServiziGioco();
+  };
+  if ($('#sv-psn-lib')) $('#sv-psn-lib').onclick = () => modaleLibreria();
+  if ($('#sv-psn-togli')) $('#sv-psn-togli').onclick = async () => {
+    if (!confirm('Scollego PlayStation? Le ore e i trofei letti spariscono dalla tua libreria e la chiave viene tolta da questo PC. Liste, recensioni e serate restano come sono.')) return;
+    if (psnPronto()) await window.mvnFS.psnScollega(S.me).catch(() => {});
+    lib.fonti = lib.fonti.filter(f => f.servizio !== 'psn');
+    delete lib.psn;
+    await salvaMiaLibreria(lib);
+    toast('PlayStation scollegata');
+    disegnaServiziGioco();
+    ridisegna();
+  };
 }
 
 // ── La mia libreria: tutti i giochi dei servizi, coi loro collegamenti ──
@@ -2974,16 +3145,19 @@ async function modaleLibreria(){
   const tutte = lib.fonti.filter(f => f.servizio !== 'manuale')
     .sort((a, b) => String(b.ultima || '').localeCompare(String(a.ultima || '')) || (b.ore || 0) - (a.ore || 0));
   const q = normTitolo(filtroLibreria.q);
+  // giocato: ci sono ore, o almeno un trofeo (PS3 e Vita le ore non le dicono)
+  const giocato = f => (f.ore || 0) > 0 || nPresi(f.obiettivi) > 0;
   const viste = {
-    giocati:  f => (f.ore || 0) > 0,
-    collegare:f => (f.ore || 0) > 0 && giocoDellaFonte(f, ind) == null && f.collegato !== 'no',
+    giocati:  giocato,
+    collegare:f => giocato(f) && giocoDellaFonte(f, ind) == null && f.collegato !== 'no',
     tutti:    () => true,
   };
   const mostrate = tutte.filter(viste[filtroLibreria.vista] || viste.tutti).filter(f => !q || normTitolo(f.titolo).includes(q));
   const riga = (f, i) => {
     const id = giocoDellaFonte(f, ind);
     const o = f.obiettivi;
-    const numeri = `${fmtOre(f.ore || 0)} h${f.ultima ? ' · ultima ' + fmtGiorno(f.ultima) : ''}${o && o.totale ? ` · 🏆 ${(o.presi || []).length}/${o.totale}` : ''}`;
+    const numeri = `${f.ore || !o ? fmtOre(f.ore || 0) + ' h' : 'ore non dette'}${f.piattaforma ? ' · ' + f.piattaforma : ''}${
+      f.ultima ? ' · ultima ' + fmtGiorno(f.ultima) : ''}${o && o.totale ? ` · 🏆 ${nPresi(o)}/${o.totale}${o.platino ? ' 💎' : ''}` : ''}`;
     const stato = f.collegato === 'no'
       ? `<span class="lib-stato">non collegato, per scelta</span> <button class="testo-link" data-az="auto" data-i="${i}">rimetti automatico</button>`
       : id != null
@@ -2999,12 +3173,12 @@ async function modaleLibreria(){
         : ` <button class="testo-link" data-az="lista" data-i="${i}">＋ in lista</button>`}</div>
     </div>`;
   };
-  const st = lib.steam || {};
+  const letto = (lib.steam || {}).sincronizzato || (lib.psn || {}).sincronizzato;
   apriModale(`
     <h3>La mia libreria</h3>
     <p class="aiuto-p">I giochi che i servizi collegati dicono che hai. Il collegamento a un gioco dell'app
       è automatico quando è sicuro; qui lo correggi. Liste e recensioni non si toccano.</p>
-    ${st.sincronizzato ? '' : '<p class="aiuto">Steam non è ancora stato letto: «Leggi da Steam» nelle Impostazioni.</p>'}
+    ${letto ? '' : '<p class="aiuto">Nessun servizio è ancora stato letto: «Leggi» nelle Impostazioni, alla voce del servizio.</p>'}
     <div class="lib-filtri">
       <input type="search" id="lib-q" placeholder="🔎 filtra per titolo…" value="${esc(filtroLibreria.q)}" autocomplete="off">
       ${[['giocati', 'Giocati'], ['collegare', 'Da collegare'], ['tutti', 'Tutti']].map(([k, t]) =>
@@ -3049,6 +3223,14 @@ async function giocoPerFonte(f){
     catch(e){ if (e.message === 'rawggiu' && f.wikidata) return idDaQ(f.wikidata); }
   } else if (f.wikidata && Date.now() < rawgGiuFinoA){
     return idDaQ(f.wikidata);      // RAWG è giù da poco: il provvisorio, che poi si converte
+  } else if (!f.wikidata){
+    // nessun identificativo (PlayStation, o un gioco che Wikidata non conosce): il titolo,
+    // se la ricerca ne trova uno solo identico
+    try {
+      const t = normTitolo(f.titolo);
+      const uguali = (await cercaGiochi(f.titolo)).filter(g => normTitolo(g.title) === t);
+      if (uguali.length === 1) return uguali[0].id;
+    } catch(e){ /* si sceglie a mano */ }
   }
   return null;
 }
@@ -4238,8 +4420,12 @@ const ERRORI = {
               rimedio:'Su Steam: Profilo → Modifica profilo → Privacy → «Dettagli dei giochi» su Pubblico.'},
   'SERV-02': {cosa:'Profilo Steam non trovato.',
               rimedio:'Incolla l\'indirizzo del profilo, come appare nel browser.'},
-  'SERV-03': {cosa:'Steam si legge solo dall\'app installata.',
+  'SERV-03': {cosa:'I servizi di gioco si leggono solo dall\'app installata.',
               rimedio:'Apri Movienaitor sul PC, non la pagina nel browser.'},
+  'SERV-04': {cosa:'Il codice PlayStation non vale più.',
+              rimedio:'Accedi a playstation.com, riapri la pagina di Sony col codice npsso e incollalo di nuovo in ⚙ Impostazioni.'},
+  'SERV-05': {cosa:'Questo PC non può custodire la chiave PlayStation.',
+              rimedio:'Serve il portachiavi del sistema: su Windows c\'è sempre, su Linux va attivato (GNOME Keyring o KWallet).'},
 
   // ── cartella condivisa ──
   'CART-01': {cosa:'Scrittura nella cartella condivisa non riuscita.',

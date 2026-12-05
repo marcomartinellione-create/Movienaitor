@@ -4,7 +4,7 @@
 // Il renderer (lo stesso Movienaitor.html del browser) parla con questo main via il
 // ponte window.mvnFS (preload.js). Serviamo il renderer da app://mvn così che
 // localStorage abbia un'origine stabile (ricordare "chi sei" tra i riavvii).
-const { app, BrowserWindow, protocol, net, dialog, ipcMain, shell } = require('electron');
+const { app, BrowserWindow, protocol, net, dialog, ipcMain, shell, safeStorage } = require('electron');
 const path = require('node:path');
 const fs = require('node:fs/promises');
 const fss = require('node:fs');
@@ -70,8 +70,125 @@ async function leggiWeb(url){
   finally { clearTimeout(t); }
 }
 
+// ── PlayStation: un accesso col codice NPSSO, poi soltanto letture ──
+// Sony non ha un'API pubblica: si usa quella dell'app PlayStation per telefono (come la
+// libreria psn-api). Le uniche richieste che non sono letture sono le due verso il login
+// di Sony che scambiano il codice con la chiave di lettura. La chiave di rinnovo resta su
+// QUESTO PC, cifrata col portachiavi di Windows (safeStorage): non arriva mai alla pagina
+// né alla cartella condivisa. Le letture accettano solo i percorsi di profilo, giochi e trofei.
+const PSN_AUTH = 'https://ca.account.sony.com/api/authz/v3/oauth';
+const PSN_CLIENT = '09515159-7237-4370-9b40-3806e67c0891';
+const PSN_REDIRECT = 'com.scee.psxandroid.scecompcall://redirect';
+const PSN_SCOPE = 'psn:mobile.v2.core psn:clientapp';
+const PSN_BASIC = 'Basic MDk1MTUxNTktNzIzNy00MzcwLTliNDAtMzgwNmU2N2MwODkxOnVjUGprYTV0bnRCMktxc1A=';
+const PSN_API = 'https://m.np.playstation.com/api/';
+const PSN_PERCORSI = /^\/api\/(trophy\/v1\/users\/|trophy\/v1\/npCommunicationIds\/|gamelist\/v2\/users\/|userProfile\/v1\/internal\/users\/)/;
+const PSN_FILE = () => path.join(app.getPath('userData'), 'mvn-psn.json');
+const psnAccessi = new Map();   // profilo → { t, scade }: chiave di lettura, solo in memoria
+const psnRinnovi = new Map();   // profilo → rinnovo in corso (le letture parallele ne aspettano uno)
+const slugOk = (s) => typeof s === 'string' && /^[\w-]{1,64}$/.test(s);
+
+function psnRichiesta(url, { method = 'GET', headers = {}, corpo = null } = {}){
+  return new Promise((ok) => {
+    const req = https.request(url, { method, headers, timeout: 20000 }, (res) => {
+      let d = ''; res.setEncoding('utf8');
+      res.on('data', (c) => { d += c; });
+      res.on('end', () => ok({ status: res.statusCode, location: String(res.headers.location || ''), testo: d }));
+    });
+    req.on('timeout', () => req.destroy(new Error('timeout')));
+    req.on('error', (e) => ok({ errore: String((e && e.message) || e) }));
+    if (corpo) req.write(corpo);
+    req.end();
+  });
+}
+async function psnToken(parametri){
+  const corpo = new URLSearchParams(parametri).toString();
+  const r = await psnRichiesta(PSN_AUTH + '/token', { method: 'POST', corpo, headers: {
+    'Content-Type': 'application/x-www-form-urlencoded', 'Content-Length': Buffer.byteLength(corpo), Authorization: PSN_BASIC } });
+  if (r.errore) return { errore: 'rete' };
+  let j = null; try { j = JSON.parse(r.testo); } catch (e) {}
+  if (r.status === 200 && j && j.access_token) return j;
+  return { errore: r.status >= 500 ? 'servizio' : 'codice' };
+}
+async function psnArchivio(){ try { return JSON.parse(await fs.readFile(PSN_FILE(), 'utf8')) || {}; } catch (e) { return {}; } }
+async function psnSalvaArchivio(a){ await fs.writeFile(PSN_FILE(), JSON.stringify(a)); }
+const psnCifra = (o) => safeStorage.encryptString(JSON.stringify(o)).toString('base64');
+function psnDecifra(s){ try { return JSON.parse(safeStorage.decryptString(Buffer.from(String(s), 'base64'))); } catch (e) { return null; } }
+async function psnRicorda(slug, j, rinnovoPrecedente){
+  const a = await psnArchivio();
+  const rinnovo = j.refresh_token
+    ? { t: j.refresh_token, scade: j.refresh_token_expires_in ? Date.now() + j.refresh_token_expires_in * 1000 : 0 }
+    : rinnovoPrecedente;
+  a[slug] = { rinnovo: psnCifra(rinnovo) };
+  await psnSalvaArchivio(a);
+  psnAccessi.set(slug, { t: j.access_token, scade: Date.now() + (Number(j.expires_in) || 3600) * 1000 });
+}
+async function psnDimentica(slug){
+  psnAccessi.delete(slug);
+  const a = await psnArchivio();
+  if (a[slug]) { delete a[slug]; await psnSalvaArchivio(a); }
+}
+async function psnAccesso(slug, npsso){
+  if (!slugOk(slug)) return { errore: 'profilo' };
+  if (!safeStorage.isEncryptionAvailable()) return { errore: 'cifratura' };
+  const m = String(npsso || '').match(/[A-Za-z0-9]{64}/);   // accetta anche la risposta intera {"npsso":"…"}
+  if (!m) return { errore: 'codice' };
+  const q = new URLSearchParams({ access_type: 'offline', client_id: PSN_CLIENT, redirect_uri: PSN_REDIRECT, response_type: 'code', scope: PSN_SCOPE });
+  // niente redirezioni seguite: il codice sta nell'indirizzo verso cui Sony rimanda
+  const r = await psnRichiesta(PSN_AUTH + '/authorize?' + q, { headers: { Cookie: 'npsso=' + m[0] } });
+  if (r.errore) return { errore: 'rete' };
+  const code = new URLSearchParams(r.location.split('?')[1] || '').get('code');
+  if (!code) return { errore: r.status >= 500 ? 'servizio' : 'codice' };
+  const j = await psnToken({ code, redirect_uri: PSN_REDIRECT, grant_type: 'authorization_code', token_format: 'jwt' });
+  if (j.errore) return j;
+  await psnRicorda(slug, j);
+  return { ok: true };
+}
+async function psnRinnova(slug){
+  const a = await psnArchivio();
+  const r = a[slug] && psnDecifra(a[slug].rinnovo);
+  if (!r || !r.t) return { errore: 'scollegato' };
+  if (r.scade && r.scade < Date.now()) { await psnDimentica(slug); return { errore: 'scaduto' }; }
+  const j = await psnToken({ refresh_token: r.t, grant_type: 'refresh_token', token_format: 'jwt', scope: PSN_SCOPE });
+  if (j.errore === 'codice') { await psnDimentica(slug); return { errore: 'scaduto' }; }
+  if (j.errore) return j;
+  await psnRicorda(slug, j, r);
+  return { t: j.access_token };
+}
+async function psnChiave(slug){
+  const c = psnAccessi.get(slug);
+  if (c && c.scade - 60000 > Date.now()) return { t: c.t };
+  if (!psnRinnovi.has(slug)) psnRinnovi.set(slug, psnRinnova(slug).finally(() => psnRinnovi.delete(slug)));
+  return psnRinnovi.get(slug);
+}
+async function psnLeggi(slug, percorso){
+  if (!slugOk(slug)) return { errore: 'profilo' };
+  let u;
+  try { u = new URL(String(percorso), PSN_API); } catch (e) { return { errore: 'indirizzo non valido' }; }
+  if (u.origin !== 'https://m.np.playstation.com' || !PSN_PERCORSI.test(u.pathname)) return { errore: 'indirizzo non consentito' };
+  for (let giro = 0; giro < 2; giro++) {
+    const k = await psnChiave(slug);
+    if (k.errore) return k;
+    const ctl = new AbortController();
+    const t = setTimeout(() => ctl.abort(), 20000);
+    try {
+      const r = await net.fetch(u.toString(), { method: 'GET', redirect: 'error', signal: ctl.signal,
+        headers: { Authorization: 'Bearer ' + k.t, 'Accept-Language': 'it-IT' } });
+      // chiave rifiutata prima della scadenza prevista: la si rinnova una volta
+      if (r.status === 401 && giro === 0) { psnAccessi.delete(slug); continue; }
+      return { status: r.status, testo: await r.text() };
+    } catch (e) { return { errore: String((e && e.message) || e) }; }
+    finally { clearTimeout(t); }
+  }
+  return { errore: 'scaduto' };
+}
+
 function registraIPC(){
   ipcMain.handle('mvn:leggiWeb', (e, url) => leggiWeb(url));
+  ipcMain.handle('mvn:psnAccesso', (e, slug, npsso) => psnAccesso(slug, npsso));
+  ipcMain.handle('mvn:psnLeggi', (e, slug, percorso) => psnLeggi(slug, percorso));
+  ipcMain.handle('mvn:psnScollega', async (e, slug) => { if (slugOk(slug)) await psnDimentica(slug); return true; });
+  ipcMain.handle('mvn:psnStato', async (e, slug) => ({ collegato: slugOk(slug) && !!(await psnArchivio())[slug] }));
   ipcMain.handle('mvn:scegli', async () => {
     const r = await dialog.showOpenDialog({
       title: 'Scegli la cartella condivisa di Movienaitor',
