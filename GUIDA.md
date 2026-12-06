@@ -19,7 +19,7 @@ Le quattro categorie sono indipendenti: elenchi, storico, recensioni e suggerime
 
 Ogni categoria espone quattro sezioni, corrispondenti alle schede in alto:
 
-<table><thead><tr><th>Sezione</th><th>Funzione</th></tr></thead><tbody><tr><td>🎬 Sala</td><td>Selezione dei partecipanti e calcolo della classifica della sessione.</td></tr><tr><td>🔖 Watch List</td><td>Elenco personale: titoli da fruire e titoli già fruiti.</td></tr><tr><td>🗂 Raccolta</td><td>Titoli da recensire e recensioni (voto e testo); le persone del gruppo, con foto, recensioni e titoli da recensire di ciascuna; nei Videogiochi anche servizi di gioco e trofei.</td></tr><tr><td>✨ Per te</td><td>Suggerimenti calcolati sulle recensioni del profilo.</td></tr></tbody></table>A queste si aggiungono le **impostazioni** (⚙), il comando di **segnalazione** (🐞) e, per i profili con modalità host attiva, due sezioni supplementari.
+<table><thead><tr><th>Sezione</th><th>Funzione</th></tr></thead><tbody><tr><td>Sala</td><td>Selezione dei partecipanti e calcolo della classifica della sessione.</td></tr><tr><td>Watch List</td><td>Elenco personale: titoli da fruire e titoli già fruiti.</td></tr><tr><td>Raccolta</td><td>Titoli da recensire e recensioni (voto e testo); le persone del gruppo, con foto, recensioni e titoli da recensire di ciascuna; nei Videogiochi anche servizi di gioco e trofei.</td></tr><tr><td>Per te</td><td>Suggerimenti calcolati sulle recensioni del profilo.</td></tr></tbody></table>A queste si aggiungono le **impostazioni**, il comando di **segnalazione** e, per i profili con modalità host attiva, due sezioni supplementari.
 
 ---
 
@@ -46,7 +46,7 @@ Il comando **⟳** nella barra superiore forza la rilettura della cartella.
 
 **In sintesi.** Ogni categoria dispone di una propria interfaccia, di una libreria online di riferimento e di una specifica unità di misura della durata. La logica applicativa è comune.
 
-<table><thead><tr><th>Categoria</th><th>Interfaccia</th><th>Libreria</th><th>Unità</th><th>Chiave</th></tr></thead><tbody><tr><td>🎬 Film</td><td>Sala cinematografica</td><td>TMDB</td><td>minuti</td><td>richiesta</td></tr><tr><td>📺 Serie TV</td><td>Salotto</td><td>TMDB</td><td>minuti per episodio</td><td>richiesta</td></tr><tr><td>🎮 Videogiochi</td><td>Postazione</td><td>RAWG</td><td>ore di completamento</td><td>richiesta</td></tr><tr><td>📚 Libri</td><td>Biblioteca</td><td>Open Library</td><td>pagine</td><td>non richiesta</td></tr></tbody></table>
+<table><thead><tr><th>Categoria</th><th>Interfaccia</th><th>Libreria</th><th>Unità</th><th>Chiave</th></tr></thead><tbody><tr><td>Film</td><td>Sala cinematografica</td><td>TMDB</td><td>minuti</td><td>richiesta</td></tr><tr><td>Serie TV</td><td>Salotto</td><td>TMDB</td><td>minuti per episodio</td><td>richiesta</td></tr><tr><td>Videogiochi</td><td>Postazione</td><td>RAWG</td><td>ore di completamento</td><td>richiesta</td></tr><tr><td>Libri</td><td>Biblioteca</td><td>Open Library</td><td>pagine</td><td>non richiesta</td></tr></tbody></table>
 ### Comportamenti specifici
 
 ### Serie TV: segnalibro
@@ -138,18 +138,18 @@ Nessun valore intermedio viene memorizzato: la classifica è **ricalcolata a ogn
 ### Gestione delle saghe
 Quando più titoli appartenenti alla stessa collezione risultano candidati, viene mantenuto **un solo elemento**: il primo per ordine di pubblicazione non ancora fruito dal gruppo. I capitoli successivi rientrano in classifica al completamento del precedente.
 
-I parametri numerici sono modificabili in ⚙ Impostazioni e risiedono in `config.json`: la modifica ha effetto su tutti i profili collegati alla stessa cartella.
+I parametri numerici sono modificabili in Impostazioni e risiedono in `config.json`: la modifica ha effetto su tutti i profili collegati alla stessa cartella.
 
 ---
 
 ## 7. Raccolta e recensioni
 
-**In sintesi.** La sezione **🗂 Raccolta** riunisce i titoli **da recensire** e quelli **recensiti**. Ogni recensione è composta da un **voto** e, facoltativamente, da un testo articolato in **sezioni** rinominabili, riordinabili ed eliminabili: una recensione può consistere anche nel solo voto. Le recensioni sono in sola lettura per i profili diversi dall'autore.
+**In sintesi.** La sezione **Raccolta** riunisce i titoli **da recensire** e quelli **recensiti**. Ogni recensione è composta da un **voto** e, facoltativamente, da un testo articolato in **sezioni** rinominabili, riordinabili ed eliminabili: una recensione può consistere anche nel solo voto. Le recensioni sono in sola lettura per i profili diversi dall'autore.
 
 ### Composizione
 
 - **Voto** — scala a mezze stelle; la frazione si ottiene selezionando la metà sinistra o destra della stella.
-- **Con testo o solo voto** — nell'editor si sceglie fra **✍ Con testo** e **⭐ Solo voto**, in tutte le categorie e anche sul telefono. Con «solo voto» la recensione consiste nel solo voto, che diventa obbligatorio; se è già stato scritto del testo, il passaggio al solo voto chiede conferma, perché il testo viene rimosso. Una recensione salvata senza testo si riapre in modalità «solo voto».
+- **Con testo o solo voto** — nell'editor si sceglie fra **Con testo** e **Solo voto**, in tutte le categorie e anche sul telefono. Con «solo voto» la recensione consiste nel solo voto, che diventa obbligatorio; se è già stato scritto del testo, il passaggio al solo voto chiede conferma, perché il testo viene rimosso. Una recensione salvata senza testo si riapre in modalità «solo voto».
 - **Salva e prossimo** — se restano altri titoli da recensire, salva la recensione e apre subito il successivo, nella stessa modalità: consente di assegnare in sequenza i voti a molti titoli.
 - **Sezioni predefinite** — *Introduzione, Che ne penso, Momento preferito, Messaggio, A chi lo consiglio*. Le sezioni prive di contenuto non vengono salvate.
 - **Riferimenti incrociati** — la sequenza `[[` apre l'elenco delle recensioni esistenti e inserisce un collegamento. Il meccanismo opera **anche fra categorie diverse**. In calce è riportato l'elenco delle recensioni che citano quella corrente.
@@ -158,13 +158,13 @@ I parametri numerici sono modificabili in ⚙ Impostazioni e risiedono in `confi
 - **Esportazione** — singola recensione o esportazione integrale in formato Markdown.
 
 ### La Raccolta
-La sezione **🗂 Raccolta** ha tre parti: le prime due riguardano il titolare, la terza il gruppo.
+La sezione **Raccolta** ha tre parti: le prime due riguardano il titolare, la terza il gruppo.
 
-- **Da recensire** — i titoli finiti o in corso (per film e serie, quelli visti in Sala) che non hanno ancora una recensione, dal più recente. Ogni scheda riporta lo stato e la data dell'ultima sessione, con due comandi: **✍ Recensisci** apre l'editor, **⭐** apre direttamente il solo voto. **⭐ Vota in fila, solo stelle** apre il primo titolo in modalità «solo voto» e, con **Salva e prossimo**, passa ai successivi. Nei Videogiochi l'elenco si ordina anche per **completamento**, dal più alto. Alla prima apertura la Raccolta si posiziona qui, se c'è qualcosa da recensire;
-- **Recensiti** — le recensioni scritte, con ricerca, ordinamento, esportazione e **✍ Nuova recensione**. Nei Videogiochi l'ordinamento comprende **Completamento**: i giochi senza percentuale (nessun trofeo letto né indicato) restano in fondo in entrambi i versi.;
+- **Da recensire** — i titoli finiti o in corso (per film e serie, quelli visti in Sala) che non hanno ancora una recensione, dal più recente. Ogni scheda riporta lo stato e la data dell'ultima sessione, con due comandi: **Recensisci** apre l'editor, la **stella** apre direttamente il solo voto. **Vota in fila, solo stelle** apre il primo titolo in modalità «solo voto» e, con **Salva e prossimo**, passa ai successivi. Nei Videogiochi l'elenco si ordina anche per **completamento**, dal più alto. Alla prima apertura la Raccolta si posiziona qui, se c'è qualcosa da recensire;
+- **Recensiti** — le recensioni scritte, con ricerca, ordinamento, esportazione e **Nuova recensione**. Nei Videogiochi l'ordinamento comprende **Completamento**: i giochi senza percentuale (nessun trofeo letto né indicato) restano in fondo in entrambi i versi.;
 - **Persone** — il pulsante con i busti, in fondo alla barra a destra, apre l'elenco delle altre persone del gruppo (le proprie recensioni stanno già nelle prime due parti), con foto (o iniziale), nome e il numero di recensioni e di titoli da recensire. Selezionando una persona si apre la sua pagina, divisa in **Recensiti** (le sue recensioni, con ricerca, ordinamento e, nei Videogiochi, la bacheca dei trofei) e **Da recensire** (i titoli che ha visto, letto o giocato e non ha ancora recensito). Le pagine degli altri sono in sola lettura; **← Tutte le persone**, o di nuovo il pulsante con i busti, riporta all'elenco.
 
-La **foto del profilo** si imposta in **⚙ Impostazioni → Il mio profilo**, con **📷 Scegli una foto** (poi **Cambia foto**, e **Togli** per rimuoverla), sul PC e sul telefono. L'immagine viene ritagliata al centro in un quadrato di 192 pixel e salvata nel proprio profilo, quindi la vedono tutti nel gruppo; sul PC compare anche in alto, accanto al nome.
+La **foto del profilo** si imposta in **Impostazioni → Il mio profilo**, con **Scegli una foto** (poi **Cambia foto**, e **Togli** per rimuoverla), sul PC e sul telefono. L'immagine viene ritagliata al centro in un quadrato di 192 pixel e salvata nel proprio profilo, quindi la vedono tutti nel gruppo; sul PC compare anche in alto, accanto al nome.
 
 Nei Videogiochi i trofei sono in evidenza. Un gioco completato al 100% (o col platino) porta sulla copertina la **coppa del platino** con la scritta «PLATINO», e la coppa compare anche nell'elenco e fra i giocati; sotto ogni copertina sono riportate le coppe per grado. Sopra le recensioni la **bacheca dei trofei** riporta il numero di platini e il totale dei trofei d'oro, d'argento e di bronzo (gli obiettivi Steam che hanno preso il grado da PlayStation si sommano a questi; quelli senza grado sono contati a parte); il comando **solo i platini** mostra soltanto i giochi completati. Sul telefono la Raccolta ha le stesse tre parti, con i titoli da recensire e le persone in elenco.
 
@@ -178,40 +178,40 @@ La recensione di un videogioco include un indice di completamento, determinato s
 L'indice è rappresentato da un indicatore circolare a riempimento progressivo che, al 100%, si completa e mostra la coppa del platino. I trofei sono rappresentati da coppe: bronzo, argento e oro, e per il platino una coppa viola con la stella; gli obiettivi di Steam privi di grado usano la coppa d'oro, e quella del platino al 100%.
 
 ### Servizi di gioco
-È possibile collegare il proprio profilo **Steam** e il proprio account **PlayStation** (nella **🗂 Raccolta** dei Videogiochi, comando **collegamenti e opzioni**). L'applicazione legge i giochi, le ore, la data dell'ultima sessione e gli obiettivi o trofei conseguiti, e li riporta accanto ai titoli dell'elenco, nella scheda del gioco («Chi ci ha giocato») e nella recensione. La lettura è **unidirezionale**: sui servizi non viene scritto nulla, e l'applicazione desktop accetta soltanto richieste di lettura verso gli indirizzi previsti.
+È possibile collegare il proprio profilo **Steam** e il proprio account **PlayStation** (nella **Raccolta** dei Videogiochi, comando **collegamenti e opzioni**). L'applicazione legge i giochi, le ore, la data dell'ultima sessione e gli obiettivi o trofei conseguiti, e li riporta accanto ai titoli dell'elenco, nella scheda del gioco («Chi ci ha giocato») e nella recensione. La lettura è **unidirezionale**: sui servizi non viene scritto nulla, e l'applicazione desktop accetta soltanto richieste di lettura verso gli indirizzi previsti.
 
 - il profilo Steam deve avere i «Dettagli dei giochi» impostati su **Pubblico** ed è necessaria una chiave Steam, condivisa o personale;
 - per PlayStation si accede a playstation.com, si apre la pagina di Sony indicata nel pannello e se ne copia il codice `npsso`. Il codice viene usato una sola volta per ottenere da Sony una chiave di sola lettura, conservata **cifrata sul PC** e mai nella cartella condivisa; da un altro PC il codice va inserito di nuovo. PlayStation fornisce le ore dei giochi PS4 e PS5 e il numero di trofei di ogni titolo, compresi PS3 e PS Vita, per i quali le ore non sono disponibili. Sony non offre un servizio pubblico: il collegamento usa quello dell'app PlayStation e può smettere di funzionare se Sony lo modifica;
-- i dati letti risiedono nella libreria del profilo, `giochi/librerie/<nome>.json`, scritta soltanto dal titolare e visibile al gruppo; la lettura, da sola, non modifica elenco, stato, recensioni e sessioni: questi cambiano soltanto con le scelte fatte nel menu **🧭 Sistema i giochi letti**, descritto più avanti;
-- ogni gioco del servizio viene associato a un titolo dell'applicazione in automatico, quando l'associazione è certa (identificativo RAWG tramite Wikidata, oppure titolo identico; per PlayStation vale soltanto il titolo). Il comando **📚 La mia libreria** mostra i giochi letti come griglia di copertine e consente di correggere l'associazione, escludere un gioco o inserirlo nell'elenco;
+- i dati letti risiedono nella libreria del profilo, `giochi/librerie/<nome>.json`, scritta soltanto dal titolare e visibile al gruppo; la lettura, da sola, non modifica elenco, stato, recensioni e sessioni: questi cambiano soltanto con le scelte fatte nel menu **Sistema i giochi letti**, descritto più avanti;
+- ogni gioco del servizio viene associato a un titolo dell'applicazione in automatico, quando l'associazione è certa (identificativo RAWG tramite Wikidata, oppure titolo identico; per PlayStation vale soltanto il titolo). Il comando **La mia libreria** mostra i giochi letti come griglia di copertine e consente di correggere l'associazione, escludere un gioco o inserirlo nell'elenco;
 - lo stesso titolo posseduto su più servizi conserva dati distinti: le ore si sommano, la percentuale mostrata è quella del servizio più avanzato;
-- a ogni apertura dell'applicazione desktop i servizi collegati vengono **riletti automaticamente**: un avviso in basso a destra («🎮 Controllo Steam e PlayStation…») resta visibile per tutta la lettura e alla fine riporta quanti giochi sono cambiati. Ore e trofei dei giochi già collegati si aggiornano senza alcuna richiesta; se restano giochi da sistemare viene proposto subito il menu **🧭 Sistema i giochi letti**, descritto più avanti. Se un servizio non risponde, la lettura viene ripetuta all'apertura successiva; se occorre un intervento (codice PlayStation scaduto, profilo Steam privato) viene mostrato l'errore;
-- in cima alla **🗂 Raccolta** dei Videogiochi una barra riporta l'ultima lettura di ciascun servizio e i comandi **🧭 Sistema i giochi letti** (col numero dei giochi in attesa), **🔄 Leggi ora**, **📚 La mia libreria** e **collegamenti e opzioni**, che apre il collegamento dei servizi e le opzioni del menu;
+- a ogni apertura dell'applicazione desktop i servizi collegati vengono **riletti automaticamente**: un avviso in basso a destra («Controllo Steam e PlayStation…») resta visibile per tutta la lettura e alla fine riporta quanti giochi sono cambiati. Ore e trofei dei giochi già collegati si aggiornano senza alcuna richiesta; se restano giochi da sistemare viene proposto subito il menu **Sistema i giochi letti**, descritto più avanti. Se un servizio non risponde, la lettura viene ripetuta all'apertura successiva; se occorre un intervento (codice PlayStation scaduto, profilo Steam privato) viene mostrato l'errore;
+- in cima alla **Raccolta** dei Videogiochi una barra riporta l'ultima lettura di ciascun servizio e i comandi **Sistema i giochi letti** (col numero dei giochi in attesa), **Leggi ora**, **La mia libreria** e **collegamenti e opzioni**, che apre il collegamento dei servizi e le opzioni del menu;
 - la lettura è disponibile per ora soltanto nella versione desktop installata.
 
 #### Collegare Steam, passo per passo
 
 1. **La chiave Steam** (una volta sola, se il gruppo non ne ha già una): aprire `steamcommunity.com/dev/apikey`, accedere col proprio account Steam, scrivere come dominio un nome qualsiasi (per esempio `movienaitor`), accettare le condizioni e copiare la chiave. Steam la rilascia solo agli account che hanno speso almeno 5 dollari nel negozio e può chiedere la conferma dall'app Steam sul telefono.
-2. Incollare la chiave in ⚙ Impostazioni → «Chiavi API» → **Chiave Steam** e salvare: vale per tutto il gruppo. In alternativa può essere inserita fra le chiavi personali del proprio profilo.
+2. Incollare la chiave in Impostazioni → «Chiavi API» → **Chiave Steam** e salvare: vale per tutto il gruppo. In alternativa può essere inserita fra le chiavi personali del proprio profilo.
 3. **La privacy del profilo**: su Steam, Profilo → Modifica profilo → Impostazioni privacy. Impostare «Il mio profilo» e «Dettagli dei giochi» su **Pubblico** e lasciare **non spuntata** la casella «Mantieni sempre privato il tempo di gioco totale», altrimenti le ore risultano a zero.
 4. **L'indirizzo del profilo**: aprire il proprio profilo Steam e copiarne l'indirizzo, del tipo `steamcommunity.com/id/<nome>` oppure `steamcommunity.com/profiles/7656…`. Nel programma Steam si ottiene col tasto destro sulla pagina → «Copia indirizzo pagina».
-5. In Movienaitor sul PC: 🎮 Videogiochi → **🗂 Raccolta** → **collegamenti e opzioni** → **Steam**, incollare l'indirizzo e premere **Collega**. La prima lettura parte da sola e può richiedere qualche minuto se i giochi sono molti.
-6. In seguito **🔄 Leggi da Steam** aggiorna ore e obiettivi; **📚 La mia libreria** mostra i giochi letti e consente di correggere i collegamenti.
+5. In Movienaitor sul PC: Videogiochi → **Raccolta** → **collegamenti e opzioni** → **Steam**, incollare l'indirizzo e premere **Collega**. La prima lettura parte da sola e può richiedere qualche minuto se i giochi sono molti.
+6. In seguito **Leggi da Steam** aggiorna ore e obiettivi; **La mia libreria** mostra i giochi letti e consente di correggere i collegamenti.
 
 #### Collegare PlayStation, passo per passo
 
 1. Sul PC, nel browser abituale, accedere a **playstation.com** col proprio account (pulsante «Accedi» in alto a destra). Dal pannello di Movienaitor il collegamento «playstation.com» apre la pagina nel browser predefinito.
 2. Nello **stesso browser** aprire la pagina di Sony `ca.account.sony.com/api/v1/ssocookie` (collegamento «questa pagina di Sony» nel pannello). La pagina mostra una sola riga, del tipo `{"npsso":"…"}`.
 3. Copiare il codice fra le virgolette: 64 lettere e cifre. È accettata anche la riga intera.
-4. In Movienaitor sul PC: 🎮 Videogiochi → **🗂 Raccolta** → **collegamenti e opzioni** → **PlayStation**, incollare il codice nel campo «codice npsso» e premere **Collega**. Compare «Collegata come» seguito dal proprio nome PlayStation, e la prima lettura parte da sola.
-5. In seguito **🔄 Leggi da PlayStation** aggiorna ore e trofei; **📚 La mia libreria** mostra i giochi letti.
+4. In Movienaitor sul PC: Videogiochi → **Raccolta** → **collegamenti e opzioni** → **PlayStation**, incollare il codice nel campo «codice npsso» e premere **Collega**. Compare «Collegata come» seguito dal proprio nome PlayStation, e la prima lettura parte da sola.
+5. In seguito **Leggi da PlayStation** aggiorna ore e trofei; **La mia libreria** mostra i giochi letti.
 6. Se compare l'errore `SERV-04` (dopo alcune settimane, o dopo l'uscita da playstation.com su tutti i dispositivi), ripetere i passi da 1 a 4. Lo stesso vale per collegare PlayStation da un secondo PC.
 
 Il codice `npsso` equivale all'accesso al proprio account PlayStation: non va comunicato a nessuno né incollato altrove. Se è finito per errore in mani altrui, uscire da playstation.com lo rende inutilizzabile.
 
 #### Sistemare i giochi letti
 
-Quando una lettura porta **giochi nuovi**, cioè giochi che entrano per la prima volta nella storia del profilo, o restano giochi in attesa di una scelta, si apre il menu **🧭 Sistema i giochi letti**, che confronta i dati dei servizi con la storia (elenco, partite, recensioni) e propone che cosa registrare. Se l'applicazione è aperta in un'altra categoria compare un avviso con il comando per passare ai Videogiochi; i giochi nuovi non ancora mostrati vengono riproposti all'ingresso nei Videogiochi. Il menu si riapre in qualsiasi momento dalla barra in cima alla **🗂 Raccolta** o da **📚 La mia libreria**. All'apertura dell'applicazione e dopo **🔄 Leggi ora** viene proposto ogni volta che ci sono giochi da sistemare; entrando nei Videogiochi, soltanto per i giochi nuovi non ancora mostrati.
+Quando una lettura porta **giochi nuovi**, cioè giochi che entrano per la prima volta nella storia del profilo, o restano giochi in attesa di una scelta, si apre il menu **Sistema i giochi letti**, che confronta i dati dei servizi con la storia (elenco, partite, recensioni) e propone che cosa registrare. Se l'applicazione è aperta in un'altra categoria compare un avviso con il comando per passare ai Videogiochi; i giochi nuovi non ancora mostrati vengono riproposti all'ingresso nei Videogiochi. Il menu si riapre in qualsiasi momento dalla barra in cima alla **Raccolta** o da **La mia libreria**. All'apertura dell'applicazione e dopo **Leggi ora** viene proposto ogni volta che ci sono giochi da sistemare; entrando nei Videogiochi, soltanto per i giochi nuovi non ancora mostrati.
 
 Il menu si apre con il riepilogo dei giochi da sistemare per ciascun caso, poi presenta **una schermata per caso**. I giochi compaiono come griglia di copertine, con ore, trofei e data dell'ultima sessione; un clic sulla copertina seleziona il gioco. In ogni schermata l'azione si applica **a tutti** i giochi del caso o **ai selezionati**; **ignora i selezionati** esclude i giochi dalla domanda in modo permanente, mentre **Salta** passa alla schermata successiva e lascia i giochi in attesa per la volta seguente. Dove la registrazione è la scelta ovvia i giochi sono già tutti selezionati; negli altri casi la selezione parte vuota.
 
@@ -220,14 +220,14 @@ Il menu si apre con il riepilogo dei giochi da sistemare per ciascun caso, poi p
 - la **data** della partita è quella dell'ultima sessione sul servizio (la più recente, se il gioco è su più servizi); in mancanza, la data del giorno;
 - lo **stato** proposto è *finito* se il gioco ha tutti gli obiettivi o il platino, *in corso* se l'ultima sessione risale a meno di 30 giorni, altrimenti *finito*; il menu sotto ciascuna copertina consente di cambiarlo gioco per gioco;
 - la partita risulta giocata dal solo titolare; un gioco registrato come finito esce dall'elenco da giocare;
-- ogni gioco registrato entra fra i **da recensire** della 🗂 Raccolta: ogni gioco deve avere la sua recensione, che può consistere anche nel solo voto (vedi «La Raccolta», più sopra);
+- ogni gioco registrato entra fra i **da recensire** della Raccolta: ogni gioco deve avere la sua recensione, che può consistere anche nel solo voto (vedi «La Raccolta», più sopra);
 - un gioco finito non viene più proposto dal menu, ma ore e trofei continuano ad aggiornarsi a ogni lettura e restano visibili sotto la copertina fra i giocati e nella scheda del gioco.
 
 Un gioco presente nell'elenco o in corso che sul servizio raggiunge il 100% degli obiettivi o il platino viene registrato come **finito in automatico**, con la data dell'ultima sessione, e un avviso lo segnala; entra fra i da recensire come gli altri. I giochi in corso fermi da oltre sei mesi non aprono il menu da soli: restano nella loro schermata fino alla successiva apertura del menu.
 
-Le opzioni **Non propormi mai i giochi provati appena** e **Non propormi mai i giochi posseduti e mai avviati**, in **collegamenti e opzioni** della 🗂 Raccolta, escludono in modo permanente i due casi dal menu e dagli avvisi; i giochi restano nella libreria con ore e trofei. Le stesse opzioni si attivano col comando **non propormeli mai più** nelle rispettive schermate del menu e si disattivano togliendo la spunta.
+Le opzioni **Non propormi mai i giochi provati appena** e **Non propormi mai i giochi posseduti e mai avviati**, in **collegamenti e opzioni** della Raccolta, escludono in modo permanente i due casi dal menu e dagli avvisi; i giochi restano nella libreria con ore e trofei. Le stesse opzioni si attivano col comando **non propormeli mai più** nelle rispettive schermate del menu e si disattivano togliendo la spunta.
 
-Al termine del menu, **annulla quello che ho fatto ora** riporta partite, elenco, collegamenti e scelte allo stato precedente. In **📚 La mia libreria**, **togli le partite registrate dai servizi** elimina tutte le partite registrate dal menu o in automatico (soltanto quelle del titolare giocate da solo) e ripropone il menu da capo; le recensioni restano.
+Al termine del menu, **annulla quello che ho fatto ora** riporta partite, elenco, collegamenti e scelte allo stato precedente. In **La mia libreria**, **togli le partite registrate dai servizi** elimina tutte le partite registrate dal menu o in automatico (soltanto quelle del titolare giocate da solo) e ripropone il menu da capo; le recensioni restano.
 
 ---
 
@@ -238,7 +238,7 @@ Al termine del menu, **annulla quello che ho fatto ora** riporta partite, elenco
 ### Criteri
 Le recensioni concorrono al profilo con peso decrescente nel tempo e crescente rispetto al voto assegnato. Sono esclusi dai suggerimenti i titoli già presenti nell'elenco, già fruiti o già recensiti.
 
-Il comando **«non mi interessa»** esclude permanentemente un titolo; l'elenco delle esclusioni è consultabile e reversibile da ⚙ Impostazioni.
+Il comando **«non mi interessa»** esclude permanentemente un titolo; l'elenco delle esclusioni è consultabile e reversibile da Impostazioni.
 
 Il comando **＋**, sovrapposto alla copertina, inserisce il titolo nell'elenco con indice di preferenza 3 **senza aprire alcuna scheda**. La scheda del suggerimento, che riporta i motivi della proposta, espone a sua volta l'indice di preferenza e salva direttamente: in nessuno dei due percorsi la scheda del titolo viene riscaricata.
 
@@ -248,7 +248,7 @@ Ogni categoria utilizza la propria libreria come fonte. Per i libri, in assenza 
 
 ## 9. Impostazioni
 
-**In sintesi.** Il pannello ⚙ raccoglie la configurazione: chiavi di accesso alle librerie, parametri della formula, gruppi di visualizzazione, modalità host e categorie di partecipazione.
+**In sintesi.** Il pannello Impostazioni raccoglie la configurazione: chiavi di accesso alle librerie, parametri della formula, gruppi di visualizzazione, modalità host e categorie di partecipazione.
 
 ### Profilo
 Nome, **foto** (visibile al gruppo nelle Persone della Raccolta e, sul PC, in alto accanto al nome), colore identificativo (utilizzato per la poltrona in Sala) e password facoltativa. La password previene l'accesso accidentale a un profilo diverso dal proprio; **non costituisce una misura di sicurezza**, essendo memorizzata in chiaro nel file di profilo.
@@ -263,7 +263,7 @@ Le chiavi inserite in questa sezione sono **condivise** e valide per tutti i pro
 Se RAWG non risponde, la ricerca dei videogiochi ripiega su **Wikidata**, che non richiede chiave: i risultati sono preceduti da un avviso e il titolo scelto entra in lista come **provvisorio** (⏳). La scheda provvisoria riporta titolo, anno, sviluppatore, editore, generi e piattaforme; mancano voto, ore di gioco, negozi e obiettivi. Al primo contatto riuscito con RAWG la voce viene completata automaticamente, conservando desiderio, compagnia e stato; nello stesso passaggio si aggiornano lo storico delle partite e le recensioni del titolo. Una chiave mancante o rifiutata non attiva il ripiego: va corretta.
 
 ### Servizi di gioco
-Steam e PlayStation si collegano e si leggono dalla **🗂 Raccolta** dei Videogiochi: il capitolo «Raccolta e recensioni» descrive collegamento, lettura e menu. In questa sezione resta soltanto la **Chiave Steam**, fra le chiavi di accesso.
+Steam e PlayStation si collegano e si leggono dalla **Raccolta** dei Videogiochi: il capitolo «Raccolta e recensioni» descrive collegamento, lettura e menu. In questa sezione resta soltanto la **Chiave Steam**, fra le chiavi di accesso.
 
 ### Parametri della formula
 Coefficienti impiegati nel calcolo del punteggio: peso della coralità, entità del bonus di compagnia, passo di variazione dell'indice di soddisfazione. La definizione dei singoli fattori è riportata nel capitolo «Algoritmo di classifica». I valori risiedono in `config.json` e sono comuni a tutti i profili.
@@ -279,9 +279,9 @@ L'attivazione rende disponibile la sezione **Pronti alla visione**: elenco dedup
 La modalità host abilita inoltre, nella sola cartella dello sviluppatore (si veda «Segnalazioni» più sotto), la sezione **Segnalazioni**.
 
 ### Segnalazioni
-Il comando 🐞, presente in ogni schermata, apre uno stesso modulo — tipo, titolo, descrizione, gravità — con una destinazione diversa a seconda della cartella.
+Il pulsante Segnala, presente in ogni schermata, apre uno stesso modulo — tipo, titolo, descrizione, gravità — con una destinazione diversa a seconda della cartella.
 
-In cima al modulo il comando **📖 Guida** apre questo manuale a schermo intero, senza uscire dall'applicazione: diversi comportamenti che sembrano anomalie sono previsti e documentati. È lo stesso file `Manuale.html`, incorporato nell'applicazione a ogni compilazione, quindi sempre allineato alla versione in uso.
+In cima al modulo il comando **Guida** apre questo manuale a schermo intero, senza uscire dall'applicazione: diversi comportamenti che sembrano anomalie sono previsti e documentati. È lo stesso file `Manuale.html`, incorporato nell'applicazione a ogni compilazione, quindi sempre allineato alla versione in uso.
 
 Le due destinazioni:
 
@@ -292,9 +292,9 @@ Le due destinazioni:
 
   La scelta è di chi segnala: l'applicazione non apre più una destinazione d'ufficio.
 
-Il flag `sviluppo` si attiva con **Ctrl+Alt e clic sul numero di versione**, in ⚙ Impostazioni; sul telefono, con **cinque tocchi consecutivi** sul numero di versione. In entrambi i casi un tocco singolo non ha effetto e la voce non compare fra le opzioni visibili.
+Il flag `sviluppo` si attiva con **Ctrl+Alt e clic sul numero di versione**, in Impostazioni; sul telefono, con **cinque tocchi consecutivi** sul numero di versione. In entrambi i casi un tocco singolo non ha effetto e la voce non compare fra le opzioni visibili.
 
-A flag attivo la voce **diventa visibile**, in ⚙ Impostazioni, con il comando **Disattiva**: chi l'ha attivata può spegnerla senza ricordare la combinazione. Il flag risiede in `config.json` e vale per l'intera cartella condivisa, quindi anche per l'app mobile collegata alla stessa cartella.
+A flag attivo la voce **diventa visibile**, in Impostazioni, con il comando **Disattiva**: chi l'ha attivata può spegnerla senza ricordare la combinazione. Il flag risiede in `config.json` e vale per l'intera cartella condivisa, quindi anche per l'app mobile collegata alla stessa cartella.
 
 ### Categorie di partecipazione
 Quattro selettori, uno per categoria, determinano a quali categorie il profilo partecipa. La disattivazione produce **due effetti simultanei**:
@@ -314,7 +314,7 @@ Consente di marcare i generi preferiti e quelli da evitare. Il parametro **non m
 **In sintesi.** L'applicazione Android replica le funzioni della versione desktop: elenco, Sala, recensioni e suggerimenti. Al primo avvio è richiesta l'indicazione della **medesima cartella** sincronizzata sul dispositivo.
 
 ### Differenze rispetto alla versione desktop
-Le due versioni espongono le **stesse funzioni**: chiavi di accesso, profilo, coefficienti della formula, modalità host con «Pronti alla visione» e gestione delle segnalazioni sono disponibili su entrambe. Sul telefono le due sezioni dell'host non stanno nella barra ma si aprono da ⚙ Impostazioni.
+Le due versioni espongono le **stesse funzioni**: chiavi di accesso, profilo, coefficienti della formula, modalità host con «Pronti alla visione» e gestione delle segnalazioni sono disponibili su entrambe. Sul telefono le due sezioni dell'host non stanno nella barra ma si aprono da Impostazioni.
 
 In orientamento orizzontale, e su tablet, la Sala adotta una **disposizione a due colonne**: schermo a sinistra, partecipanti e riga di stato a destra.
 
@@ -340,7 +340,7 @@ Le validazioni («serve almeno un titolo») non hanno codice: non sono guasti.
 <tr><td>`AGG-06`</td><td>L'ultima versione non ha un file di installazione allegato.</td><td>—</td></tr>
 <tr><td>`AGG-07`</td><td>Scaricamento dell'aggiornamento non riuscito.</td><td>Riprovare, oppure scaricare manualmente dalla pagina delle versioni.</td></tr>
 <tr><td>`AGG-08`</td><td>Manca il consenso a installare applicazioni da questa fonte.</td><td>Concederlo nelle impostazioni che l'applicazione apre, quindi riprovare.</td></tr>
-<tr><td>`RETE-01`</td><td>Manca la chiave della libreria (è indicata quale).</td><td>Inserirla in ⚙ Impostazioni.</td></tr>
+<tr><td>`RETE-01`</td><td>Manca la chiave della libreria (è indicata quale).</td><td>Inserirla in Impostazioni.</td></tr>
 <tr><td>`RETE-02`</td><td>La libreria non ha risposto.</td><td>Verificare la connessione e riprovare. Per i videogiochi la ricerca ripiega prima su Wikidata: il codice compare solo se non risponde nemmeno quella.</td></tr>
 <tr><td>`RETE-03`</td><td>La libreria ha rifiutato la chiave.</td><td>Ricontrollare la chiave: spazi iniziali o finali ne determinano il rifiuto.</td></tr>
 <tr><td>`SERV-01`</td><td>Il profilo Steam non mostra i giochi.</td><td>Su Steam: Profilo → Modifica profilo → Privacy → «Dettagli dei giochi» su Pubblico.</td></tr>
@@ -360,7 +360,7 @@ Le validazioni («serve almeno un titolo») non hanno codice: non sono guasti.
 
 **Causa.** La ricerca di film e serie richiede una chiave TMDB. L'avviso è mostrato unicamente nelle categorie che la richiedono.
 
-**Soluzione.** Da desktop: ⚙ Impostazioni → Chiavi API → inserimento della chiave → Salva. La configurazione è valida per tutti i profili.
+**Soluzione.** Da desktop: Impostazioni → Chiavi API → inserimento della chiave → Salva. La configurazione è valida per tutti i profili.
 
 #### Messaggio «Ricerca non riuscita»
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Movienaitor</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d9b46a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9.5h16v9.3c0 .9-.8 1.7-1.7 1.7H5.7c-.9 0-1.7-.8-1.7-1.7z'/%3E%3Cpath d='M4 9.5l-.6-2.6c-.2-.9.4-1.8 1.3-2l11.6-2.6c.9-.2 1.8.4 2 1.3l.6 2.6z'/%3E%3Cpath d='M8.3 5l2.6 3.3M13 3.9l2.6 3.3'/%3E%3C/svg%3E">
 <style>
 :root{
   --bg:#191014; --bg2:#221419; --velluto:#3a2026; --velluto2:#2c181d; --velluto3:#4a2830;
@@ -131,7 +131,7 @@ input[type=checkbox]:checked::after{content:'✓'; color:var(--su-oro); font-siz
 .swatch.attivo{border-color:var(--crema); box-shadow:0 0 0 2px var(--oro)}
 
 /* ---------- header ---------- */
-/* il fondo pagina lascia spazio al pulsante 🐞 Segnala, che è fisso e prima
+/* il fondo pagina lascia spazio al pulsante Segnala, che è fisso e prima
    copriva l'ultima riga di contenuto */
 #app{max-width:1460px; margin:0 auto; padding:14px 20px 84px}
 header{display:flex; align-items:center; gap:20px; padding:6px 4px 16px}
@@ -978,7 +978,7 @@ header .spazio{flex:1; min-width:0}
   background:linear-gradient(180deg,var(--velluto3),var(--velluto2)); border:1px solid var(--oro-dim);
   color:var(--oro2); box-shadow:var(--ombra); transition:var(--rapida)}
 .bug-btn{left:18px}
-.modo-btn{right:18px}            /* speculare al 🐞, dall'altra parte */
+.modo-btn{right:18px}            /* speculare a Segnala, dall'altra parte */
 .modo-btn[hidden]{display:none}
 .bug-btn:hover,.modo-btn:hover{border-color:var(--oro2); transform:translateY(-1px)}
 /* la scelta della modalità: schede affiancate, pronte per una terza domani */
@@ -996,7 +996,7 @@ header .spazio{flex:1; min-width:0}
   border:1px solid var(--velluto3); background:var(--bg2); cursor:pointer; transition:var(--rapida)}
 .sg-tipo:hover{border-color:var(--oro-dim)}
 .sg-tipo.on{border-color:var(--oro); box-shadow:0 0 0 2px rgba(201,164,92,.16)}
-.sg-tipo .ic{font-size:18px; color:var(--oro2)}
+.sg-tipo .tipo-ic{font-size:18px; color:var(--oro2)}
 .sg-tipo .lb{font-weight:600; font-size:13.5px; color:var(--crema)}
 .sg-tipo .ds{font-size:11.5px; color:var(--dim2); line-height:1.35}
 .sg-campo{margin-top:12px}
@@ -1209,9 +1209,54 @@ img.copv-nuda{background-size:cover; background-position:center}
 .copv-sfoca{overflow:hidden}
 .copv-sfoca::before{content:''; position:absolute; inset:-8%; background:var(--copv) center/cover no-repeat;
   filter:blur(10px) brightness(.55) saturate(1.2); pointer-events:none}
+/* icone disegnate (vedi lo sprite in cima al corpo): misura dal testo che le circonda */
+.ic{width:1.1em; height:1.1em; flex:none; fill:none; stroke:currentColor; stroke-width:1.8;
+  stroke-linecap:round; stroke-linejoin:round; vertical-align:-.2em}
+.ic.pieno{fill:currentColor}
 </style>
 </head>
 <body>
+<!-- icone disegnate a tratto (griglia 24, stesso spessore, colore dal testo), come nel TMS:
+     ico('nome') nel codice, <svg class="ic"><use href="#i-nome"/></svg> nel markup -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <symbol id="i-ingranaggio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.1"/><path d="M19.2 13.6l1.6 1.2-1.8 3.1-1.9-.7a7.4 7.4 0 0 1-2.4 1.4l-.3 2h-3.6l-.3-2a7.4 7.4 0 0 1-2.4-1.4l-1.9.7-1.8-3.1 1.6-1.2a7.6 7.6 0 0 1 0-2.8L2.4 9.6l1.8-3.1 1.9.7a7.4 7.4 0 0 1 2.4-1.4l.3-2h3.6l.3 2a7.4 7.4 0 0 1 2.4 1.4l1.9-.7 1.8 3.1-1.6 1.2a7.6 7.6 0 0 1 0 2.8z"/></symbol>
+  <symbol id="i-ricarica" viewBox="0 0 24 24"><path d="M19.5 11a7.6 7.6 0 0 0-13.6-4.2L4.5 8.3M4.5 4v4.3h4.3M4.5 13a7.6 7.6 0 0 0 13.6 4.2l1.4-1.5M19.5 20v-4.3h-4.3"/></symbol>
+  <symbol id="i-utente" viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="3.9"/><path d="M4.5 20.2c.6-3.9 3.6-6.3 7.5-6.3s6.9 2.4 7.5 6.3"/></symbol>
+  <symbol id="i-cartella" viewBox="0 0 24 24"><path d="M3.5 7.2c0-1 .8-1.7 1.7-1.7h4l2 2.4h7.6c1 0 1.7.8 1.7 1.7v8.2c0 1-.8 1.7-1.7 1.7H5.2c-1 0-1.7-.8-1.7-1.7z"/></symbol>
+  <symbol id="i-matita" viewBox="0 0 24 24"><path d="M4.5 19.5l.9-4L15.8 5.1a2 2 0 0 1 2.9 0l.2.2a2 2 0 0 1 0 2.9L8.5 18.6z"/><path d="M13.8 7.1l3.1 3.1"/></symbol>
+  <symbol id="i-stella" viewBox="0 0 24 24"><path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.6L12 16.5l-5.1 2.7 1-5.6-4.1-4 5.7-.8z"/></symbol>
+  <symbol id="i-attenzione" viewBox="0 0 24 24"><path d="M10.4 4.6L2.9 17.8A1.8 1.8 0 0 0 4.5 20.5h15a1.8 1.8 0 0 0 1.6-2.7L13.6 4.6a1.8 1.8 0 0 0-3.2 0z"/><path d="M12 9.5v4.2M12 16.9v.1"/></symbol>
+  <symbol id="i-cestino" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.8h5V7M6.5 7l.9 12.2c.1.7.6 1.3 1.4 1.3h6.4c.8 0 1.3-.6 1.4-1.3L17.5 7M10.2 11v5.5M13.8 11v5.5"/></symbol>
+  <symbol id="i-fotocamera" viewBox="0 0 24 24"><path d="M3.5 8.6c0-.9.7-1.6 1.6-1.6h2.4l1.5-2.2h6l1.5 2.2h2.4c.9 0 1.6.7 1.6 1.6v9.3c0 .9-.7 1.6-1.6 1.6H5.1c-.9 0-1.6-.7-1.6-1.6z"/><circle cx="12" cy="13" r="3.6"/></symbol>
+  <symbol id="i-libro" viewBox="0 0 24 24"><path d="M12 6.4C10.2 5 7.6 4.5 4 4.6v13.9c3.6-.1 6.2.4 8 1.8 1.8-1.4 4.4-1.9 8-1.8V4.6c-3.6-.1-6.2.4-8 1.8zM12 6.4v13.9"/></symbol>
+  <symbol id="i-occhio" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-appunti" viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="16" rx="2.2"/><path d="M9 4.5V3.4h6v1.1M8.6 10h6.8M8.6 13.5h6.8M8.6 17h4"/></symbol>
+  <symbol id="i-lucchetto" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.4"/><path d="M8.5 10.5V7.6a3.5 3.5 0 0 1 7 0v2.9"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14.2a4.2 4.2 0 0 0 6 0l3-3a4.2 4.2 0 0 0-6-6l-1.1 1.1"/><path d="M14 9.8a4.2 4.2 0 0 0-6 0l-3 3a4.2 4.2 0 0 0 6 6l1.1-1.1"/></symbol>
+  <symbol id="i-cerca" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></symbol>
+  <symbol id="i-lampadina" viewBox="0 0 24 24"><path d="M9 17.5h6M10 20.5h4M12 3.5a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V17h5.2v-.7c0-.8.4-1.5 1-2A6 6 0 0 0 12 3.5z"/></symbol>
+  <symbol id="i-ciak" viewBox="0 0 24 24"><path d="M4 9.5h16v9.3c0 .9-.8 1.7-1.7 1.7H5.7c-.9 0-1.7-.8-1.7-1.7z"/><path d="M4 9.5l-.6-2.6c-.2-.9.4-1.8 1.3-2l11.6-2.6c.9-.2 1.8.4 2 1.3l.6 2.6z"/><path d="M8.3 5l2.6 3.3M13 3.9l2.6 3.3"/></symbol>
+  <symbol id="i-tv" viewBox="0 0 24 24"><rect x="3" y="6.5" width="18" height="12" rx="2.2"/><path d="M8.5 21h7M8.8 3l3.2 3.3L15.2 3"/></symbol>
+  <symbol id="i-gamepad" viewBox="0 0 24 24"><path d="M7.3 7h9.4a4.3 4.3 0 0 1 4.2 3.4l1 4.9a2.6 2.6 0 0 1-4.5 2.2L15.6 15H8.4l-1.8 2.5A2.6 2.6 0 0 1 2.1 15.3l1-4.9A4.3 4.3 0 0 1 7.3 7z"/><path d="M7.6 9.6v3.4M5.9 11.3h3.4M15.5 10.4h.1M17.6 12.3h.1"/></symbol>
+  <symbol id="i-libri" viewBox="0 0 24 24"><path d="M4.5 4.5h3.6v15H4.5zM8.1 6.5h3.6v13H8.1z"/><path d="M13.2 7.3l3.4-.9 3.4 12.7-3.4.9z"/><path d="M3.5 19.5h9"/></symbol>
+  <symbol id="i-segnalibro" viewBox="0 0 24 24"><path d="M7 3.5h10c.6 0 1 .4 1 1v16l-6-3.9-6 3.9v-16c0-.6.4-1 1-1z"/></symbol>
+  <symbol id="i-raccolta" viewBox="0 0 24 24"><rect x="3.5" y="9" width="17" height="11.5" rx="2"/><path d="M6 9V6.6c0-.6.4-1.1 1-1.1h10c.6 0 1 .5 1 1.1V9M8.2 5.5V3.5h7.6v2M9.5 13.5h5"/></symbol>
+  <symbol id="i-scintille" viewBox="0 0 24 24"><path d="M10 3.5l1.6 4.9 4.9 1.6-4.9 1.6L10 16.5l-1.6-4.9L3.5 10l4.9-1.6z"/><path d="M18 14l.8 2.2 2.2.8-2.2.8L18 20l-.8-2.2-2.2-.8 2.2-.8z"/></symbol>
+  <symbol id="i-coccinella" viewBox="0 0 24 24"><path d="M12 8c3.2 0 5.5 2.7 5.5 6.3S15 20.5 12 20.5s-5.5-2.6-5.5-6.2S8.8 8 12 8z"/><path d="M12 8v12.5M9 8.4a3 3 0 0 1 6 0M3.8 10.8l3 1.2M20.2 10.8l-3 1.2M3.8 17.2l3-1M20.2 17.2l-3-1M8.6 4.4l1.5 1.8M15.4 4.4l-1.5 1.8"/></symbol>
+  <symbol id="i-biglietto" viewBox="0 0 24 24"><path d="M4 6.5h16v3.2a2.3 2.3 0 0 0 0 4.6v3.2H4v-3.2a2.3 2.3 0 0 0 0-4.6z"/><path d="M14.5 7.2v1.4M14.5 11.3v1.4M14.5 15.4v1.4"/></symbol>
+  <symbol id="i-coppa" viewBox="0 0 24 24"><path d="M7.5 4h9v5a4.5 4.5 0 0 1-9 0z"/><path d="M7.5 6H4.5v1.2a3.3 3.3 0 0 0 3.3 3.3M16.5 6h3v1.2a3.3 3.3 0 0 1-3.3 3.3M12 13.5V17M8.5 20.5h7M9.5 20.5c0-1.9 1.1-3.5 2.5-3.5s2.5 1.6 2.5 3.5"/></symbol>
+  <symbol id="i-pellicola" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="1.8"/><path d="M8 3.5v17M16 3.5v17M4 8h4M4 12h4M4 16h4M16 8h4M16 12h4M16 16h4"/></symbol>
+  <symbol id="i-bussola" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M15.6 8.4l-2.1 5.1-5.1 2.1 2.1-5.1z"/></symbol>
+  <symbol id="i-clessidra" viewBox="0 0 24 24"><path d="M7 3.5h10M7 20.5h10M8.2 3.5c0 4.2 3.8 5.3 3.8 8.5s-3.8 4.3-3.8 8.5M15.8 3.5c0 4.2-3.8 5.3-3.8 8.5s3.8 4.3 3.8 8.5"/></symbol>
+  <symbol id="i-vietato" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></symbol>
+  <symbol id="i-persone" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 19.5c.4-3.4 2.8-5.5 6-5.5s5.6 2.1 6 5.5"/><path d="M15.5 5.6a3 3 0 0 1 0 5.8M17.6 14.3c1.9.7 3.1 2.5 3.4 5.2"/></symbol>
+  <symbol id="i-archivio" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="7.5" rx="1.6"/><rect x="4" y="13" width="16" height="7.5" rx="1.6"/><path d="M10 7.2h4M10 16.7h4"/></symbol>
+  <symbol id="i-chiave" viewBox="0 0 24 24"><circle cx="8" cy="15.5" r="4"/><path d="M10.9 12.7L19.5 4M16 7.5l2.5 2.5M13.8 9.7l2 2"/></symbol>
+  <symbol id="i-invia" viewBox="0 0 24 24"><path d="M20.5 3.5L3.5 10.6l6.8 2.6 2.6 6.8z"/><path d="M20.5 3.5l-10.2 9.7"/></symbol>
+  <symbol id="i-cartella-aperta" viewBox="0 0 24 24"><path d="M3.5 18.5V6.7c0-.9.7-1.7 1.7-1.7h4l2 2.4h6.6c.9 0 1.7.8 1.7 1.7v1.4"/><path d="M3.5 18.5l2.6-7.2c.2-.6.8-1 1.5-1h13c.7 0 1.2.7 1 1.4l-2.1 6.1c-.2.6-.8 1-1.5 1H3.5z"/></symbol>
+  <symbol id="i-cuore" viewBox="0 0 24 24"><path d="M12 19.5s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 7.5 2.5c0 5.4-7.5 10-7.5 10z"/></symbol>
+  <symbol id="i-bandiera" viewBox="0 0 24 24"><path d="M6 21V4M6 4.5h11l-2 4 2 4H6"/></symbol>
+</defs></svg>
 
 <!-- ═══════════ GATE ═══════════ -->
 <div id="gate">
@@ -1225,22 +1270,22 @@ img.copv-nuda{background-size:cover; background-position:center}
   <header>
     <div class="brand">MOVIENAITOR<small>SALA PRIVATA</small></div>
     <nav>
-      <button class="tab attivo" data-vista="sala"><span data-film="🎬 Sala" data-serie="📺 Sala" data-giochi="🎮 Sala" data-libri="📚 Sala">🎬 Sala</span></button>
+      <button class="tab attivo" data-vista="sala"><span class="ic-modo"><svg class="ic" aria-hidden="true"><use href="#i-ciak"/></svg></span> <span>Sala</span></button>
       <span class="nav-sep">|</span>
-      <button class="tab" data-vista="catalogo"><span data-film="🔖 Watch List" data-giochi="🔖 Da giocare" data-libri="🔖 Da leggere">🔖 Watch List</span></button>
+      <button class="tab" data-vista="catalogo"><svg class="ic" aria-hidden="true"><use href="#i-segnalibro"/></svg> <span data-film="Watch List" data-giochi="Da giocare" data-libri="Da leggere">Watch List</span></button>
       <span class="nav-sep">|</span>
-      <button class="tab" data-vista="recensioni">🗂 Raccolta</button>
+      <button class="tab" data-vista="recensioni"><svg class="ic" aria-hidden="true"><use href="#i-raccolta"/></svg> Raccolta</button>
       <span class="nav-sep">|</span>
-      <button class="tab" data-vista="consigli">✨ Per te</button>
+      <button class="tab" data-vista="consigli"><svg class="ic" aria-hidden="true"><use href="#i-scintille"/></svg> Per te</button>
       <span class="nav-sep" id="sep-archivio" hidden>|</span>
-      <button class="tab" id="tab-archivio" data-vista="archivio" hidden><span data-film="🎞 Pronti alla visione" data-giochi="🎮 Pronti a giocare" data-libri="📚 Pronti da leggere">🎞 Pronti alla visione</span></button>
+      <button class="tab" id="tab-archivio" data-vista="archivio" hidden><svg class="ic" aria-hidden="true"><use href="#i-archivio"/></svg> <span data-film="Pronti alla visione" data-giochi="Pronti a giocare" data-libri="Pronti da leggere">Pronti alla visione</span></button>
       <span class="nav-sep" id="sep-segnalazioni" hidden>|</span>
-      <button class="tab" id="tab-segnalazioni" data-vista="segnalazioni" hidden>🐞 Segnalazioni</button>
+      <button class="tab" id="tab-segnalazioni" data-vista="segnalazioni" hidden><svg class="ic" aria-hidden="true"><use href="#i-coccinella"/></svg> Segnalazioni</button>
     </nav>
     <div class="spazio"></div>
     <div class="io-chip"><span class="pallino" id="io-colore"></span><span id="io-nome"></span></div>
     <button class="icona" id="btn-ricarica" title="Rileggi i dati dalla cartella condivisa">⟳</button>
-    <button class="icona tab" data-vista="impostazioni" title="Impostazioni">⚙</button>
+    <button class="icona tab" data-vista="impostazioni" title="Impostazioni"><svg class="ic" aria-hidden="true"><use href="#i-ingranaggio"/></svg></button>
   </header>
 
   <!-- ───── SALA ───── -->
@@ -1276,7 +1321,7 @@ img.copv-nuda{background-size:cover; background-position:center}
 
       <div class="rosa-col">
         <div class="rosa" id="rosa"></div>
-        <button id="btn-lista-completa" data-dove="titolo" data-film="Tutti i film che passano i filtri di stasera, in ordine di pertinenza" data-serie="Tutte le serie che passano i filtri di stasera, in ordine di pertinenza" data-giochi="Tutti i giochi che passano i filtri di stasera, in ordine di pertinenza" data-libri="Tutti i libri che passano i filtri, in ordine di pertinenza" title="Tutti i film che passano i filtri di stasera, in ordine di pertinenza">📋 Lista completa</button>
+        <button id="btn-lista-completa" data-dove="titolo" data-film="Tutti i film che passano i filtri di stasera, in ordine di pertinenza" data-serie="Tutte le serie che passano i filtri di stasera, in ordine di pertinenza" data-giochi="Tutti i giochi che passano i filtri di stasera, in ordine di pertinenza" data-libri="Tutti i libri che passano i filtri, in ordine di pertinenza" title="Tutti i film che passano i filtri di stasera, in ordine di pertinenza"><svg class="ic" aria-hidden="true"><use href="#i-appunti"/></svg> Lista completa</button>
       </div>
     </div>
 
@@ -1289,13 +1334,13 @@ img.copv-nuda{background-size:cover; background-position:center}
   <main id="vista-catalogo" hidden>
     <div class="catalogo-testa">
       <input type="text" id="cerca" data-dove="segnaposto" data-film="Cerca un film da aggiungere alla tua lista…" data-serie="Cerca una serie da aggiungere alla tua lista…" data-giochi="Cerca un gioco da aggiungere alla tua lista…" data-libri="Cerca un libro da aggiungere alla tua lista…" placeholder="Cerca un film da aggiungere alla tua lista…" autocomplete="off">
-      <span class="aiuto-q a-destra" tabindex="0">?<span class="tip" data-film="Scrivi il titolo di un film: dai risultati che compaiono scegli quello da aggiungere alla tua lista. Serve la chiave TMDB (in ⚙ Impostazioni)." data-serie="Scrivi il titolo di una serie: dai risultati che compaiono scegli quella da aggiungere alla tua lista. Serve la chiave TMDB (in ⚙ Impostazioni)." data-giochi="Scrivi il titolo di un gioco: dai risultati che compaiono scegli quello da aggiungere alla tua lista. Serve la chiave RAWG (in ⚙ Impostazioni)." data-libri="Scrivi il titolo di un libro: dai risultati che compaiono scegli quello da aggiungere alla tua lista. I libri arrivano da Open Library, e non serve nessuna chiave.">Scrivi il titolo di un film: dai risultati che compaiono scegli quello da aggiungere alla tua lista. Serve la chiave TMDB (in ⚙ Impostazioni) e una connessione a internet.</span></span>
+      <span class="aiuto-q a-destra" tabindex="0">?<span class="tip" data-film="Scrivi il titolo di un film: dai risultati che compaiono scegli quello da aggiungere alla tua lista. Serve la chiave TMDB (in Impostazioni)." data-serie="Scrivi il titolo di una serie: dai risultati che compaiono scegli quella da aggiungere alla tua lista. Serve la chiave TMDB (in Impostazioni)." data-giochi="Scrivi il titolo di un gioco: dai risultati che compaiono scegli quello da aggiungere alla tua lista. Serve la chiave RAWG (in Impostazioni)." data-libri="Scrivi il titolo di un libro: dai risultati che compaiono scegli quello da aggiungere alla tua lista. I libri arrivano da Open Library, e non serve nessuna chiave.">Scrivi il titolo di un film: dai risultati che compaiono scegli quello da aggiungere alla tua lista. Serve la chiave TMDB (in Impostazioni) e una connessione a internet.</span></span>
       <div id="risultati" hidden></div>
     </div>
     <div id="generi-catalogo"></div>
     <div class="sezione-titolo"><span data-film="LA MIA LISTA — DA VEDERE" data-giochi="LA MIA LISTA — DA GIOCARE" data-libri="LA MIA LISTA — DA LEGGERE">LA MIA LISTA — DA VEDERE</span><span class="aiuto-q" tabindex="0">?<span class="tip" data-film="I film che vuoi vedere. Le stelle (1–5) dicono quanto ti va di vederlo." data-serie="Le serie che vuoi vedere. Le stelle (1–5) dicono quanto ti va di guardarle. Una serie resta qui finché non arrivate in fondo all'ultima stagione uscita." data-giochi="I giochi a cui vuoi giocare. Le stelle (1–5) dicono quanto ti va di giocarci. Un gioco resta qui finché non lo segnate finito: quelli «in corso» restano proponibili." data-libri="I libri che vuoi leggere. Le stelle (1–5) dicono quanto ti va di leggerli. Un libro resta qui finché non lo segnate finito: quelli «in corso» restano proponibili.">I film che vuoi vedere. Le stelle (1–5) dicono quanto ti va di vederlo; i nomi ✓/✗ scelgono con chi vederlo o con chi no. Sono i dati che la Sala usa per comporre la Top 5 della serata.</span></span></div>
     <div class="cat-filtri" id="cat-filtri">
-      <input type="search" id="cat-q" placeholder="🔎 filtra per titolo…" autocomplete="off">
+      <input type="search" id="cat-q" placeholder="filtra per titolo…" autocomplete="off">
       <label>Ordina
         <select id="cat-ordina">
           <option value="aggiunto">Data aggiunta</option>
@@ -1322,7 +1367,7 @@ img.copv-nuda{background-size:cover; background-position:center}
     <div class="sezione-titolo prima"><span data-film="PRONTI ALLA VISIONE" data-giochi="PRONTI A GIOCARE" data-libri="PRONTI DA LEGGERE">PRONTI ALLA VISIONE</span><span class="aiuto-q" tabindex="0">?<span class="tip" data-film="Tutti i film che qualcuno vuole ancora vedere, senza doppioni: la scorta da procurarsi." data-serie="Tutte le serie che qualcuno sta ancora guardando o vuole cominciare, senza doppioni: la scorta da procurarsi." data-giochi="Tutti i giochi che qualcuno sta giocando o vuole cominciare, senza doppioni: la scorta da procurarsi." data-libri="Tutti i libri che qualcuno sta leggendo o vuole cominciare, senza doppioni: la scorta da procurarsi.">Tutti i film che qualcuno vuole ancora vedere, senza doppioni: la scorta da procurare. La bandierina segna quelli già pronti. Con i nomi in alto restringi l'elenco a chi vuoi: puoi sceglierne più di uno.</span></span></div>
     <div class="arch-chi" id="arch-chi"></div>
     <div class="arch-filtro" id="arch-filtro">
-      <input type="search" id="arch-q" placeholder="🔎 cerca per titolo…" autocomplete="off">
+      <input type="search" id="arch-q" placeholder="cerca per titolo…" autocomplete="off">
       <button data-f="tutti" class="on">Tutti</button>
       <button data-f="daPreparare">Da preparare</button>
       <span class="cat-conta" id="arch-conta"></span>
@@ -1338,11 +1383,11 @@ img.copv-nuda{background-size:cover; background-position:center}
 
   <!-- ───── SEGNALAZIONI (solo host) ───── -->
   <main id="vista-segnalazioni" hidden>
-    <div class="sezione-titolo prima">SEGNALAZIONI DEL GRUPPO<span class="aiuto-q" tabindex="0">?<span class="tip">Bug e idee che gli altri mandano col pulsante 🐞 Segnala, in ordine di importanza. Cambia stato quando ci lavori, segna «Fatto» quando è risolta, oppure eliminala se non serve più.</span></span></div>
+    <div class="sezione-titolo prima">SEGNALAZIONI DEL GRUPPO<span class="aiuto-q" tabindex="0">?<span class="tip">Bug e idee che gli altri mandano col pulsante Segnala, in ordine di importanza. Cambia stato quando ci lavori, segna «Fatto» quando è risolta, oppure eliminala se non serve più.</span></span></div>
     <div class="sg-strumenti" id="sg-strumenti">
       <button class="f on" data-f="aperte">Aperte</button>
       <button class="f" data-f="tutte">Tutte</button>
-      <input type="search" id="sg-q" placeholder="🔎 cerca…" autocomplete="off" style="min-width:180px">
+      <input type="search" id="sg-q" placeholder="cerca…" autocomplete="off" style="min-width:180px">
       <span class="cat-conta" id="sg-conta" style="margin-left:auto"></span>
     </div>
     <div class="sg-lista" id="sg-lista"></div>
@@ -1371,7 +1416,7 @@ img.copv-nuda{background-size:cover; background-position:center}
     <div id="rac-pan-fatte">
       <div class="rec-testa">
       <div class="rec-strumenti">
-        <input type="search" id="rec-q" placeholder="🔎 cerca per titolo…" autocomplete="off">
+        <input type="search" id="rec-q" placeholder="cerca per titolo…" autocomplete="off">
         <label>Ordina
           <select id="rec-ordina">
             <option value="modificato">Ultima modifica</option>
@@ -1383,7 +1428,7 @@ img.copv-nuda{background-size:cover; background-position:center}
           </select>
         </label>
         <button class="bottone piccolo secondario" id="rec-dir" title="Crescente / decrescente">↓ decr.</button>
-        <button class="bottone piccolo" id="rec-nuova">✍ Nuova recensione</button>
+        <button class="bottone piccolo" id="rec-nuova"><svg class="ic" aria-hidden="true"><use href="#i-matita"/></svg> Nuova recensione</button>
         <button class="bottone piccolo secondario" id="rec-export-tutte">⬇ Esporta tutte</button>
         <span class="cat-conta" id="rec-conta"></span>
       </div>
@@ -1426,7 +1471,7 @@ img.copv-nuda{background-size:cover; background-position:center}
         </div>
         <div class="campo">
           <label>Chiave RAWG (ricerca videogiochi, copertine, metadati)</label>
-          <input type="text" id="imp-rawg" placeholder="serve solo in modalità 🎮 Videogiochi">
+          <input type="text" id="imp-rawg" placeholder="serve solo in modalità Videogiochi">
           <div class="aiuto">Gratuita (20.000 richieste/mese): rawg.io/apidocs → API key.</div>
         </div>
         <div class="campo">
@@ -1438,8 +1483,8 @@ img.copv-nuda{background-size:cover; background-position:center}
       </div>
       <div class="pannello">
         <h3>SERVIZI DI GIOCO</h3>
-        <div class="aiuto">Steam e PlayStation si collegano e si leggono dalla <b>🗂 Raccolta</b> dei Videogiochi, dove stanno anche ore e trofei. Qui resta solo la chiave Steam, fra le chiavi API.</div>
-        <button class="bottone piccolo secondario" id="imp-vai-servizi" style="margin-top:10px">🎮 Apri i servizi di gioco</button>
+        <div class="aiuto">Steam e PlayStation si collegano e si leggono dalla <b>Raccolta</b> dei Videogiochi, dove stanno anche ore e trofei. Qui resta solo la chiave Steam, fra le chiavi API.</div>
+        <button class="bottone piccolo secondario" id="imp-vai-servizi" style="margin-top:10px"><svg class="ic" aria-hidden="true"><use href="#i-gamepad"/></svg> Apri i servizi di gioco</button>
       </div>
       <div class="pannello">
         <h3>FORMULA DELLA CLASSIFICA<span class="aiuto-q" tabindex="0">?<span class="tip">Regola come la Sala ordina la Top 5: parte dal desiderio dei presenti, aggiunge un bonus se in più lo vogliono, una spinta per chi non "vince" un film da tanto tempo, e un bonus coppia. Più alto un valore, più pesa quel fattore.</span></span></h3>
@@ -1470,7 +1515,7 @@ img.copv-nuda{background-size:cover; background-position:center}
             <button class="bottone piccolo secondario" id="imp-salva-pw">Salva</button>
           </div>
         </div>
-        <div class="campo"><label>Bonus Genere<span class="aiuto-q" tabindex="0">?<span class="tip">A parità di priorità (film con punteggio molto vicino), sposta la scelta verso i generi che ti piacciono e via da quelli che eviti. NON cambia la priorità principale: è solo uno spareggio. Clic su un genere: neutro → 💚 mi piace → ❤️‍🩹 evita → neutro.</span></span></label>
+        <div class="campo"><label>Bonus Genere<span class="aiuto-q" tabindex="0">?<span class="tip">A parità di priorità (film con punteggio molto vicino), sposta la scelta verso i generi che ti piacciono e via da quelli che eviti. NON cambia la priorità principale: è solo uno spareggio. Clic su un genere: neutro → ✓ mi piace (verde) → ✗ evita (rosso) → neutro.</span></span></label>
           <label style="color:var(--dim); font-size:12px">Clic per ciclare: <b style="color:#9bbf90">verde ✓ = mi piace</b> · <b style="color:#e08a86">rosso ✗ = evita</b></label>
           <div id="imp-generi-pref" class="compagnia" style="margin-top:6px"></div>
         </div>
@@ -1484,8 +1529,8 @@ img.copv-nuda{background-size:cover; background-position:center}
           <div class="aiuto" id="imp-mie-chiavi-nota"></div>
           <button class="bottone piccolo secondario" id="imp-salva-mie" style="margin-top:8px">Salva le mie chiavi</button>
         </div>
-        <div class="campo"><label>Film esclusi dai consigli<span class="aiuto-q" tabindex="0">?<span class="tip">I film a cui hai detto «non mi interessa» nella sezione ✨ Per te: non te li propone più. Da qui puoi rivedere l'elenco e rimetterli in gioco.</span></span></label>
-          <button class="bottone piccolo secondario" id="imp-scartati">🚫 Gestisci esclusi</button>
+        <div class="campo"><label>Film esclusi dai consigli<span class="aiuto-q" tabindex="0">?<span class="tip">I film a cui hai detto «non mi interessa» nella sezione Per te: non te li propone più. Da qui puoi rivedere l'elenco e rimetterli in gioco.</span></span></label>
+          <button class="bottone piccolo secondario" id="imp-scartati"><svg class="ic" aria-hidden="true"><use href="#i-vietato"/></svg> Gestisci esclusi</button>
         </div>
         <div class="campo"><label class="campo-check"><input type="checkbox" id="imp-host"> <span>Modalità host</span></label></div>
         <div class="campo" id="imp-sviluppo" hidden></div>
@@ -1503,12 +1548,12 @@ img.copv-nuda{background-size:cover; background-position:center}
     </div>
   </main>
 
-  <button class="bug-btn" id="btn-segnala" title="Segnala un bug o proponi un'idea">🐞 <span>Segnala</span></button>
-  <button class="modo-btn" id="btn-modo" title="Cambia modalità: film, serie TV o videogiochi"><span id="modo-ic">🎬</span> <span id="modo-nome">Film</span></button>
+  <button class="bug-btn" id="btn-segnala" title="Segnala un bug o proponi un'idea"><svg class="ic" aria-hidden="true"><use href="#i-coccinella"/></svg> <span>Segnala</span></button>
+  <button class="modo-btn" id="btn-modo" title="Cambia modalità: film, serie TV o videogiochi"><span id="modo-ic"><svg class="ic" aria-hidden="true"><use href="#i-ciak"/></svg></span> <span id="modo-nome">Film</span></button>
 </div>
 
 <div id="modale-fondo" hidden><div class="modale" id="modale"></div></div>
-<div id="luci"><div data-film="🎬 Buona visione!" data-serie="📺 Buona visione!" data-giochi="🎮 Buona partita!" data-libri="📚 Buona lettura!">🎬 Buona visione!</div><small id="luci-titolo"></small></div>
+<div id="luci"><div><span class="ic-modo"><svg class="ic" aria-hidden="true"><use href="#i-ciak"/></svg></span> <span data-film="Buona visione!" data-serie="Buona visione!" data-giochi="Buona partita!" data-libri="Buona lettura!">Buona visione!</span></div><small id="luci-titolo"></small></div>
 <div id="toasts"></div>
 <div id="carico" hidden><div class="carico-box"><div class="spin"></div>
   <div class="titolo" id="carico-txt">Un attimo…</div><small id="carico-sub"></small></div></div>
@@ -1794,7 +1839,7 @@ function applicaParole(){
     else if (dove === 'titolo') el.title = testo;
     else el.textContent = testo;
   }
-}
+  for (const el of $$('.ic-modo')) el.innerHTML = datiModo(S.modo).ic; }   // e l'icona della modalità davanti al testo
 
 function applicaModo(){
   document.documentElement.dataset.modo = S.modo;
@@ -1840,7 +1885,7 @@ async function cambiaModo(m){
     if (resto > 0) await new Promise(r => setTimeout(r, resto));
     caricamento(false);
   }
-  toast('Modalità ' + datiModo(S.modo).nome.toLowerCase() + ' ' + datiModo(S.modo).ic);
+  toast('Modalità ' + datiModo(S.modo).nome.toLowerCase());
   // nei videogiochi: i giochi nuovi letti mentre eri altrove (e i finiti da segnare)
   if (inGiochi() && !menuCambiaModo && S.me) forseMenuLetti().catch(e => console.warn('menu giochi letti:', e));
 }
@@ -1849,7 +1894,7 @@ function aggiornaModoUI(){
   // il selettore compare solo se c'è davvero qualcosa fra cui scegliere: con una
   // categoria sola l'app è quella di prima, senza traccia delle altre
   $('#btn-modo').hidden = mieiModi().length < 2;
-  $('#modo-ic').textContent = datiModo(S.modo).ic;
+  $('#modo-ic').innerHTML = datiModo(S.modo).ic;
   $('#modo-nome').textContent = datiModo(S.modo).nome;
 }
 /* Le quattro bandierine delle categorie. Stanno nel mio profilo, quindi le scrivo solo
@@ -1968,19 +2013,19 @@ const S = {
 // Chi legge queste proprietà non deve mai chiedersi «è questa categoria o quell'altra?»:
 // è la regola che evita di preparare un difetto alla categoria successiva.
 const MODI = [
-  {id:'film',  ic:'🎬', nome:'Film',     radice:[],         libreria:'TMDB',
+  {id:'film',  icona:'ciak', get ic(){ return ico(this.icona); }, nome:'Film',     radice:[],         libreria:'TMDB',
    apertura:'Si apre la sala…', anim:false,
    durata:{lab:'Durata massima', unita:'min', min:60, max:240, passo:5},
    desc:'La sala: poltrone, sipario e il film della serata'},
-  {id:'serie', ic:'📺', nome:'Serie TV', radice:['serie'],  libreria:'TMDB',
+  {id:'serie', icona:'tv', get ic(){ return ico(this.icona); }, nome:'Serie TV', radice:['serie'],  libreria:'TMDB',
    apertura:'Si accende il salotto…', anim:true,
    durata:{lab:"Durata dell'episodio", unita:'min', min:20, max:90, passo:5},
    desc:'Il salotto: divano, TV, e si riprende da dove eravate'},
-  {id:'giochi', ic:'🎮', nome:'Videogiochi', radice:['giochi'], libreria:'RAWG', stato:true,
+  {id:'giochi', icona:'gamepad', get ic(){ return ico(this.icona); }, nome:'Videogiochi', radice:['giochi'], libreria:'RAWG', stato:true,
    apertura:'Accendo la postazione…', anim:true,
    durata:{lab:'Impegno massimo', unita:'ore', min:2, max:80, passo:2},
    desc:'La postazione: sedie, monitor, e si riprende la partita'},
-  {id:'libri', ic:'📚', nome:'Libri', radice:['libri'], libreria:'OpenLibrary', stato:true,
+  {id:'libri', icona:'libri', get ic(){ return ico(this.icona); }, nome:'Libri', radice:['libri'], libreria:'OpenLibrary', stato:true,
    apertura:'Apro la biblioteca…', anim:true,
    durata:{lab:'Lunghezza massima', unita:'pag', min:80, max:900, passo:20},
    desc:'La biblioteca: poltrone, lampada, e si riprende il segno'},
@@ -2490,6 +2535,8 @@ async function dettagliLibro(id){
    - appena RAWG torna a rispondere diventa una voce RAWG vera (convertiProvvisori).
    Una chiave che manca o che RAWG rifiuta NON passa a Wikidata: quello non è un guasto da
    aspettare, è una cosa da sistemare, e va detta. */
+// Un'icona disegnata dello sprite in cima alla pagina (come nel TMS).
+function ico(n, c){ return '<svg class="ic' + (c ? ' ' + c : '') + '" aria-hidden="true"><use href="#i-' + n + '"/></svg>'; }
 const WIKIDATA = 'https://www.wikidata.org/w/api.php';
 const giocoProvvisorio = id => typeof id === 'number' && id < 0;
 
@@ -2938,7 +2985,7 @@ async function dettagliGioco(id){
 }
 // La riga che va in testa ai risultati quando arrivano da Wikidata, e la spiegazione del
 // segno «provvisorio» su un gioco in lista.
-const AVVISO_WIKIDATA = '⚠ RAWG non risponde: questi risultati arrivano da Wikidata. ' +
+const AVVISO_WIKIDATA = 'RAWG non risponde: questi risultati arrivano da Wikidata. ' +
   'Il gioco entra in lista come provvisorio e si completa da solo quando RAWG torna.';
 const TITOLO_PROVVISORIO = 'Scheda presa da Wikidata mentre RAWG non rispondeva: voto, ore, ' +
   'negozi e trofei arrivano da soli quando RAWG torna.';
@@ -3578,12 +3625,12 @@ function riepilogoServizi(slug, id, ind){
 }
 const fmtOre = o => o >= 10 ? fmtNum(Math.round(o), 0) : fmtNum(o, 1);
 const fmtGiorno = iso => iso ? new Date(iso + 'T12:00:00').toLocaleDateString('it-IT', {day:'numeric', month:'short', year:'numeric'}) : '';
-// Una riga breve: «41,5 h su Steam · ultima 30 nov 2026 · 🏆 24/63».
+// Una riga breve: «41,5 h su Steam · ultima 30 nov 2026 · 24/63».
 function testoServizi(rs){
   if (!rs) return '';
   const dove = [...new Set(rs.fonti.map(f => NOMI_SERVIZI[f.servizio] || f.servizio))].join(' + ');
   return `${fmtOre(rs.ore)} h su ${dove}${rs.ultima ? ' · ultima ' + fmtGiorno(rs.ultima) : ''}${
-    rs.obiettivi ? ` · 🏆 ${rs.obiettivi.presi}/${rs.obiettivi.totale}` : ''}`;
+    rs.obiettivi ? ` · trofei ${rs.obiettivi.presi}/${rs.obiettivi.totale}` : ''}`;
 }
 // La stessa riga, con i trofei disegnati.
 function htmlServizi(rs){
@@ -3621,7 +3668,7 @@ async function disegnaServiziGioco(){
         <div class="aiuto">Collegato${st.nome ? ` come <b>${esc(st.nome)}</b>` : ''} · ${
           quando ? `ultima lettura ${esc(quando)}, ${st.giochi || 0} giochi` : 'mai letto'}</div>
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px">
-          <button class="bottone piccolo" id="sv-steam-sinc">🔄 Leggi da Steam</button>
+          <button class="bottone piccolo" id="sv-steam-sinc"><svg class="ic" aria-hidden="true"><use href="#i-ricarica"/></svg> Leggi da Steam</button>
           <button class="testo-link pericolo" id="sv-steam-togli">scollega</button>
         </div>` : `
         <div style="display:flex; gap:10px">
@@ -3640,7 +3687,7 @@ async function disegnaServiziGioco(){
       <div class="aiuto">Restano comunque nella tua libreria, con ore e trofei.</div></div>` : ''}`;
   const occupa = (b, testo) => { if (b){ b.disabled = true; b.textContent = testo; } };
   if ($('#sv-steam-collega')) $('#sv-steam-collega').onclick = async () => {
-    occupa($('#sv-steam-collega'), '⏳');
+    occupa($('#sv-steam-collega'), '…');
     try {
       const id = await risolviSteamID($('#sv-steam-id').value);
       const pl = (((await chiamaSteam('ISteamUser/GetPlayerSummaries/v2/', {steamids:id})).response || {}).players || [])[0] || {};
@@ -3652,10 +3699,10 @@ async function disegnaServiziGioco(){
     } catch(e){ guastoServizio(e); disegnaServiziGioco(); }
   };
   if ($('#sv-steam-sinc')) $('#sv-steam-sinc').onclick = async () => {
-    occupa($('#sv-steam-sinc'), '⏳ leggo…');
+    occupa($('#sv-steam-sinc'), 'leggo…');
     try {
       const r = await sincronizzaSteam(lib);
-      toast(`Steam: ${r.giochi} giochi letti${r.obiettivi ? `, obiettivi di ${r.obiettivi}` : ''} 🎮`);
+      toast(`Steam: ${r.giochi} giochi letti${r.obiettivi ? `, obiettivi di ${r.obiettivi}` : ''}`);
       if (inGiochi()){ disegnaCatalogo(); disegnaRecensioni(); }
       await forseMenuLetti({tutti:true});
     } catch(e){ guastoServizio(e); }
@@ -3695,7 +3742,7 @@ async function campoPSN(lib){
   if (ps.accountId && qui) return `<div class="campo"><label>PlayStation</label>
     <div class="aiuto">Collegata${nome} · ${quando ? `ultima lettura ${esc(quando)}, ${ps.giochi || 0} giochi` : 'mai letta'}</div>
     <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px">
-      <button class="bottone piccolo" id="sv-psn-sinc">🔄 Leggi da PlayStation</button>
+      <button class="bottone piccolo" id="sv-psn-sinc"><svg class="ic" aria-hidden="true"><use href="#i-ricarica"/></svg> Leggi da PlayStation</button>
       <button class="testo-link pericolo" id="sv-psn-togli">scollega</button>
     </div></div>`;
   return `<div class="campo"><label>PlayStation</label>
@@ -3719,7 +3766,7 @@ function agganciaPSN(lib, occupa){
   const ridisegna = () => { if (inGiochi()){ disegnaCatalogo(); disegnaRecensioni(); } };
   if ($('#sv-psn-collega')) $('#sv-psn-collega').onclick = async () => {
     const codice = $('#sv-psn-codice').value;
-    occupa($('#sv-psn-collega'), '⏳');
+    occupa($('#sv-psn-collega'), '…');
     try {
       const r = await window.mvnFS.psnAccesso(S.me, codice);
       if (!r || !r.ok) throw new Error(!r ? 'psngiu' : r.errore === 'codice' ? 'psn-codice' : r.errore === 'cifratura' ? 'psn-cifratura' : 'psngiu');
@@ -3734,10 +3781,10 @@ function agganciaPSN(lib, occupa){
     } catch(e){ guastoServizio(e); disegnaServiziGioco(); }
   };
   if ($('#sv-psn-sinc')) $('#sv-psn-sinc').onclick = async () => {
-    occupa($('#sv-psn-sinc'), '⏳ leggo…');
+    occupa($('#sv-psn-sinc'), 'leggo…');
     try {
       const r = await sincronizzaPSN(lib);
-      toast(`PlayStation: ${r.giochi} giochi giocati, ${r.trofei} raccolte di trofei 🎮`);
+      toast(`PlayStation: ${r.giochi} giochi giocati, ${r.trofei} raccolte di trofei`);
       ridisegna();
       await forseMenuLetti({tutti:true});
     } catch(e){ guastoServizio(e); }
@@ -3808,7 +3855,7 @@ async function modaleLibreria(){
       è automatico quando è sicuro; qui lo correggi. Liste e recensioni non si toccano.</p>
     ${letto ? '' : '<p class="aiuto">Nessun servizio è ancora stato letto: «Leggi» nelle Impostazioni, alla voce del servizio.</p>'}
     <div class="lib-filtri">
-      <input type="search" id="lib-q" placeholder="🔎 filtra per titolo…" value="${esc(filtroLibreria.q)}" autocomplete="off">
+      <input type="search" id="lib-q" placeholder="filtra per titolo…" value="${esc(filtroLibreria.q)}" autocomplete="off">
       ${[['giocati', 'Giocati'], ['collegare', 'Da collegare'], ['tutti', 'Tutti']].map(([k, t]) =>
         `<button class="pchip${filtroLibreria.vista === k ? ' con' : ''}" data-vista="${k}">${t}</button>`).join('')}
     </div>
@@ -3818,7 +3865,7 @@ async function modaleLibreria(){
     <div class="m-azioni" style="flex-wrap:wrap; gap:8px">
       ${S.storico.some(v => v.importato && (v.partecipanti || []).includes(S.me)) ? '<button class="testo-link pericolo" id="lib-togli-imp">togli le partite registrate dai servizi</button>' : ''}
       <span style="flex:1"></span>
-      ${inGiochi() ? '<button class="bottone piccolo secondario" id="lib-menu">🧭 Sistema i giochi letti</button>' : ''}
+      ${inGiochi() ? '<button class="bottone piccolo secondario" id="lib-menu"><svg class="ic" aria-hidden="true"><use href="#i-bussola"/></svg> Sistema i giochi letti</button>' : ''}
       <button class="bottone piccolo" id="lib-chiudi">Chiudi</button></div>`);
   $('#modale').classList.add('editor-grande');
   $('#lib-chiudi').onclick = chiudiModale;
@@ -3840,7 +3887,7 @@ async function modaleLibreria(){
       await salva(); modaleLibreria();
     }, {titolo:`Collega «${f.titolo}»`, sub:`Scegli il gioco dell'app a cui corrisponde: ore e obiettivi di ${NOMI_SERVIZI[f.servizio]} andranno lì.`, query:f.titolo});
     if (b.dataset.az === 'lista'){
-      b.disabled = true; b.textContent = '⏳';
+      b.disabled = true; b.innerHTML = '<svg class="ic" aria-hidden="true"><use href="#i-clessidra"/></svg>';
       let id = giocoDellaFonte(f, ind);
       if (id == null) id = await giocoPerFonte(f);
       if (id == null) return modaleCercaFilm(async scelto => {
@@ -3907,7 +3954,7 @@ const casoLetto = k => CASI_LETTI.find(c => c.k === k);
 // I casi in cui un gioco entra ora nella tua storia: sono loro ad aprire il menu da soli.
 // «Finiti» si sistema da sé (il servizio ha già risposto), «fermi» aspetta nel menu.
 const CASI_NUOVI = new Set(['incerti', 'inLista', 'noti', 'nuovi', 'provati', 'mai']);
-// Quelli che si possono spegnere per sempre (🗂 Raccolta → collegamenti e opzioni).
+// Quelli che si possono spegnere per sempre (Raccolta → collegamenti e opzioni).
 const CASI_ESCLUDIBILI = ['provati', 'mai'];
 const casiEsclusi = lib => new Set(CASI_ESCLUDIBILI.filter(k => (lib.escludi || {})[k]));
 
@@ -4008,21 +4055,21 @@ async function ricordaInSospeso(lib, n){
    nuovi mai mostrati (entrando nei Videogiochi). Sopra un'altra finestra avvisa e basta. */
 async function forseMenuLetti(opz = {}){
   if (!inGiochi()){
-    toast('Giochi letti: apri i 🎮 Videogiochi per sistemarli (🗂 Raccolta → 🧭 Sistema)');
+    toast('Giochi letti: apri i Videogiochi per sistemarli (Raccolta → Sistema)');
     return;
   }
   const lib = await miaLibreria();
   const fatti = await finitiAutomatici(lib);
   if (fatti.length){
-    toast(fatti.length === 1 ? `«${fatti[0].titolo}» è finito: 100% o platino 🏆 (ora è da recensire)`
-      : `${fatti.length} giochi finiti: 100% o platino 🏆 (ora sono da recensire)`);
+    toast(fatti.length === 1 ? `«${fatti[0].titolo}» è finito: 100% o platino (ora è da recensire)`
+      : `${fatti.length} giochi finiti: 100% o platino (ora sono da recensire)`);
     ridisegnaDopoMenu();
   }
   const n = contaInSospeso(lib);
   await ricordaInSospeso(lib, n);
   disegnaStatoServizi();
   if (!n || !(opz.tutti || novitaLetti(lib))) return;
-  if (modaleAperta()) toast(`🎮 ${n === 1 ? 'Un gioco da sistemare' : n + ' giochi da sistemare'}: 🗂 Raccolta → 🧭 Sistema i giochi letti`);
+  if (modaleAperta()) toast(`${n === 1 ? 'Un gioco da sistemare' : n + ' giochi da sistemare'}: Raccolta → Sistema i giochi letti`);
   else menuGiochiLetti();
 }
 // Un avviso che resta finché il lavoro non è finito (la lettura dei servizi).
@@ -4064,7 +4111,7 @@ function letturaAutomatica(opz = {}){
     const prima = new Map(lib.fonti.map(f => [f.servizio + ':' + f.id, {l:livelloFonte(f), t:tracciaFonte(f)}]));
     S.letturaGiochi = nomi;
     disegnaStatoServizi();
-    const avviso = avvisoFisso(`🎮 Controllo ${nomi}…`);
+    const avviso = avvisoFisso(`Controllo ${nomi}…`);
     const letti = [];
     try {
       for (const [nome, leggi] of lavori){
@@ -4077,7 +4124,7 @@ function letturaAutomatica(opz = {}){
     } finally { avviso.chiudi(); S.letturaGiochi = null; }
     if (letti.length){
       const n = lib.fonti.filter(f => { const p = prima.get(f.servizio + ':' + f.id); return !p || p.t !== tracciaFonte(f); }).length;
-      toast(`🎮 ${letti.join(' e ')}: ${n ? (n === 1 ? 'un gioco aggiornato' : n + ' giochi aggiornati') : 'nessuna novità'}`);
+      toast(`${letti.join(' e ')}: ${n ? (n === 1 ? 'un gioco aggiornato' : n + ' giochi aggiornati') : 'nessuna novità'}`);
     }
     disegnaStatoServizi();
     // il pannello, se è aperto, mostra l'ora della lettura (ma non sotto le dita di chi sta scrivendo)
@@ -4106,8 +4153,8 @@ function avvisoGiochiNuovi(nuove, sospesi = 0){
   const testo = nuove.length ? (nuove.length === 1 ? `C'è un gioco nuovo da ${da}.` : `Ci sono ${nuove.length} giochi nuovi da ${da}.`)
     : (sospesi === 1 ? 'C\'è un gioco da sistemare.' : `Ci sono ${sospesi} giochi da sistemare.`);
   const uno = (nuove.length || sospesi) === 1;
-  if (modaleAperta()) return toast(testo + ' Li trovi nei 🎮 Videogiochi.');
-  apriModale(`<h3>🎮 ${nuove.length ? 'Giochi nuovi' : 'Giochi da sistemare'}</h3>
+  if (modaleAperta()) return toast(testo + ' Li trovi nei Videogiochi.');
+  apriModale(`<h3>${nuove.length ? 'Giochi nuovi' : 'Giochi da sistemare'}</h3>
     <p class="aiuto-p">${esc(testo)} ${uno ? 'Lo sistemi' : 'Li sistemi'} adesso? Si passa ai Videogiochi.</p>
     <div class="m-azioni">
       <button class="bottone piccolo secondario" id="gn-dopo">Più tardi</button>
@@ -4215,7 +4262,7 @@ async function menuGiochiLetti(){
   function mostra(){
     if (passo === -1){
       const tot = Object.values(iniziali).reduce((s, n) => s + n, 0);
-      apriModale(`<h3>🧭 Sistemiamo i giochi letti</h3>
+      apriModale(`<h3>Sistemiamo i giochi letti</h3>
         ${tot ? `<p class="aiuto-p">Ho confrontato i giochi letti dai servizi con la tua storia: ${tot} sono da sistemare.
           Ti mostro un caso alla volta; in ogni schermata scegli se applicare a uno, ad alcuni o a tutti.</p>
           <div class="mg-riepilogo">${CASI_LETTI.filter(c => iniziali[c.k]).map(c =>
@@ -4244,7 +4291,7 @@ async function menuGiochiLetti(){
       <div class="m-azioni" style="flex-wrap:wrap; gap:8px">
         <button class="bottone piccolo secondario" id="mg-salta">Salta</button>
         ${c.k === 'incerti' ? '' : '<button class="testo-link" id="mg-ignora">ignora i selezionati</button>'}
-        ${CASI_ESCLUDIBILI.includes(c.k) ? '<button class="testo-link" id="mg-mai-piu" title="Si riattiva in 🗂 Raccolta → collegamenti e opzioni">non propormeli mai più</button>' : ''}
+        ${CASI_ESCLUDIBILI.includes(c.k) ? '<button class="testo-link" id="mg-mai-piu" title="Si riattiva in Raccolta → collegamenti e opzioni">non propormeli mai più</button>' : ''}
         <span style="flex:1"></span>
         ${c.k === 'incerti' ? '' : `<button class="bottone piccolo secondario" id="mg-tutto">${esc(c.azione)} a tutti (${gruppi.length})</button>`}
         <button class="bottone piccolo" id="mg-sel">${esc(c.azione)}${c.k === 'incerti' ? '' : ' ai selezionati'}</button>
@@ -4257,7 +4304,7 @@ async function menuGiochiLetti(){
     if ($('#mg-mai-piu')) $('#mg-mai-piu').onclick = async () => {
       lib.escludi = {...(lib.escludi || {}), [c.k]: true};
       await salvaMiaLibreria(lib);
-      toast(`«${c.tit}»: non te li propongo più. Si riattiva in 🗂 Raccolta → collegamenti e opzioni`);
+      toast(`«${c.tit}»: non te li propongo più. Si riattiva in Raccolta → collegamenti e opzioni`);
       vai(prossimo(passo));
     };
     if ($('#mg-tutti')) $('#mg-tutti').onclick = () => { gruppi.forEach(g => spunte.add(g.chiave)); mostra(); };
@@ -4315,7 +4362,7 @@ async function menuGiochiLetti(){
     }
     giro.conta.collegati++;
   }
-  const avanza = (i, n) => { const s = $('#mg-stato'); if (s) s.textContent = `⏳ ${i} di ${n}…`; };
+  const avanza = (i, n) => { const s = $('#mg-stato'); if (s) s.textContent = `${i} di ${n}…`; };
 
   // Il gioco dell'app di un gruppo non collegato: lo slug RAWG, il Q di Wikidata o il titolo.
   async function schedaDelGruppo(g){
@@ -4385,9 +4432,9 @@ async function menuGiochiLetti(){
       k.lista && `${k.lista} messi in lista`, k.tolti && `${k.tolti} tolti dalla lista`,
       k.collegati && `${k.collegati} collegati`].filter(Boolean);
     const qualcosa = giro.storico.length || giro.aggiunti.length || giro.tolti.length || giro.collegamenti.length || giro.decisioni.length;
-    apriModale(`<h3>🧭 Fatto</h3>
+    apriModale(`<h3>Fatto</h3>
       <p class="aiuto-p">${fatto.length ? esc(fatto.join(', ')) + '.' : 'Niente di registrato.'}</p>
-      ${k.finito + k.corso ? `<p class="aiuto">I giochi registrati sono in 🗂 Raccolta → Da recensire: basta anche solo il voto.</p>` : ''}
+      ${k.finito + k.corso ? `<p class="aiuto">I giochi registrati sono in Raccolta → Da recensire: basta anche solo il voto.</p>` : ''}
       <p class="aiuto">Ore e trofei continuano ad aggiornarsi a ogni lettura, anche sui giochi finiti.</p>
       <div class="m-azioni">
         ${qualcosa ? '<button class="testo-link pericolo" id="mg-annulla">annulla quello che ho fatto ora</button><span style="flex:1"></span>' : ''}
@@ -5469,7 +5516,7 @@ function disegnaConsigli(){
     const n = daRecensire().length;
     g.innerHTML = `<div class="rec-vuoto">Servono almeno <b>3 recensioni</b> per capire i tuoi gusti.<br>
       Ne hai ${prof.n}: scrivine ancora ${3-prof.n} e torna qui. Basta anche solo il voto.
-      ${n ? `<br><button class="bottone piccolo" id="cg-vai-rec" style="margin-top:12px">🗂 ${n === 1 ? 'Hai un titolo' : 'Hai ' + n + ' titoli'} da recensire</button>` : ''}</div>`;
+      ${n ? `<br><button class="bottone piccolo" id="cg-vai-rec" style="margin-top:12px"><svg class="ic" aria-hidden="true"><use href="#i-raccolta"/></svg> ${n === 1 ? 'Hai un titolo' : 'Hai ' + n + ' titoli'} da recensire</button>` : ''}</div>`;
     const b = $('#cg-vai-rec');
     if (b) b.onclick = () => { S.racVista = 'dafare'; document.querySelector('.tab[data-vista="recensioni"]').click(); };
     return;
@@ -5508,7 +5555,7 @@ function disegnaConsigli(){
       const b = ev.currentTarget; b.disabled = true;
       try {
         const messo = await aggiungiInLista(x.film);
-        toast(messo ? `«${x.film.titolo}» aggiunto alla tua lista 🍿` : 'È già nella tua lista');
+        toast(messo ? `«${x.film.titolo}» aggiunto alla tua lista` : 'È già nella tua lista');
       } catch(err){ b.disabled = false; return guasto('CART-01', err.message); }
       S.cgLista = S.cgLista.filter(y => y !== x);
       disegnaConsigli();
@@ -5520,7 +5567,7 @@ function disegnaConsigli(){
 function modaleScartati(){
   const righe = [...S.cgScartati.entries()];
   apriModale(`
-    <h3>🚫 Film esclusi dai consigli</h3>
+    <h3>Film esclusi dai consigli</h3>
     <p style="color:var(--dim); font-size:13.5px">${righe.length
       ? 'Non te li propongo più in «Per te». Togli l\'esclusione per rimetterli in gioco.'
       : `Non hai escluso ${NESSUN_COSA().toLowerCase()}. Quando in «Per te» premi «Non mi interessa», ${IL_COSA()} finisce qui.`}</p>
@@ -5594,7 +5641,7 @@ function modaleConsiglio(x){
   };
   mostraLocandina($('#modale .m-poster'), f);
   providersFilm(f.tmdbId).then(sv => { const b = $('#m-strm');
-    if (b && sv.length) b.innerHTML = `<span class="lab">📺 In streaming:</span> ${badgeStreaming(sv)}`; });
+    if (b && sv.length) b.innerHTML = `<span class="lab"><svg class="ic" aria-hidden="true"><use href="#i-tv"/></svg> In streaming:</span> ${badgeStreaming(sv)}`; });
   $('#cg-no').onclick = async () => {
     S.cgScartati.set(f.tmdbId, f.titolo || ('Film #'+f.tmdbId)); S.cgRipristinati.delete(f.tmdbId);
     try { await salvaConsigli(); } catch(e){}
@@ -5610,7 +5657,7 @@ function modaleConsiglio(x){
     catch(e){ b.disabled = false; return guasto('CART-01', e.message); }
     S.cgLista = S.cgLista.filter(y => y !== x);
     chiudiModale(); disegnaConsigli();
-    toast(messo ? `«${f.titolo}» aggiunto alla tua lista 🍿` : 'È già nella tua lista');
+    toast(messo ? `«${f.titolo}» aggiunto alla tua lista` : 'È già nella tua lista');
   };
 }
 
@@ -5636,11 +5683,11 @@ const ERRORI = {
 
   // ── librerie online ──
   'RETE-01': {cosa:'Manca la chiave della libreria.',
-              rimedio:'Mettila in ⚙ Impostazioni: è gratuita e vale per tutto il gruppo.'},
+              rimedio:'Mettila in Impostazioni: è gratuita e vale per tutto il gruppo.'},
   'RETE-02': {cosa:'La libreria non ha risposto.',
               rimedio:'Controlla la connessione e riprova.'},
   'RETE-03': {cosa:'La libreria ha rifiutato la chiave.',
-              rimedio:'Ricontrolla la chiave in ⚙ Impostazioni: spazi in più la invalidano.'},
+              rimedio:'Ricontrolla la chiave in Impostazioni: spazi in più la invalidano.'},
 
   // ── servizi di gioco (Steam e compagnia) ──
   'SERV-01': {cosa:'Il profilo Steam non mostra i giochi.',
@@ -5650,7 +5697,7 @@ const ERRORI = {
   'SERV-03': {cosa:'I servizi di gioco si leggono solo dall\'app installata.',
               rimedio:'Apri Movienaitor sul PC, non la pagina nel browser.'},
   'SERV-04': {cosa:'Il codice PlayStation non vale più.',
-              rimedio:'Accedi a playstation.com, riapri la pagina di Sony col codice npsso e incollalo di nuovo in 🗂 Raccolta → collegamenti e opzioni (Videogiochi).'},
+              rimedio:'Accedi a playstation.com, riapri la pagina di Sony col codice npsso e incollalo di nuovo in Raccolta → collegamenti e opzioni (Videogiochi).'},
   'SERV-05': {cosa:'Questo PC non può custodire la chiave PlayStation.',
               rimedio:'Serve il portachiavi del sistema: su Windows c\'è sempre, su Linux va attivato (GNOME Keyring o KWallet).'},
 
@@ -5721,7 +5768,7 @@ function apriManuale(){
     vista.id = 'manuale-vista';
     vista.className = 'manuale-vista';
     vista.innerHTML = `<div class="testata">
-        <span class="titolo">📖 Manuale</span>
+        <span class="titolo">Manuale</span>
         <button class="bottone piccolo secondario" id="manuale-chiudi">Chiudi</button>
       </div><iframe title="Manuale di Movienaitor"></iframe>`;
     document.body.appendChild(vista);
@@ -5750,9 +5797,9 @@ function apriEsterno(url){
 }
 
 const SEGN_TIPI = {
-  bug:         {label:'Bug',         ic:'⚠', desc:'Qualcosa non funziona come dovrebbe', peso:30},
-  suggerimento:{label:'Suggerimento',ic:'✦', desc:'Una funzione pensata, con un\'idea di come dovrebbe funzionare', peso:20},
-  idea:        {label:'Idea',        ic:'◌', desc:'Un\'intuizione ancora grezza, ma che potrebbe valere', peso:10}
+  bug:         {label:'Bug',         get ic(){ return ico('coccinella'); }, desc:'Qualcosa non funziona come dovrebbe', peso:30},
+  suggerimento:{label:'Suggerimento',get ic(){ return ico('lampadina'); }, desc:'Una funzione pensata, con un\'idea di come dovrebbe funzionare', peso:20},
+  idea:        {label:'Idea',        get ic(){ return ico('scintille'); }, desc:'Un\'intuizione ancora grezza, ma che potrebbe valere', peso:10}
 };
 const SEGN_GRAVITA = {blocca:{label:'Blocca l\'uso', peso:9}, rallenta:{label:'Dà fastidio', peso:6}, minore:{label:'Dettaglio minore', peso:3}};
 const SEGN_STATI = {nuovo:{label:'Nuova'}, in_corso:{label:'In lavorazione'}, fatto:{label:'Fatta'}, scartato:{label:'Scartata'}};
@@ -5810,12 +5857,12 @@ function modaleSegnala(){
   const interne = segnInterne();
   const mie = interne ? S.segnalazioni.filter(s => s.autore === S.me && !S.segnEliminate.includes(s.id)) : [];
   apriModale(`
-    <h3>🐞 Segnala un problema o un'idea</h3>
+    <h3>Segnala un problema o un'idea</h3>
     <p style="color:var(--dim); font-size:13.5px">${interne
       ? `Finisce nella cartella del gruppo: l'host la trova nella sua sezione Segnalazioni e la segna come fatta quando l'ha sistemata.`
       : `Movienaitor lo scrivo da solo, e questa cartella è vostra: quello che lasciate qui resta qui. Scrivi lo stesso qui sotto, poi copia il messaggio e scegli dove mandarmelo.`}</p>
     <div class="sg-guida">
-      <button class="bottone piccolo secondario" id="sg-guida">📖 Guida</button>
+      <button class="bottone piccolo secondario" id="sg-guida"><svg class="ic" aria-hidden="true"><use href="#i-libro"/></svg> Guida</button>
       <div class="dritta">Prima di segnalare, dai un'occhiata al manuale: diversi comportamenti che sembrano errori sono spiegati lì.</div>
     </div>
     ${interne ? '' : `<div class="sg-vie" id="sg-vie">
@@ -5840,7 +5887,7 @@ function modaleSegnala(){
       </div></div>`}
     <div class="sg-tipi" id="sg-tipi">${Object.keys(SEGN_TIPI).map(k => `
       <button type="button" class="sg-tipo${k === tipo ? ' on' : ''}" data-t="${k}">
-        <span class="ic">${SEGN_TIPI[k].ic}</span><span class="lb">${SEGN_TIPI[k].label}</span>
+        <span class="tipo-ic">${SEGN_TIPI[k].ic}</span><span class="lb">${SEGN_TIPI[k].label}</span>
         <span class="ds">${esc(SEGN_TIPI[k].desc)}</span></button>`).join('')}</div>
     <div class="sg-campo"><label>TITOLO</label><input type="text" id="sg-tit" maxlength="120" placeholder="il problema in una riga…"></div>
     <div class="sg-campo"><label>DESCRIZIONE</label><textarea id="sg-desc" placeholder="Cosa succede, cosa ti aspettavi, come farlo ricapitare (passo per passo)…"></textarea></div>
@@ -5849,7 +5896,7 @@ function modaleSegnala(){
     <div class="sg-ctx">${interne ? 'Registro' : 'Aggiungo al testo'} in automatico: sezione «${esc(contesto)}» · ${esc(datiModo(S.modo).nome)} · v${APP_VERSION} · ${esc(nomeDi(S.me))}</div>
     <div class="m-azioni">
       <button class="bottone piccolo secondario" id="sg-annulla">${interne ? 'Annulla' : 'Chiudi'}</button>
-      <button class="bottone piccolo" id="sg-invia">${interne ? '📨 Invia' : '📋 Copia il messaggio'}</button>
+      <button class="bottone piccolo" id="sg-invia">${interne ? '<svg class="ic" aria-hidden="true"><use href="#i-invia"/></svg> Invia' : '<svg class="ic" aria-hidden="true"><use href="#i-appunti"/></svg> Copia il messaggio'}</button>
     </div>
     ${mie.length ? `<div class="sg-mie"><h4>LE TUE SEGNALAZIONI</h4>${mie.map(s => `
       <div class="sg-mia" data-mia="${esc(s.id)}">
@@ -5890,17 +5937,17 @@ function modaleSegnala(){
       // Le strade sono due e la scelta è di chi segnala: il modulo resta aperto, il testo
       // è negli appunti, i due pulsanti aspettano solo di essere premuti.
       $('#sg-vie').classList.add('pronto');
-      $('#sg-dove').textContent = '📋 COPIATO — ora scegli dove incollarlo';
+      $('#sg-dove').textContent = 'COPIATO — ora scegli dove incollarlo';
       $('#sg-invia').textContent = 'Copiato ✓';
       $('#sg-vie').scrollIntoView({block:'nearest', behavior:'smooth'});
-      toast('Messaggio copiato: incollalo su Instagram o in una issue 📋');
+      toast('Messaggio copiato: incollalo su Instagram o in una issue');
       return;
     }
     S.segnalazioni.push(s);
     try { await salvaMieSegnalazioni(); }
     catch(e){ S.segnalazioni = S.segnalazioni.filter(x => x !== s); return guasto('CART-01', e.message); }
     chiudiModale(); disegnaSegnalazioni(); aggiornaBadgeSegnalazioni();
-    toast('Segnalazione inviata, grazie! 🐞');
+    toast('Segnalazione inviata, grazie!');
   };
   $$('#modale [data-togli]').forEach(b => b.onclick = () => confermaModale('Ritirare questa segnalazione?', 'Ritira', async () => {
     S.segnalazioni = S.segnalazioni.filter(x => x.id !== b.dataset.togli);
@@ -5927,7 +5974,7 @@ function testoSegnalazione(s){
 function aggiornaBadgeSegnalazioni(){
   const n = S.host ? segnAperte() : 0;
   const t = $('#tab-segnalazioni');
-  if (t) t.innerHTML = `🐞 Segnalazioni${n ? ` <span style="color:var(--rosso2)">${n}</span>` : ''}`;
+  if (t) t.innerHTML = `<svg class="ic" aria-hidden="true"><use href="#i-coccinella"/></svg> Segnalazioni${n ? ` <span style="color:var(--rosso2)">${n}</span>` : ''}`;
 }
 
 function disegnaSegnalazioni(){
@@ -5968,7 +6015,7 @@ function disegnaSegnalazioni(){
         <button class="testo-link pericolo" data-elimina="${esc(s.id)}">elimina</button>
       </div>
     </div>`;
-  }).join('') || `<div class="vuoto-msg">${tot ? 'Niente da mostrare con questo filtro.' : 'Nessuna segnalazione, per ora. 🎉'}</div>`;
+  }).join('') || `<div class="vuoto-msg">${tot ? 'Niente da mostrare con questo filtro.' : 'Nessuna segnalazione, per ora.'}</div>`;
 
   const tocca = async (id, patch) => {
     S.segnStato[id] = {...(S.segnStato[id] || {}), ...patch, aggiornato:new Date().toISOString()};
@@ -6068,7 +6115,7 @@ function gateBenvenuto(msg){
   $('#gate-card').innerHTML = `
     <h2 class="serif" style="color:var(--oro); font-weight:400; margin-bottom:6px">Benvenuto in sala</h2>
     <p>${esc(msg || 'Collega la cartella condivisa su Drive: è lì che vivono liste, locandine e storico di tutti.')}</p>
-    <button class="bottone" id="btn-collega">📁 Collega la cartella condivisa</button>`;
+    <button class="bottone" id="btn-collega"><svg class="ic" aria-hidden="true"><use href="#i-cartella"/></svg> Collega la cartella condivisa</button>`;
   $('#btn-collega').onclick = async () => {
     try {
       const h = await window.showDirectoryPicker({mode:'readwrite', id:'movienaitor'});
@@ -6082,7 +6129,7 @@ function gateRiconnetti(){
   $('#gate-card').innerHTML = `
     <h2 class="serif" style="color:var(--oro); font-weight:400; margin-bottom:6px">Bentornato</h2>
     <p>Il browser chiede conferma per riaprire la cartella condivisa.</p>
-    <button class="bottone" id="btn-rientra">🎟 Rientra in sala</button>
+    <button class="bottone" id="btn-rientra"><svg class="ic" aria-hidden="true"><use href="#i-biglietto"/></svg> Rientra in sala</button>
     <p style="margin-top:14px"><button class="testo-link" id="btn-altra-cartella">usa un'altra cartella</button></p>`;
   $('#btn-rientra').onclick = async () => {
     const h = await idb.get('dir');
@@ -6100,7 +6147,7 @@ function gateBenvenutoElectron(){
   $('#gate-card').innerHTML = `
     <h2 class="serif" style="color:var(--oro); font-weight:400; margin-bottom:6px">Benvenuto in sala</h2>
     <p>Scegli la cartella condivisa su Drive: è lì che vivono liste, locandine e storico di tutti.</p>
-    <button class="bottone" id="btn-collega">📁 Scegli la cartella condivisa</button>`;
+    <button class="bottone" id="btn-collega"><svg class="ic" aria-hidden="true"><use href="#i-cartella"/></svg> Scegli la cartella condivisa</button>`;
   $('#btn-collega').onclick = async () => {
     const info = await window.mvnFS.scegliCartella();
     if (info){ electronFS.cartella = info; await entra(); }
@@ -6118,7 +6165,7 @@ function gestisciUpdate(d){
   }
 }
 function gateNome(conIndietro){
-  const noti = S.profili.map(p => `<button class="bottone piccolo secondario btn-sono" data-slug="${esc(p.slug)}">${p.password ? '🔒 ' : ''}Sono ${esc(p.nome)}</button>`).join('');
+  const noti = S.profili.map(p => `<button class="bottone piccolo secondario btn-sono" data-slug="${esc(p.slug)}">${p.password ? '<svg class="ic" aria-hidden="true"><use href="#i-lucchetto"/></svg> ' : ''}Sono ${esc(p.nome)}</button>`).join('');
   $('#gate-card').innerHTML = `
     <h2 class="serif" style="color:var(--oro); font-weight:400; margin-bottom:6px">Chi sei?</h2>
     ${noti ? `<div class="profili-noti">${noti}</div><p>oppure prendi una poltrona nuova:</p>` : '<p>Prendi la tua poltrona: il nome resterà salvato.</p>'}
@@ -6128,7 +6175,7 @@ function gateNome(conIndietro){
       <button class="testo-link" id="gate-scegli">scegli il colore della poltrona</button>
     </div>
     <label class="gate-host"><input type="checkbox" id="gate-host"> <span>Sono l'host (questo è il PC del cinema: mostra la tab Archivio)</span></label>
-    <button class="bottone" id="btn-nuovo">🎟 Entra in sala</button>
+    <button class="bottone" id="btn-nuovo"><svg class="ic" aria-hidden="true"><use href="#i-biglietto"/></svg> Entra in sala</button>
     ${conIndietro ? '<div style="margin-top:14px"><button class="testo-link" id="gate-indietro">← Indietro (resto come sono)</button></div>' : ''}`;
   let colore = PALETTE_UTENTI[S.profili.length % PALETTE_UTENTI.length];
   const aggiornaChip = () => { $('#gate-chip').style.background = colore; };
@@ -6236,7 +6283,7 @@ function disegnaChiArchivio(){
   const visibili = profiliVisibili();
   const chip = (slug, etichetta, colore, on) =>
     `<button class="rec-utente${on ? ' on' : ''}" data-u="${esc(slug||'')}">${colore ? `<span class="pallino" style="background:${colore}"></span>` : ''}${esc(etichetta)}</button>`;
-  box.innerHTML = chip('', '🗄 Tutto il gruppo', '', sel.size === 0) +
+  box.innerHTML = chip('', 'Tutto il gruppo', '', sel.size === 0) +
     visibili.map(p => chip(p.slug, nomeDi(p.slug), coloreDi(p.slug), sel.has(p.slug))).join('');
   box.onclick = e => {
     const b = e.target.closest('[data-u]'); if (!b) return;
@@ -6283,14 +6330,14 @@ function disegnaArchivio(){
       <img class="arch-thumb" loading="lazy" decoding="async" src="${segnapostoSVG(v.titolo, v.tmdbId)}" alt="">
       <div class="arch-info">
         <h5>${esc(v.titolo)}</h5>
-        <div class="arch-meta">${esc(v.anno || '')} · ${fmtMin(v.durata)}${v.collezioneNome ? ' · 🎞 '+esc(v.collezioneNome) : ''}</div>
-        <div class="arch-chi-riga">🎟 ${chiTxt}</div>
+        <div class="arch-meta">${esc(v.anno || '')} · ${fmtMin(v.durata)}${v.collezioneNome ? ' · <svg class="ic" aria-hidden="true"><use href="#i-pellicola"/></svg> '+esc(v.collezioneNome) : ''}</div>
+        <div class="arch-chi-riga"><svg class="ic" aria-hidden="true"><use href="#i-biglietto"/></svg> ${chiTxt}</div>
         <div class="arch-strm" data-strm="${v.tmdbId}"></div>
         ${dove ? `<div class="arch-dove">${dove} <button class="testo-link arch-dove-edit" style="font-size:12px">modifica</button></div>` : ''}
       </div>
-      <span class="arch-flag">${pronto ? '✓ pronto' : '⚑ segna'}</span>
+      <span class="arch-flag">${pronto ? '✓ pronto' : ico('bandiera') + ' segna'}</span>
     </div>`;
-  }).join('') || `<div class="vuoto-msg">${q ? `${NESSUN_COSA()} con questo titolo.` : sel.size ? 'Niente da preparare per chi hai scelto.' : S.archivioFiltro === 'daPreparare' ? 'Sono tutti pronti 🎉' : `${NESSUN_COSA()} da vedere nell'archivio.`}</div>`;
+  }).join('') || `<div class="vuoto-msg">${q ? `${NESSUN_COSA()} con questo titolo.` : sel.size ? 'Niente da preparare per chi hai scelto.' : S.archivioFiltro === 'daPreparare' ? 'Sono tutti pronti' : `${NESSUN_COSA()} da vedere nell'archivio.`}</div>`;
   $$('#lista-archivio .arch-riga').forEach(el => {
     const id = parseInt(el.dataset.arch, 10);
     const v = mappa.get(id).film;
@@ -6299,7 +6346,7 @@ function disegnaArchivio(){
     img.onclick = () => modaleScheda({ film: v, prop: null });
     // disponibilità streaming (TMDB), evidenziando i servizi del gruppo — lazy + cache
     providersFilm(v.tmdbId).then(sv => { const box = el.querySelector('.arch-strm');
-      if (box && sv.length) box.innerHTML = `<span class="strm-riga"><span class="lab">📺</span>${badgeStreaming(sv)}</span>`; });
+      if (box && sv.length) box.innerHTML = `<span class="strm-riga"><span class="lab"><svg class="ic" aria-hidden="true"><use href="#i-tv"/></svg></span>${badgeStreaming(sv)}</span>`; });
     el.querySelector('.arch-flag').onclick = async () => {
       if (S.archivioPronti.has(id)){ S.archivioPronti.delete(id); delete S.archivioDove[id]; await salvaArchivio(); disegnaArchivio(); }
       else { S.archivioPronti.add(id); await salvaArchivio(); modaleDovePronto(id, v.titolo); }
@@ -6315,26 +6362,26 @@ function modaleDovePronto(id, titolo){
   apriModale(`
     <h3>Dove trovare «${esc(titolo)}»</h3>
     <p style="color:var(--dim)">Dove ${IL_COSA()} è disponibile / dove ce l'hai.</p>
-    <div class="etich">STREAMING <button class="testo-link" id="dp-rileva" style="font-size:12px; margin-left:6px">🔄 rileva da TMDB</button></div>
+    <div class="etich">STREAMING <button class="testo-link" id="dp-rileva" style="font-size:12px; margin-left:6px"><svg class="ic" aria-hidden="true"><use href="#i-ricarica"/></svg> rileva da TMDB</button></div>
     <div class="re-dove-chips" id="dp-strm">${DOVE_STREAMING.map(x=>doveChip(x,'streaming',(dv.streaming||[]).includes(x))).join('')}</div>
     <div class="etich">FISICO</div>
     <div class="re-dove-chips" id="dp-fis">${DOVE_FISICO.map(x=>doveChip(x,'fisico',(dv.fisico||[]).includes(x))).join('')}</div>
-    <div class="re-dove-file"><input type="text" id="dp-perc" value="${esc(dv.percorso||'')}" placeholder="file o cartella sul PC…"><button class="bottone piccolo secondario" id="dp-apri">📂 Apri</button></div>
+    <div class="re-dove-file"><input type="text" id="dp-perc" value="${esc(dv.percorso||'')}" placeholder="file o cartella sul PC…"><button class="bottone piccolo secondario" id="dp-apri">Apri</button></div>
     <div class="m-azioni"><button class="bottone piccolo" id="dp-ok">Fatto</button></div>`);
   const clic = (sel, chiave) => { $(sel).onclick = e => { const b = e.target.closest('[data-dove]'); if(!b) return;
     const v = b.dataset.val, arr = dv[chiave] = dv[chiave]||[]; const i = arr.indexOf(v); if(i>=0) arr.splice(i,1); else arr.push(v);
     const on = arr.includes(v); b.classList.toggle('con', on); b.textContent = (on?'✓ ':'')+v; }; };
   clic('#dp-strm','streaming'); clic('#dp-fis','fisico');
   $('#dp-rileva').onclick = async () => {
-    const b = $('#dp-rileva'); b.textContent = '⏳ cerco…';
+    const b = $('#dp-rileva'); b.innerHTML = '<svg class="ic" aria-hidden="true"><use href="#i-clessidra"/></svg> cerco…';
     const sv = await providersFilm(id);
-    b.textContent = '🔄 rileva da TMDB';
+    b.innerHTML = '<svg class="ic" aria-hidden="true"><use href="#i-ricarica"/></svg> rileva da TMDB';
     const noti = sv.filter(x => DOVE_STREAMING.includes(x));
     if (!noti.length) return toast(sv.length ? 'Trovati servizi non in elenco: '+sv.join(', ') : 'Nessun abbonamento streaming (Italia)', true);
     dv.streaming = [...new Set([...(dv.streaming||[]), ...noti])];
     $('#dp-strm').innerHTML = DOVE_STREAMING.map(x=>doveChip(x,'streaming',(dv.streaming||[]).includes(x))).join('');
     clic('#dp-strm','streaming');
-    toast('Rilevati: '+noti.join(', ')+' 📺');
+    toast('Rilevati: '+noti.join(', '));
   };
   $('#dp-apri').onclick = () => { const p = $('#dp-perc').value.trim(); if(!p) return toast('Scrivi un percorso', true);
     if (inElectron && window.mvnFS.apriPercorso) window.mvnFS.apriPercorso(p).then(ok=>{ if(!ok) toast('Percorso non trovato', true); });
@@ -6406,12 +6453,12 @@ function disegnaStatoServizi(){
     <div class="rs-stato">${leggendo ? `<span class="spin-mini"></span> Controllo ${esc(leggendo)}…`
       : voci.map(([nome, g, t]) => `<span><b>${nome}</b> ${t ? g + ' ' + quandoBreve(t) : 'mai ' + g}</span>`).join('')}</div>
     <div class="rs-azioni">
-      <button class="bottone piccolo${n ? '' : ' secondario'}" id="rs-sistema">🧭 Sistema i giochi letti${n ? ` <span class="rs-n">${n}</span>` : ''}</button>
-      <button class="bottone piccolo secondario" id="rs-leggi"${leggendo || !qui ? ' disabled' : ''} title="${qui ? 'Rilegge adesso i servizi collegati' : 'Si legge dall\'app installata sul PC'}">🔄 Leggi ora</button>
-      <button class="bottone piccolo secondario" id="rs-lib">📚 La mia libreria</button>
+      <button class="bottone piccolo${n ? '' : ' secondario'}" id="rs-sistema"><svg class="ic" aria-hidden="true"><use href="#i-bussola"/></svg> Sistema i giochi letti${n ? ` <span class="rs-n">${n}</span>` : ''}</button>
+      <button class="bottone piccolo secondario" id="rs-leggi"${leggendo || !qui ? ' disabled' : ''} title="${qui ? 'Rilegge adesso i servizi collegati' : 'Si legge dall\'app installata sul PC'}"><svg class="ic" aria-hidden="true"><use href="#i-ricarica"/></svg> Leggi ora</button>
+      <button class="bottone piccolo secondario" id="rs-lib"><svg class="ic" aria-hidden="true"><use href="#i-libri"/></svg> La mia libreria</button>
       <button class="testo-link" id="rs-opz" aria-expanded="${!!S.racServizi}">${S.racServizi ? 'chiudi i collegamenti' : 'collegamenti e opzioni'}</button>
     </div>`
-    : `<div class="rs-stato">🎮 Collega Steam o PlayStation: ore e trofei arrivano da soli, a ogni apertura dell'app.</div>
+    : `<div class="rs-stato"><svg class="ic" aria-hidden="true"><use href="#i-gamepad"/></svg> Collega Steam o PlayStation: ore e trofei arrivano da soli, a ogni apertura dell'app.</div>
     <div class="rs-azioni"><button class="bottone piccolo${S.racServizi ? ' secondario' : ''}" id="rs-opz" aria-expanded="${!!S.racServizi}">${S.racServizi ? 'Chiudi' : 'Collega un servizio'}</button></div>`;
   $('#rs-pannello').hidden = !S.racServizi;
   if (S.racServizi) disegnaServiziGioco().catch(() => {});
@@ -6483,13 +6530,13 @@ function disegnaFotoImp(){
   const box = $('#imp-foto'); if (!box || !S.me) return;
   const foto = fotoDi(S.me);
   box.innerHTML = `${avatarHTML(S.me, 56)}
-    <button class="bottone piccolo secondario" id="imp-foto-scegli">📷 ${foto ? 'Cambia foto' : 'Scegli una foto'}</button>
+    <button class="bottone piccolo secondario" id="imp-foto-scegli"><svg class="ic" aria-hidden="true"><use href="#i-fotocamera"/></svg> ${foto ? 'Cambia foto' : 'Scegli una foto'}</button>
     ${foto ? '<button class="bottone piccolo secondario" id="imp-foto-via">Togli</button>' : ''}`;
   const file = $('#pers-foto-file');
   $('#imp-foto-scegli').onclick = () => { file.value = ''; file.click(); };
   file.onchange = async () => {
     const f = file.files && file.files[0]; if (!f) return;
-    try { await cambiaMiaFoto(await fotoQuadrata(f)); toast('📷 Foto del profilo aggiornata'); }
+    try { await cambiaMiaFoto(await fotoQuadrata(f)); toast('Foto del profilo aggiornata'); }
     catch(e){ toast('Questa immagine non si apre: prova con una JPG o PNG'); }
   };
   const via = $('#imp-foto-via');
@@ -6568,7 +6615,7 @@ function disegnaDaRecensire(lista, chi = S.me){
   const cosa = conStato() ? 'Finiti o in corso' : (inSerie() ? 'Viste in Sala' : 'Visti in Sala');
   barra.innerHTML = `<span>${mio ? cosa + ', ancora senza recensione. Basta anche solo il voto.' : cosa + ' da ' + esc(nomeDi(chi)) + ', ancora senza la sua recensione.'}</span>
     ${inGiochi() ? `<label class="rac-ord">Ordina <select id="rac-ordina"><option value="recenti">Più recenti</option><option value="completamento">Completamento</option></select></label>` : ''}
-    ${mio ? `<button class="bottone piccolo secondario" id="rac-in-fila" title="Si apre il primo con «solo voto»; «Salva e prossimo» passa al successivo">⭐ Vota in fila, solo stelle</button>` : ''}`;
+    ${mio ? `<button class="bottone piccolo secondario" id="rac-in-fila" title="Si apre il primo con «solo voto»; «Salva e prossimo» passa al successivo"><svg class="ic" aria-hidden="true"><use href="#i-stella"/></svg> Vota in fila, solo stelle</button>` : ''}`;
   const stato = x => conStato() ? (x.stato === 'corso' ? 'in corso' : 'finito') : (inSerie() ? 'vista' : 'visto');
   box.innerHTML = lista.map(x => {
     const pct = inGiochi() ? pctCompletamento({autore:chi, tmdbId:x.tmdbId}) : null;
@@ -6579,8 +6626,8 @@ function disegnaDaRecensire(lista, chi = S.me){
         <div class="sub">${stato(x)}${x.data ? (x.stato === 'corso' ? ' · ultima ' : ' il ') + esc(fmtGiorno(x.data)) : ''}</div>
         ${trofeiScheda(chi, x.tmdbId)}
         ${mio ? `<div class="rac-az">
-          <button class="bottone piccolo" data-az="testo">✍ Recensisci</button>
-          <button class="bottone piccolo secondario" data-az="voto" title="Solo il voto, senza testo">⭐</button>
+          <button class="bottone piccolo" data-az="testo"><svg class="ic" aria-hidden="true"><use href="#i-matita"/></svg> Recensisci</button>
+          <button class="bottone piccolo secondario" data-az="voto" title="Solo il voto, senza testo"><svg class="ic" aria-hidden="true"><use href="#i-stella"/></svg></button>
         </div>` : ''}</div>
     </div>`;
   }).join('');
@@ -6675,14 +6722,14 @@ function disegnaRecensioni(){
   $('#rec-conta').textContent = lista.length ? lista.length + (lista.length===1?' recensione':' recensioni') : '';
   const g = $('#rec-galleria');
   if (!lista.length){
-    g.innerHTML = `<div class="rec-vuoto">${sel===S.me ? 'Non hai ancora scritto recensioni.<br>Premi «✍ Nuova recensione» per iniziare.' : esc(nomeDi(sel))+' non ha ancora recensioni.'}</div>`;
+    g.innerHTML = `<div class="rec-vuoto">${sel===S.me ? 'Non hai ancora scritto recensioni.<br>Premi «Nuova recensione» per iniziare.' : esc(nomeDi(sel))+' non ha ancora recensioni.'}</div>`;
     return;
   }
   g.innerHTML = lista.map((r, idx) => {
     const m = r.meta || {}, pct = pctCompletamento(r), plat = pct === 100 && inGiochi();
     return `<div class="rec-card${r.inCorso ? ' in-corso' : ''}${plat ? ' platino' : ''}" data-idx="${idx}">
       <div class="rec-poster"><img hidden loading="lazy" decoding="async" alt=""><div class="segnaposto" style="background:url('${segnapostoSVG(m.titolo||'', r.tmdbId||m.titolo||idx)}') center/cover"></div>
-        ${r.inCorso ? '<div class="rec-incorso-badge">✍ in corso</div>' : ''}
+        ${r.inCorso ? '<div class="rec-incorso-badge"><svg class="ic" aria-hidden="true"><use href="#i-matita"/></svg> in corso</div>' : ''}
         ${plat ? platinoHTML() : badgeCompletamento(pct, {angolo:true})}
         ${r.votoPersonale ? `<div class="rec-voto-badge">${stelleLetterbox(r.votoPersonale)}</div>` : ''}</div>
       <div class="corpo"><h5 title="${esc(m.titolo||'')}">${esc(m.titolo||'Film')}</h5><div class="sub">${r.stagione ? '<b class="rec-stag">S'+r.stagione+'</b> · ' : ''}${esc(m.anno||'')}${m.regista?' · '+esc(m.regista):''}</div>
@@ -6701,8 +6748,8 @@ const doveChip = (label, kind, on) => `<button type="button" class="pchip${on?' 
 function doveTesto(d){
   d = d || {}; const parts = [...(d.streaming||[]), ...(d.fisico||[])];
   let s = parts.map(x => `<span class="re-tag">${esc(x)}</span>`).join(' ');
-  if (d.percorso) s += ` <span class="re-tag" title="${esc(d.percorso)}">📂 ${esc((d.percorso.split(/[\\/]/).pop())||d.percorso)}</span>`;
-  return s ? ('📺 ' + s) : '';
+  if (d.percorso) s += ` <span class="re-tag" title="${esc(d.percorso)}"><svg class="ic" aria-hidden="true"><use href="#i-cartella-aperta"/></svg> ${esc((d.percorso.split(/[\\/]/).pop())||d.percorso)}</span>`;
+  return s ? ('<svg class="ic" aria-hidden="true"><use href="#i-tv"/></svg> ' + s) : '';
 }
 
 function sezioneHTML(s, i, editabile){
@@ -6826,7 +6873,7 @@ function editorRecensione(recOrig, opts={}){
   function complServizi(rsDato){
     const rs = rsDato || riepilogoServizi(bozza.autore || S.me, bozza.tmdbId);
     if (!rs) return '';
-    if (!rs.obiettivi) return `<div class="compl-servizi">🎮 ${htmlServizi(rs)}</div>`;
+    if (!rs.obiettivi) return `<div class="compl-servizi"><svg class="ic" aria-hidden="true"><use href="#i-gamepad"/></svg> ${htmlServizi(rs)}</div>`;
     const righe = rs.fonti.filter(f => f.obiettivi && f.obiettivi.totale).map(f => {
       const o = f.obiettivi, n = nPresi(o);
       return `<div class="compl-fonte"><span class="compl-dove">${esc((NOMI_SERVIZI[f.servizio] || f.servizio) + (f.piattaforma ? ' · ' + f.piattaforma : ''))}</span>
@@ -6835,10 +6882,10 @@ function editorRecensione(recOrig, opts={}){
     return `<div class="compl-servizi">
       <div class="compl-testa">${badgeCompletamento(rs.obiettivi.pct)}<span class="compl-num">${rs.obiettivi.pct}% · ${rs.obiettivi.presi}/${rs.obiettivi.totale} trofei</span></div>
       ${righe}
-      <div class="aiuto">🎮 ${esc(testoServizi({...rs, obiettivi:null}))}. I trofei arrivano direttamente dal servizio e si aggiornano a ogni lettura.</div></div>`;
+      <div class="aiuto"><svg class="ic" aria-hidden="true"><use href="#i-gamepad"/></svg> ${esc(testoServizi({...rs, obiettivi:null}))}. I trofei arrivano direttamente dal servizio e si aggiornano a ogni lettura.</div></div>`;
   }
   function complManuale(){
-    if (trofei === null) return `<p class="aiuto">⏳ cerco i trofei su ${LIBRERIA()}…</p>`;
+    if (trofei === null) return `<p class="aiuto"><svg class="ic" aria-hidden="true"><use href="#i-clessidra"/></svg> cerco i trofei su ${LIBRERIA()}…</p>`;
     const presi = new Set(presiOra());
     const p = pctOra();
     // niente trofei per questo gioco: la percentuale la mette a mano una barra
@@ -6851,7 +6898,7 @@ function editorRecensione(recOrig, opts={}){
         : `Senza chiave ${LIBRERIA()} i trofei non si possono chiedere: la percentuale la metti tu.`}</p>`;
     return `<div class="compl-testa">
         ${editabile ? `<button type="button" class="pchip platino-chip${p >= 100 ? ' con' : ''}" id="re-plat"
-          title="Spunta tutti i trofei in un colpo">🏆 Platino</button>` : ''}
+          title="Spunta tutti i trofei in un colpo"><svg class="ic" aria-hidden="true"><use href="#i-coppa"/></svg> Platino</button>` : ''}
         <span class="compl-num" id="re-compl-num">${p}% · ${presi.size}/${trofei.length} trofei</span>
         ${badgeCompletamento(p)}
       </div>
@@ -6935,8 +6982,8 @@ function editorRecensione(recOrig, opts={}){
         <button class="re-x" id="re-chiudi" title="Chiudi">✕</button>
       </div>
       ${editabile ? `<div class="re-modo" id="re-modo">
-        <button type="button" class="pchip${soloVoto ? '' : ' con'}" data-modo="testo">✍ Con testo</button>
-        <button type="button" class="pchip${soloVoto ? ' con' : ''}" data-modo="voto">⭐ Solo voto</button>
+        <button type="button" class="pchip${soloVoto ? '' : ' con'}" data-modo="testo"><svg class="ic" aria-hidden="true"><use href="#i-matita"/></svg> Con testo</button>
+        <button type="button" class="pchip${soloVoto ? ' con' : ''}" data-modo="voto"><svg class="ic" aria-hidden="true"><use href="#i-stella"/></svg> Solo voto</button>
         <span class="aiuto">${soloVoto ? 'basta il voto: niente testo da scrivere' : 'voto e testo, a sezioni'}</span></div>` : ''}
       ${(inSerie() && bozza.tmdbId != null && stagioniDellaSerie(bozza.tmdbId).length) ? `
       <div class="re-stagioni">
@@ -6952,17 +6999,17 @@ function editorRecensione(recOrig, opts={}){
       </div>` : ''}
       ${editabile
         ? `<div class="re-riga"><label>Ultima visione <input type="date" id="re-uv" value="${esc(bozza.ultimaVisione||'')}"></label>
-             <label class="re-incorso" title="Tienila in cima all'elenco finché non la completi"><input type="checkbox" id="re-incorso"${bozza.inCorso?' checked':''}> ✍ In corso</label></div>`
+             <label class="re-incorso" title="Tienila in cima all'elenco finché non la completi"><input type="checkbox" id="re-incorso"${bozza.inCorso?' checked':''}> <svg class="ic" aria-hidden="true"><use href="#i-matita"/></svg> In corso</label></div>`
           + (!conDoveVederlo() ? '' : `
            <div class="etich">DOVE VEDERLO</div>
-           <div class="etich sotto">Streaming <button class="testo-link" id="re-dove-rileva" style="font-size:12px; margin-left:6px">🔄 rileva da TMDB</button></div>
+           <div class="etich sotto">Streaming <button class="testo-link" id="re-dove-rileva" style="font-size:12px; margin-left:6px"><svg class="ic" aria-hidden="true"><use href="#i-ricarica"/></svg> rileva da TMDB</button></div>
            <div class="re-dove-chips" id="re-dove-strm">${DOVE_STREAMING.map(x=>doveChip(x,'streaming', (bozza.doveVederlo.streaming||[]).includes(x))).join('')}</div>
            <div class="etich sotto">Fisico</div>
            <div class="re-dove-chips" id="re-dove-fis">${DOVE_FISICO.map(x=>doveChip(x,'fisico', (bozza.doveVederlo.fisico||[]).includes(x))).join('')}</div>
-           <div class="re-dove-file"><input type="text" id="re-dove-perc" value="${esc(bozza.doveVederlo.percorso||'')}" placeholder="file o cartella sul PC (es. D:\\Film\\...)…"><button class="bottone piccolo secondario" id="re-dove-apri" title="Apri sul PC (solo app desktop)">📂 Apri</button></div>`)
-        : `<div class="m-meta">${bozza.ultimaVisione?'👁 '+esc(dataBreve(bozza.ultimaVisione))+'   ':''}${conDoveVederlo() ? doveTesto(bozza.doveVederlo) : ''}</div>`}
+           <div class="re-dove-file"><input type="text" id="re-dove-perc" value="${esc(bozza.doveVederlo.percorso||'')}" placeholder="file o cartella sul PC (es. D:\\Film\\...)…"><button class="bottone piccolo secondario" id="re-dove-apri" title="Apri sul PC (solo app desktop)">Apri</button></div>`)
+        : `<div class="m-meta">${bozza.ultimaVisione?'<svg class="ic" aria-hidden="true"><use href="#i-occhio"/></svg> '+esc(dataBreve(bozza.ultimaVisione))+'   ':''}${conDoveVederlo() ? doveTesto(bozza.doveVederlo) : ''}</div>`}
       ${inGiochi() ? `<div class="etich">COMPLETAMENTO</div><div id="re-compl">${complHTML()}</div>` : ''}
-      ${editabile ? `<div style="margin:2px 0 10px">${bozza.tmdbId==null?`<span style="color:var(--rosso2);font-size:12px">⚠ ${NESSUN_COSA().toLowerCase()} ${LIBRERIA()} collegat${inSerie()?'a':'o'} (niente locandina) · </span>`:''}<button class="testo-link" id="re-collega">🔗 ${bozza.tmdbId!=null?`Cambia ${COSA()} collegat${inSerie()?'a':'o'}`:`Collega a ${LIBRERIA()}`}</button></div>` : ''}
+      ${editabile ? `<div style="margin:2px 0 10px">${bozza.tmdbId==null?`<span style="color:var(--rosso2);font-size:12px"><svg class="ic" aria-hidden="true"><use href="#i-attenzione"/></svg> ${NESSUN_COSA().toLowerCase()} ${LIBRERIA()} collegat${inSerie()?'a':'o'} (niente locandina) · </span>`:''}<button class="testo-link" id="re-collega"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg> ${bozza.tmdbId!=null?`Cambia ${COSA()} collegat${inSerie()?'a':'o'}`:`Collega a ${LIBRERIA()}`}</button></div>` : ''}
       <div id="re-testo-box"${soloVoto ? ' style="display:none"' : ''}>
       ${editabile ? `<div class="re-toolbar" id="re-toolbar">
         <button type="button" data-cmd="bold" title="Grassetto"><b>B</b></button>
@@ -7090,16 +7137,16 @@ function editorRecensione(recOrig, opts={}){
     // spunta i chip corrispondenti, senza toccare quelli già scelti a mano.
     const rilevaStreaming = async (silenzioso) => {
       if (bozza.tmdbId == null){ if (!silenzioso) toast(`${NESSUN_COSA()} ${LIBRERIA()} collegat${inSerie() ? 'a' : 'o'}`, true); return; }
-      const btn = $('#re-dove-rileva'); if (btn && !silenzioso) btn.textContent = '⏳ cerco…';
+      const btn = $('#re-dove-rileva'); if (btn && !silenzioso) btn.innerHTML = '<svg class="ic" aria-hidden="true"><use href="#i-clessidra"/></svg> cerco…';
       const sv = await providersFilm(bozza.tmdbId);
-      if (btn) btn.textContent = '🔄 rileva da TMDB';
+      if (btn) btn.innerHTML = '<svg class="ic" aria-hidden="true"><use href="#i-ricarica"/></svg> rileva da TMDB';
       const noti = sv.filter(x => DOVE_STREAMING.includes(x) && !(dv.streaming||[]).includes(x));
       if (!noti.length){ if (!silenzioso) toast(sv.length ? 'Già segnati / non in elenco: '+sv.join(', ') : 'Nessun abbonamento streaming trovato (Italia)', true); return; }
       dv.streaming = [...(dv.streaming||[]), ...noti];
       const box = $('#re-dove-strm'); if (!box) return;
       box.innerHTML = DOVE_STREAMING.map(x=>doveChip(x,'streaming',(dv.streaming||[]).includes(x))).join('');
       clicDove('#re-dove-strm','streaming');
-      if (!silenzioso) toast('Rilevati: '+noti.join(', ')+' 📺');
+      if (!silenzioso) toast('Rilevati: '+noti.join(', '));
     };
     if ($('#re-dove-rileva')) $('#re-dove-rileva').onclick = () => rilevaStreaming(false);
     // auto: all'apertura, se non c'è ancora nessun servizio segnato, provo a rilevarli
@@ -7168,7 +7215,7 @@ function editorRecensione(recOrig, opts={}){
         bozza.sezioni = [];
       } else if (!voto && !bozza.sezioni.some(s => !sezioneVuota(s))){ toast('Metti almeno un voto o una sezione', true); return; }
       const pross = eProssimo ? prossimoDaRecensire() : null;
-      try { await salvaRecensione(bozza); chiudiModale(); disegnaRecensioni(); toast('Recensione salvata 🎞'); }
+      try { await salvaRecensione(bozza); chiudiModale(); disegnaRecensioni(); toast('Recensione salvata'); }
       catch(e){ return toast('Salvataggio non riuscito: '+e.message, true); }
       if (pross) avviaEditorDaTMDB(pross.tmdbId, {soloVoto});
     };
@@ -7217,7 +7264,7 @@ async function collegaTMDB(bozza, id){
   bozza.meta = { titolo:d.titolo, anno:d.anno, generi:d.generi, regista:d.regista, durata:d.durata,
     paese:d.paese||'', cast:d.cast||[], keywords:d.keywords||[], voto:d.voto, votoFonte:d.votoFonte, locandina:d.locandina, posterUrl:d.posterUrl };
   editorRecensione(bozza, {nuova: !bozza.creato});   // riapre l'editor coi metadati sovrascritti
-  toast(`${COSA().charAt(0).toUpperCase()+COSA().slice(1)} collegat${inSerie()?'a':'o'}: metadati e copertina aggiornati ${datiModo(S.modo).ic}`);
+  toast(`${COSA().charAt(0).toUpperCase()+COSA().slice(1)} collegat${inSerie()?'a':'o'}: metadati e copertina aggiornati`);
 }
 async function avviaEditorDaTMDB(id, opts = {}){
   const mia = miaRecensione(id);
@@ -7541,7 +7588,7 @@ function disegnaGruppi(){
   const chip = (nome, etichetta, on) =>
     `<button class="rec-utente${on ? ' on' : ''}" data-g="${esc(nome)}">${esc(etichetta)}</button>`;
   box.innerHTML = `<span class="gruppi-et">CHI VEDI</span>` +
-    chip('', '👥 Tutti', !gruppoAttivo()) +
+    chip('', 'Tutti', !gruppoAttivo()) +
     gruppi.map(g => chip(g.nome, g.nome, S.gruppo === g.nome)).join('');
   box.onclick = e => {
     const b = e.target.closest('[data-g]'); if (!b) return;
@@ -8050,9 +8097,9 @@ async function disegnaSala(){
         <h2>${esc(f.titolo)}</h2>
         <div class="meta">${[esc(f.anno || ''), f.durata ? fmtMin(f.durata) + (inSerie() ? ' a episodio' : '') : '', esc((f.generi || []).join(', '))].filter(Boolean).join(' · ')}${inSerie() ? ' · riprendete da <b>'+esc(etichettaEp(prossimoGruppo(f)))+'</b>' : ''}
           ${f.voto ? ` · <b>★ ${fmtNum(f.voto,1)}</b> ${fonteVoto(f)}` : ''}<br>
-          🎟 ${scelto.prop.length} ${scelto.prop.length === 1 ? 'proponente' : 'proponenti'} ·
-          <span title="Desiderio ${fmtNum(scelto.D)} × Coralità ${fmtNum(scelto.B)} × Soddisfazione ${fmtNum(scelto.W)} × Coppia ${fmtNum(scelto.M)}${scelto.G ? ' · spareggio genere '+(scelto.G>0?'+':'')+scelto.G : ''}">🏆 ${fmtNum(scelto.S)}</span>
-          ${scelto.M > 1 ? ' · 💛 serata su misura' : ''}
+          <svg class="ic" aria-hidden="true"><use href="#i-biglietto"/></svg> ${scelto.prop.length} ${scelto.prop.length === 1 ? 'proponente' : 'proponenti'} ·
+          <span title="Desiderio ${fmtNum(scelto.D)} × Coralità ${fmtNum(scelto.B)} × Soddisfazione ${fmtNum(scelto.W)} × Coppia ${fmtNum(scelto.M)}${scelto.G ? ' · spareggio genere '+(scelto.G>0?'+':'')+scelto.G : ''}"><svg class="ic" aria-hidden="true"><use href="#i-coppa"/></svg> ${fmtNum(scelto.S)}</span>
+          ${scelto.M > 1 ? ' · <svg class="ic" aria-hidden="true"><use href="#i-cuore"/></svg> serata su misura' : ''}
         </div>
       </div>
       <button id="btn-play" title="${inSerie() ? 'Registra la serata e sposta il segnalibro'
@@ -8129,7 +8176,7 @@ async function disegnaSala(){
 
   const e = ris.esclusi, fuori = e.durata + e.genere + e.regista + e.vincoli;
   $('#riga-stato').innerHTML = `
-    <span>🎞 ${ris.totale} in cartellone</span>
+    <span><svg class="ic" aria-hidden="true"><use href="#i-pellicola"/></svg> ${ris.totale} in cartellone</span>
     ${fuori ? `<span class="avviso">esclusi: ${[e.durata && e.durata+' per durata', e.genere && e.genere+' per genere', e.regista && e.regista+' per regista', e.vincoli && e.vincoli+' per compagnia'].filter(Boolean).join(', ')}</span>` : ''}
     <span>${S.presenti.size} in sala</span>
     <span>aggiornato ${S.ultimaLettura ? S.ultimaLettura.toLocaleTimeString('it-IT', {hour:'2-digit', minute:'2-digit'}) : '—'}</span>
@@ -8140,7 +8187,7 @@ async function disegnaSala(){
 function aggiornaListaCompleta(totale){
   const b = $('#btn-lista-completa'); if (!b) return;
   b.disabled = !totale;
-  b.innerHTML = totale ? `📋 Lista completa <span style="color:var(--dim2)">(${totale})</span>` : '📋 Lista completa';
+  b.innerHTML = totale ? `<svg class="ic" aria-hidden="true"><use href="#i-appunti"/></svg> Lista completa <span style="color:var(--dim2)">(${totale})</span>` : '<svg class="ic" aria-hidden="true"><use href="#i-appunti"/></svg> Lista completa';
 }
 
 // Tutti i film che passano i filtri di stasera, nello stesso ordine di pertinenza della
@@ -8151,7 +8198,7 @@ function modaleListaCompleta(){
   apriModale(`
     <h3>Lista completa — ${S.tutti.length} film</h3>
     <p style="color:var(--dim); font-size:13.5px; margin-bottom:12px">In ordine di pertinenza secondo i presenti e i filtri di stasera. Clic su ${UN_COSA()} per metterl${inSerie()?'a':'o'} sul proiettore.</p>
-    <input type="search" class="lc-q" id="lc-q" placeholder="🔎 filtra per titolo o regista…" autocomplete="off">
+    <input type="search" class="lc-q" id="lc-q" placeholder="filtra per titolo o regista…" autocomplete="off">
     <div class="lc-lista" id="lc-lista"></div>
     <div class="m-azioni"><button class="bottone piccolo" id="lc-chiudi">Chiudi</button></div>`);
   const box = $('#lc-lista');
@@ -8169,9 +8216,9 @@ function modaleListaCompleta(){
         <img class="lc-thumb" loading="lazy" decoding="async" src="${segnapostoSVG(f.titolo, f.tmdbId)}" alt="">
         <div class="lc-info">
           <h5>${esc(f.titolo)}</h5>
-          <div class="lc-meta">${esc(f.anno || '')} · ${fmtMin(f.durata)}${f.regista ? ' · '+esc(f.regista) : ''} · 🎟 ${o.r.prop.length}</div>
+          <div class="lc-meta">${esc(f.anno || '')} · ${fmtMin(f.durata)}${f.regista ? ' · '+esc(f.regista) : ''} · <svg class="ic" aria-hidden="true"><use href="#i-biglietto"/></svg> ${o.r.prop.length}</div>
         </div>
-        <div class="lc-punti">🏆 ${fmtNum(o.r.S)}${f.voto ? `<small>★ ${fmtNum(f.voto,1)}</small>` : ''}</div>
+        <div class="lc-punti"><svg class="ic" aria-hidden="true"><use href="#i-coppa"/></svg> ${fmtNum(o.r.S)}${f.voto ? `<small>★ ${fmtNum(f.voto,1)}</small>` : ''}</div>
       </div>`;
     }).join('') || `<div class="vuoto-msg">${NESSUN_COSA()} con questo testo.</div>`;
     $$('#lc-lista .lc-riga').forEach(el => {
@@ -8293,12 +8340,12 @@ function disegnaCatalogo(){
   $('#lista-visti').innerHTML = visti.map(({id, vis, voce}) => `<div class="scheda-film" data-visto="${id}">
       <div class="copertina">
         <img hidden loading="lazy" decoding="async"><div class="segnaposto" style="background:url('${segnapostoSVG(voce.titolo, id)}') center/cover"></div>
-        <div class="visto-badge">${FATTO()} ${fmtData(vis.data)}${vis.con ? (vis.con.length ? ' · con ' + vis.con.map(nomeDi).join(', ') : '') : ' · ✍ recensito'}</div>
+        <div class="visto-badge">${FATTO()} ${fmtData(vis.data)}${vis.con ? (vis.con.length ? ' · con ' + vis.con.map(nomeDi).join(', ') : '') : ' · <svg class="ic" aria-hidden="true"><use href="#i-matita"/></svg> recensito'}</div>
         ${inGiochi() && pctCompletamento({autore:S.me, tmdbId:id}) === 100 ? `<img class="plat-angolo" src="${COPPE.platino}" alt="Platino" title="Platino: completato al 100%">` : ''}
       </div>
       <div class="corpo">
         <h4>${esc(voce.titolo)}</h4>
-        ${inGiochi() && S.librerie.has(S.me) ? (t => t ? `<div class="visto-servizi">🎮 ${t}</div>` : '')(htmlServizi(riepilogoServizi(S.me, id))) : ''}
+        ${inGiochi() && S.librerie.has(S.me) ? (t => t ? `<div class="visto-servizi"><svg class="ic" aria-hidden="true"><use href="#i-gamepad"/></svg> ${t}</div>` : '')(htmlServizi(riepilogoServizi(S.me, id))) : ''}
         <div class="azioni">
           <button class="testo-link btn-riguarda" data-id="${id}">↺ ${inSerie() ? 'rimettila' : 'rimettilo'} in lista</button>
           <button class="testo-link pericolo btn-scorda" data-id="${id}" data-tit="${esc(vis.titolo || voce.titolo)}">rimuovi</button>
@@ -8315,7 +8362,7 @@ function disegnaCatalogo(){
     const id = parseInt(b.dataset.id, 10), tit = b.dataset.tit;
     const rec = visioneRecensione(id, S.me);
     const avviso = rec
-      ? ' Attenzione: ne hai scritto una recensione, quindi resterà fra i ' + FATTI() + ' finché non la elimini dalla 🗂 Raccolta.'
+      ? ' Attenzione: ne hai scritto una recensione, quindi resterà fra i ' + FATTI() + ' finché non la elimini dalla Raccolta.'
       : '';
     confermaModale(
       `Togliere «${esc(tit)}» dai già ${FATTI()}? Sparisce dal tuo storico; le serate a cui hanno partecipato altri restano nel loro.` + avviso,
@@ -8333,9 +8380,9 @@ function cardFilm(v){
     <div class="corpo">
       <h4>${esc(v.titolo)}${conStato() && giocoInCorso(v.tmdbId, S.me)
         ? ` <span class="badge-corso" title="Ci avete già giocato ${serateGiocate(v.tmdbId, S.me)} volte senza segnarlo finito">▶ in corso</span>` : ''}${giocoProvvisorio(v.tmdbId)
-        ? ` <span class="badge-corso" title="${esc(TITOLO_PROVVISORIO)}">⏳ provvisorio</span>` : ''}</h4>
+        ? ` <span class="badge-corso" title="${esc(TITOLO_PROVVISORIO)}"><svg class="ic" aria-hidden="true"><use href="#i-clessidra"/></svg> provvisorio</span>` : ''}</h4>
       <div class="sotto">${[esc(v.anno || ''), v.durata ? fmtMin(v.durata) : '', esc(v.regista || '')].filter(Boolean).join(' · ')}</div>
-      ${inGiochi() && S.librerie.has(S.me) ? (t => t ? `<div class="sotto servizi-riga">🎮 ${t}</div>` : '')(htmlServizi(riepilogoServizi(S.me, v.tmdbId))) : ''}
+      ${inGiochi() && S.librerie.has(S.me) ? (t => t ? `<div class="sotto servizi-riga"><svg class="ic" aria-hidden="true"><use href="#i-gamepad"/></svg> ${t}</div>` : '')(htmlServizi(riepilogoServizi(S.me, v.tmdbId))) : ''}
       ${stelleHTML(v.desiderio || 3)}
       <div class="compagnia">${chipsCompagnia(v)}</div>
       <div class="azioni">
@@ -8498,7 +8545,7 @@ function promptPassword(nome, onOk){
       style="width:100%; background:var(--bg2); border:1px solid var(--velluto3); color:var(--crema); padding:9px 12px; border-radius:8px">
     <div class="m-azioni">
       <button class="bottone piccolo secondario" id="pw-annulla">Annulla</button>
-      <button class="bottone piccolo" id="pw-ok">🎟 Entra</button>
+      <button class="bottone piccolo" id="pw-ok"><svg class="ic" aria-hidden="true"><use href="#i-biglietto"/></svg> Entra</button>
     </div>`);
   const vai = () => { const val = $('#pw-in').value; chiudiModale(); onOk(val); };
   $('#pw-annulla').onclick = chiudiModale;
@@ -8602,8 +8649,8 @@ async function modaleAggiungi(id){
       <div style="flex:1">
         <div class="m-meta">${esc(d.anno || '')} · ${fmtMin(d.durata)}${d.regista ? ' · '+esc(d.regista) : ''}<br>
           ${esc((d.generi || []).join(', '))}${d.voto ? ` · ★ ${fmtNum(d.voto,1)} ${fonteVoto(d)}` : ''}</div>
-        ${d.provvisorio ? `<div class="m-meta" style="color:var(--dim2)">⏳ ${esc(TITOLO_PROVVISORIO)}</div>` : ''}
-        ${doppione ? '<div class="m-meta" style="color:var(--rosso2)">⚠ È già nella tua lista.</div>' : `
+        ${d.provvisorio ? `<div class="m-meta" style="color:var(--dim2)"><svg class="ic" aria-hidden="true"><use href="#i-clessidra"/></svg> ${esc(TITOLO_PROVVISORIO)}</div>` : ''}
+        ${doppione ? '<div class="m-meta" style="color:var(--rosso2)"><svg class="ic" aria-hidden="true"><use href="#i-attenzione"/></svg> È già nella tua lista.</div>' : `
         <div class="m-blocco"><label>QUANTO VOGLIO ${inLibri() ? 'LEGGERLO' : (inGiochi() ? 'GIOCARCI' : (inSerie() ? 'VEDERLA' : 'VEDERLO'))}</label><div id="m-stelle">${stelleHTML(3)}</div></div>
         <div class="m-blocco"><label>COMPAGNIA (facoltativo)</label><div class="compagnia" id="m-chips">${chipsCompagnia(voce)}</div></div>`}
       </div>
@@ -8630,7 +8677,7 @@ async function modaleAggiungi(id){
     await salvaMioProfilo();
     chiudiModale();
     disegnaCatalogo(); disegnaFiltri(); disegnaSala();
-    toast(`«${voce.titolo}» aggiunto alla tua lista 🍿`);
+    toast(`«${voce.titolo}» aggiunto alla tua lista`);
     salvaImmagini(voce).then(() => { S.urlCache.clear(); disegnaCatalogo(); });
   };
 }
@@ -8644,7 +8691,7 @@ function modaleScheda(r){
       <div style="flex:1">
         <div class="m-meta">${esc(f.anno || '')} · ${fmtMin(f.durata)}${f.regista ? ' · '+esc(f.regista) : ''}<br>
           ${esc((f.generi || []).join(', ') || '—')}${f.voto ? ` · ★ ${fmtNum(f.voto,1)} ${fonteVoto(f)}` : ''}</div>
-        ${r.prop ? `<div class="m-meta">🎟 Lo propongono <b style="color:var(--oro2)">${r.prop.length}</b> ${r.prop.length === 1 ? 'persona' : 'persone'} in sala</div>
+        ${r.prop ? `<div class="m-meta"><svg class="ic" aria-hidden="true"><use href="#i-biglietto"/></svg> Lo propongono <b style="color:var(--oro2)">${r.prop.length}</b> ${r.prop.length === 1 ? 'persona' : 'persone'} in sala</div>
         <div class="m-meta" style="color:var(--dim2)">Punteggio ${fmtNum(r.S)} = desiderio ${fmtNum(r.D)} × coralità ${fmtNum(r.B)} × soddisfazione ${fmtNum(r.W)} × coppia ${fmtNum(r.M)}${r.G ? ' · spareggio genere '+(r.G>0?'+':'')+r.G : ''}</div>` : ''}
       </div>
     </div>
@@ -8659,7 +8706,7 @@ function modaleScheda(r){
   // dove è in streaming (TMDB), coi servizi del gruppo evidenziati
   providersFilm(f.tmdbId).then(sv => { const box = $('#m-strm');
     if (box) box.innerHTML = sv.length
-      ? `<span class="lab">📺 In streaming:</span> ${badgeStreaming(sv)}`
+      ? `<span class="lab"><svg class="ic" aria-hidden="true"><use href="#i-tv"/></svg> In streaming:</span> ${badgeStreaming(sv)}`
       : `<span class="lab" style="color:var(--dim2)">Nessun abbonamento streaming trovato (Italia)</span>`; });
 }
 
@@ -8719,9 +8766,9 @@ function modalePlay(r){
     $$('.stato-card').forEach(b => b.onclick = () => {
       statoScelto = b.dataset.stato;
       $$('.stato-card').forEach(x => x.classList.toggle('on', x === b));
-      $('#m-conferma').textContent = statoScelto === 'finito' ? '✓ L\'abbiamo finito' : (inLibri() ? '📖 Buona lettura' : '▶ Buona partita');
+      $('#m-conferma').textContent = statoScelto === 'finito' ? '✓ L\'abbiamo finito' : (inLibri() ? 'Buona lettura' : '▶ Buona partita');
     });
-    $('#m-conferma').textContent = inLibri() ? '📖 Buona lettura' : '▶ Buona partita';
+    $('#m-conferma').textContent = inLibri() ? 'Buona lettura' : '▶ Buona partita';
   }
   if (serie){
     // gli episodi non possono andare oltre quelli che la stagione scelta ha davvero
@@ -8798,7 +8845,7 @@ function disegnaImpostazioni(){
     try { await FS.writeJSON(['config.json'], S.config); }
     catch(err){ S.config.sviluppo = !S.config.sviluppo; return toast('Non riuscito: '+err.message, true); }
     applicaHost(); disegnaSegnalazioni(); disegnaSviluppo();
-    toast(S.config.sviluppo ? 'Segnalazioni interne attive per questa cartella 🐞'
+    toast(S.config.sviluppo ? 'Segnalazioni interne attive per questa cartella'
                             : 'Le segnalazioni rimandano a Instagram');
   };
   $('#imp-cartella').textContent = FS.nomeCartella();
@@ -8919,7 +8966,7 @@ function modaleGruppo(indice){
     catch(e){ return toast('Salvataggio non riuscito: '+e.message, true); }
     if (vecchio && S.gruppo === vecchio) S.gruppo = nome;   // rinominato: resta attivo
     chiudiModale(); disegnaGruppiImp(); disegnaGruppi(); disegnaSala(); disegnaArchivio();
-    toast('Gruppo salvato 👥');
+    toast('Gruppo salvato');
   };
 }
 
@@ -8959,14 +9006,14 @@ function agganciaImpostazioni(){
     catch(e){ return toast('Non riuscito: '+e.message, true); }
     S.providersCache = new Map();     // le risposte vecchie erano di un'altra chiave
     disegnaMieChiavi();
-    toast('Chiavi salvate nel tuo profilo 🔑');
+    toast('Chiavi salvate nel tuo profilo');
   };
   $('#imp-salva-api').onclick = async () => {
     S.config.tmdbKey = $('#imp-tmdb').value.trim();
     if ($('#imp-rawg')) S.config.rawgKey = $('#imp-rawg').value.trim();
     if ($('#imp-steam')) S.config.steamKey = $('#imp-steam').value.trim();
     await FS.writeJSON(['config.json'], S.config);
-    toast('Chiavi salvate nella cartella condivisa 🔑');
+    toast('Chiavi salvate nella cartella condivisa');
   };
   $('#imp-salva-costanti').onclick = async () => {
     for (const k of Object.keys(ETICHETTE_COSTANTI)){
@@ -8975,19 +9022,19 @@ function agganciaImpostazioni(){
     }
     await FS.writeJSON(['config.json'], S.config);
     disegnaSala();
-    toast('Costanti della formula salvate 🧮');
+    toast('Costanti della formula salvate');
   };
   $('#imp-cambia-cartella').onclick = async () => {
     if (S.demo) return toast('In demo non c\'è nessuna cartella', true);
     if (inElectron){
       const info = await window.mvnFS.scegliCartella();
-      if (info){ electronFS.cartella = info; await ricarica(); disegnaImpostazioni(); toast('Cartella cambiata 📁'); }
+      if (info){ electronFS.cartella = info; await ricarica(); disegnaImpostazioni(); toast('Cartella cambiata'); }
       return;
     }
     try {
       const h = await window.showDirectoryPicker({mode:'readwrite', id:'movienaitor'});
       fsa.root = h; await idb.set('dir', h);
-      await ricarica(); toast('Cartella cambiata 📁');
+      await ricarica(); toast('Cartella cambiata');
     } catch(e){}
   };
   $('#imp-releases') && ($('#imp-releases').onclick = () => window.mvnFS.apriReleases());
@@ -9001,7 +9048,7 @@ function agganciaImpostazioni(){
     const val = $('#imp-pw').value.trim();
     if (val) p.password = val; else delete p.password;
     await salvaMioProfilo();
-    toast(val ? 'Password impostata 🔒' : 'Password rimossa');
+    toast(val ? 'Password impostata' : 'Password rimossa');
   };
   $('#imp-gruppo-nuovo').onclick = () => modaleGruppo(null);
   $('#imp-gruppi').onclick = async e => {
@@ -9025,7 +9072,7 @@ function agganciaImpostazioni(){
     applicaHost();
     if (S.host) disegnaArchivio();
     disegnaSegnalazioni();
-    toast(S.host ? 'Modalità host attiva: tab Pronti alla visione e Segnalazioni 🗄' : 'Modalità host disattivata');
+    toast(S.host ? 'Modalità host attiva: tab Pronti alla visione e Segnalazioni' : 'Modalità host disattivata');
   };
 }
 
