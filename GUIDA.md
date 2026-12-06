@@ -67,6 +67,16 @@ Open Library presenta una copertura incompleta delle copertine, particolarmente 
 
 Nei casi residui viene mostrato un segnaposto con il titolo. La condizione dipende dalla base dati di origine e non costituisce un malfunzionamento.
 
+### Videogiochi: copertine verticali
+RAWG fornisce per ogni gioco un'immagine orizzontale, che nelle caselle verticali (schede dell'elenco, Raccolta, editor della recensione, miniature) verrebbe ritagliata al centro. In queste caselle l'applicazione mostra invece la **copertina verticale**, ricercata in quest'ordine:
+
+- la **copertina di Steam**, se il gioco è pubblicato su Steam (il numero del gioco su Steam è ricavato da Wikidata);
+- la **confezione** riportata nella voce di Wikipedia del gioco, in inglese o in italiano.
+
+La voce Wikidata del gioco è individuata tramite l'identificativo RAWG oppure, in sua assenza, tramite titolo e anno di uscita: in caso di ambiguità non viene utilizzata alcuna copertina, per non attribuire al gioco quella di un altro titolo. Se nessuna fonte fornisce la copertina, l'immagine orizzontale viene mostrata **per intero**, su uno sfondo ottenuto dalla stessa immagine sfocata; lo stesso trattamento si applica alle confezioni quasi quadrate (Nintendo DS, Switch). Lo schermo della Sala conserva l'immagine orizzontale.
+
+La ricerca avviene alla prima comparsa di ciascun gioco, una richiesta alla volta, e il risultato è conservato **sul dispositivo**: nella cartella condivisa non viene scritto nulla. Un gioco privo di copertina viene ricercato nuovamente dopo tre settimane.
+
 ---
 
 ## 4. Elenco personale
@@ -363,6 +373,12 @@ Le validazioni («serve almeno un titolo») non hanno codice: non sono guasti.
 **Causa.** Il dato non è presente in Open Library. La condizione è frequente sulle edizioni italiane, registrate come schede distinte e meno complete rispetto a quelle in altre lingue.
 
 **Soluzione.** Aprire la scheda del titolo: nell'elenco dei risultati la ricerca esterna non viene eseguita, per non moltiplicare le richieste a ogni carattere digitato, mentre all'apertura la copertina è recuperata dall'edizione in altra lingua. Nei casi residui il dato non è disponibile in alcuna fonte.
+
+#### Copertina di un gioco orizzontale su sfondo sfocato
+
+**Causa.** Alla prima comparsa del gioco la copertina verticale è ancora in ricerca, oppure non è disponibile né su Steam né su Wikipedia, oppure la voce Wikidata del gioco non è stata individuata con certezza.
+
+**Soluzione.** Attendere qualche secondo: la copertina, appena trovata, sostituisce l'immagine orizzontale. Nei casi residui l'immagine rimane, intera, sullo sfondo sfocato. I giochi privi di immagine anche su RAWG mostrano il segnaposto con il titolo.
 
 #### Titolo non più presente nei risultati di ricerca
 

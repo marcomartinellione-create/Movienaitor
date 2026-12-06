@@ -1203,6 +1203,12 @@ header .spazio{flex:1; min-width:0}
   .poltrona .nome{font-size:10px}
   header{flex-wrap:wrap}
 }
+/* le copertine verticali dei giochi: l'immagine larga, intera, su sé stessa sfocata */
+img.copv-contieni{object-fit:contain !important}
+img.copv-nuda{background-size:cover; background-position:center}
+.copv-sfoca{overflow:hidden}
+.copv-sfoca::before{content:''; position:absolute; inset:-8%; background:var(--copv) center/cover no-repeat;
+  filter:blur(10px) brightness(.55) saturate(1.2); pointer-events:none}
 </style>
 </head>
 <body>
@@ -2522,6 +2528,252 @@ async function chiamaWikidata(parametri){
   if (!r.ok) throw new Error('wikidata ' + r.status);
   return await r.json();
 }
+/* ── Le copertine verticali dei videogiochi ──────────────────────────────────────
+   RAWG dà solo immagini orizzontali, e nelle caselle verticali (schede, Raccolta, editor,
+   miniature) venivano ritagliate al centro. Qui ogni immagine RAWG che finisce in una
+   casella verticale viene sostituita dalla copertina vera: prima quella verticale di Steam
+   (il numero del gioco su Steam lo dà Wikidata), poi la scatola dalla voce di Wikipedia.
+   Se non c'è nessuna delle due, l'immagine orizzontale si vede intera, su un fondo fatto
+   di lei stessa sfocata.
+   Non tocca i punti che disegnano le copertine: guarda le immagini che arrivano in pagina.
+   Le risposte restano su questo dispositivo (localStorage), niente va nella cartella
+   condivisa, e a Wikimedia si chiede una cosa per volta. */
+const COPV_CHIAVE = 'mvn-copertine-v1';
+const COPV_RIPROVA = 21 * 864e5;          // un gioco senza copertina si riprova dopo tre settimane
+const COPV_ESCLUSE = '.sfondo, .rosa img'; // lo schermo della Sala e le sue tessere: lì l'immagine larga è quella giusta
+let copvCache = null;
+function copvTutte(){
+  if (!copvCache){ try { copvCache = JSON.parse(localStorage.getItem(COPV_CHIAVE)) || {}; } catch(e){ copvCache = {}; } }
+  return copvCache;
+}
+function copvRicorda(id, u){
+  copvTutte()[id] = {u:u || null, t:Date.now()};
+  try { localStorage.setItem(COPV_CHIAVE, JSON.stringify(copvCache)); } catch(e){}
+}
+// La copertina di un gioco: l'indirizzo se è già stata trovata, null se si sa che non
+// c'è, undefined se è ancora da cercare.
+function copvNota(id){
+  const c = copvTutte()[id];
+  if (!c || (!c.u && Date.now() - c.t > COPV_RIPROVA)) return undefined;
+  return c.u;
+}
+const eRAWG = u => /^https:\/\/media\.rawg\.io\/media\//.test(u || '');
+const rawgOriginale = u => String(u || '').replace(/\/media\/(resize\/\d+\/-|crop\/\d+\/\d+)\//, '/media/');
+const normCopv = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+  .replace(/[^a-z0-9]+/g, ' ').trim();
+
+// Da un'immagine RAWG al suo gioco (id, titolo, anno, slug), cercando nelle liste, nelle
+// recensioni e nello storico. L'indice si rifà quando arriva un'immagine che non conosce.
+let copvIndice = null, copvIndiceT = 0;
+function giocoDaImmagine(u){
+  const k = rawgOriginale(u);
+  if (!copvIndice || (!copvIndice.has(k) && Date.now() - copvIndiceT > 3000)){
+    copvIndice = new Map(); copvIndiceT = Date.now();
+    const metti = (url, g) => {
+      if (!eRAWG(url) || !(g.id > 0)) return;
+      const c = rawgOriginale(url), gia = copvIndice.get(c);
+      if (!gia) copvIndice.set(c, g);
+      else { gia.slug = gia.slug || g.slug; gia.anno = gia.anno || g.anno; gia.titolo = gia.titolo || g.titolo; }
+    };
+    for (const p of (S.profili || [])) for (const v of listaDi(p))
+      metti(v.posterUrl, {id:v.tmdbId, titolo:v.titolo, anno:v.anno, slug:v.rawgSlug});
+    for (const r of [...(S.recensioni || []), ...(S.recAltre || [])]){
+      const m = r.meta || {};
+      metti(m.posterUrl, {id:r.tmdbId, titolo:m.titolo, anno:m.anno, slug:m.rawgSlug});
+    }
+    for (const v of (S.storico || [])) metti(v.posterUrl, {id:v.tmdbId, titolo:v.titolo, anno:v.anno});
+  }
+  return copvIndice.get(k) || null;
+}
+
+// ── la ricerca: una alla volta, con un attimo di respiro fra una richiesta e l'altra ──
+const copvAttesa = new Map();             // id → promessa della ricerca in corso
+const copvCoda = [];
+let copvLavora = false, copvFermoFinoA = 0, copvUltima = 0;
+const copvDormi = ms => new Promise(r => setTimeout(r, ms));
+async function copvPasso(){
+  const d = copvUltima + 700 - Date.now();
+  if (d > 0) await copvDormi(d);
+  copvUltima = Date.now();
+}
+function copvChiedi(g){
+  if (copvAttesa.has(g.id)) return copvAttesa.get(g.id);
+  const p = new Promise(ok => copvCoda.push({g, ok}));
+  copvAttesa.set(g.id, p);
+  copvGira();
+  return p;
+}
+async function copvGira(){
+  if (copvLavora) return;
+  copvLavora = true;
+  try {
+    while (copvCoda.length){
+      const ferma = copvFermoFinoA - Date.now();
+      if (ferma > 0) await copvDormi(ferma);
+      const {g, ok} = copvCoda.shift();
+      let u;
+      try { u = await copvCerca(g); copvRicorda(g.id, u); }
+      // rete giù o Wikimedia che chiede di rallentare: non si ricorda niente, ci si ferma
+      // due minuti, e il gioco si riprova la prossima volta che la sua immagine compare
+      catch(e){ u = undefined; copvFermoFinoA = Date.now() + 120000; }
+      copvAttesa.delete(g.id);
+      ok(u);
+    }
+  } finally { copvLavora = false; }
+}
+// La voce Wikidata del gioco: dallo slug RAWG, che Wikidata conserva (P9968), o dal
+// titolo. Col titolo vale solo una voce con lo stesso nome e lo stesso anno di uscita
+// (uno di scarto: le uscite giapponesi arrivano prima), e una sola: meglio nessuna
+// copertina che quella di un altro gioco.
+async function copvVoce(g){
+  const entita = async ids => (await chiamaWikidata({action:'wbgetentities', ids:ids.join('|'),
+    props:'labels|claims|sitelinks', languages:'en|it|mul'})).entities || {};
+  if (g.slug){
+    await copvPasso();
+    const s = await chiamaWikidata({action:'query', list:'search', srlimit:'1', srsearch:'haswbstatement:P9968=' + g.slug});
+    const q = ((((s.query || {}).search || [])[0]) || {}).title;
+    if (q && /^Q\d+$/.test(q)){
+      await copvPasso();
+      const e = (await entita([q]))[q];
+      if (e && !('missing' in e)) return e;
+    }
+  }
+  if (!g.titolo) return null;
+  await copvPasso();
+  const s = await chiamaWikidata({action:'query', list:'search', srlimit:'6', srsearch:g.titolo + ' haswbstatement:P31=Q7889'});
+  const ids = ((s.query || {}).search || []).map(x => x.title).filter(t => /^Q\d+$/.test(t));
+  if (!ids.length) return null;
+  await copvPasso();
+  const ent = await entita(ids);
+  const t = normCopv(g.titolo), anno = parseInt(String(g.anno || '').slice(0, 4), 10);
+  const pari = ids.map(i => ent[i]).filter(e => {
+    if (!e || ('missing' in e)) return false;
+    if (!Object.values(e.labels || {}).some(l => normCopv(l.value) === t)) return false;
+    const a = parseInt(String(uscitaWD(e.claims) || '').slice(0, 4), 10);
+    return !anno || !a || Math.abs(a - anno) <= 1;
+  });
+  if (pari.length === 1) return pari[0];
+  // più voci con lo stesso nome (il gioco e le sue versioni per DS, GBA…): vale quella
+  // che ha davvero la data di uscita giusta, poi quella che ha la sua voce su Wikipedia
+  const conData = pari.filter(e => anno && Math.abs(parseInt(String(uscitaWD(e.claims) || '').slice(0, 4), 10) - anno) <= 1);
+  if (conData.length === 1) return conData[0];
+  const conVoce = (conData.length ? conData : pari).filter(e => (e.sitelinks || {}).enwiki || (e.sitelinks || {}).itwiki);
+  return conVoce.length === 1 ? conVoce[0] : null;
+}
+// Carica davvero l'immagine: vale solo se arriva e, quando serve, se è verticale.
+function copvImmagine(u, alta = 0){
+  return new Promise(ok => {
+    const im = new Image();
+    const t = setTimeout(() => ok(false), 15000);
+    im.onload = () => { clearTimeout(t); ok(im.naturalWidth > 0 && im.naturalHeight >= im.naturalWidth * alta); };
+    im.onerror = () => { clearTimeout(t); ok(false); };
+    im.src = u;
+  });
+}
+async function copvCerca(g){
+  const e = await copvVoce(g);
+  if (!e) return null;
+  for (const app of valoriWD(e.claims, 'P1733')){
+    const u = 'https://cdn.cloudflare.steamstatic.com/steam/apps/' + encodeURIComponent(app) + '/library_600x900.jpg';
+    if (await copvImmagine(u, 1.2)) return u;
+  }
+  for (const [sito, lingua] of [['enwiki', 'en'], ['itwiki', 'it']]){
+    const t = ((e.sitelinks || {})[sito] || {}).title;
+    if (!t) continue;
+    await copvPasso();
+    const r = await fetchConTempo(`https://${lingua}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(t.replace(/ /g, '_'))}`, 8000, PRESENTAZIONE_WD);
+    if (r.status === 429) throw new Error('wikipedia 429');
+    if (!r.ok) continue;
+    const j = await r.json();
+    const im = (j.originalimage && j.originalimage.width <= 1000) ? j.originalimage : j.thumbnail;
+    // la scatola è verticale o quasi quadrata (DS, Switch); un'immagine larga è uno
+    // screenshot o un logo, e allora meglio la RAWG intera
+    if (im && im.source && im.height >= im.width * 0.95 && await copvImmagine(im.source)) return im.source;
+  }
+  return null;
+}
+
+// ── in pagina ──
+// Un'immagine RAWG è appena arrivata (o ha cambiato indirizzo): se la copertina è già
+// nota la si mette subito, prima che si veda quella larga.
+function copvSu(img){
+  const src = img.getAttribute('src') || '';
+  if (!eRAWG(src) || img.matches(COPV_ESCLUSE) || img.dataset.copvNo === src) return;
+  const g = giocoDaImmagine(src);
+  if (!g) return;
+  img.dataset.copvId = g.id;
+  const u = copvNota(g.id);
+  if (u){ img.dataset.copvOrig = src; img.src = u; }
+}
+// L'immagine si vede intera dentro la casella, su un fondo di lei stessa sfocata. Se la
+// casella è un contenitore della sua misura, il fondo sfocato lo fa lui; se l'immagine è
+// sola (le miniature) le fa da fondo una sua copia scurita.
+function copvSfoca(img, si){
+  const box = img.parentElement;
+  const sua = box && Math.abs(box.clientWidth - img.clientWidth) < 4 && Math.abs(box.clientHeight - img.clientHeight) < 4;
+  const url = `url("${String(img.currentSrc || img.src).replace(/"/g, '%22')}")`;
+  img.classList.toggle('copv-contieni', si);
+  if (sua){
+    box.classList.toggle('copv-sfoca', si);
+    if (si){
+      box.style.setProperty('--copv', url);
+      if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
+      if (getComputedStyle(img).position === 'static') img.style.position = 'relative';
+    }
+  } else {
+    img.classList.toggle('copv-nuda', si);
+    img.style.backgroundImage = si ? `linear-gradient(rgba(12,8,16,.6),rgba(12,8,16,.6)), ${url}` : '';
+  }
+}
+// A immagine caricata: si guarda la casella. Orizzontale → resta (o torna) la RAWG.
+// Verticale → l'immagine si adatta, e se è ancora la RAWG si cerca la copertina.
+function copvAdatta(img){
+  const src = img.getAttribute('src') || '';
+  const nostra = !!img.dataset.copvOrig && !eRAWG(src);
+  if ((!eRAWG(src) && !nostra) || img.matches(COPV_ESCLUSE)) return;
+  const w = img.clientWidth, h = img.clientHeight;
+  if (!w || !h || !img.naturalWidth) return;
+  if (h <= w * 1.05){
+    copvSfoca(img, false);
+    if (nostra){ const o = img.dataset.copvOrig; delete img.dataset.copvOrig; img.dataset.copvNo = o; img.src = o; }
+    return;
+  }
+  copvSfoca(img, img.naturalWidth / img.naturalHeight > (w / h) * 1.2);
+  if (!eRAWG(src)) return;
+  const g = giocoDaImmagine(src);
+  if (g && copvNota(g.id) === undefined) copvChiedi(g).then(u => { if (u) copvAggiorna(g.id, u); });
+}
+// La copertina appena trovata va su tutte le immagini di quel gioco ancora in pagina.
+function copvAggiorna(id, u){
+  document.querySelectorAll(`img[data-copv-id="${id}"]`).forEach(img => {
+    const src = img.getAttribute('src') || '';
+    if (!eRAWG(src) || img.dataset.copvNo === src) return;
+    img.dataset.copvOrig = src; img.src = u;
+  });
+}
+function avviaCopertineV(){
+  document.addEventListener('load', e => { if (e.target && e.target.tagName === 'IMG') copvAdatta(e.target); }, true);
+  // la copertina trovata non arriva (offline, o tolta dal sito): torna la RAWG, e chi
+  // altro aspettava l'errore (i ripieghi delle schede) non lo vede
+  document.addEventListener('error', e => {
+    const img = e.target;
+    if (!img || img.tagName !== 'IMG' || !img.dataset.copvOrig || eRAWG(img.getAttribute('src'))) return;
+    e.stopPropagation();
+    const o = img.dataset.copvOrig; delete img.dataset.copvOrig; img.dataset.copvNo = o; img.src = o;
+  }, true);
+  new MutationObserver(ms => {
+    for (const m of ms){
+      if (m.type === 'attributes'){ if (m.target.tagName === 'IMG') copvSu(m.target); continue; }
+      for (const n of m.addedNodes){
+        if (n.nodeType !== 1) continue;
+        if (n.tagName === 'IMG') copvSu(n);
+        else if (n.querySelectorAll) n.querySelectorAll('img').forEach(copvSu);
+      }
+    }
+  }).observe(document.body, {subtree:true, childList:true, attributes:true, attributeFilter:['src']});
+}
+if (document.body) avviaCopertineV(); else document.addEventListener('DOMContentLoaded', avviaCopertineV);
+
 // Il messaggio per chi cerca un gioco, col codice del guasto davanti.
 function erroreRicercaGiochi(e){
   if (e.message === 'nokey')   return testoErrore('RETE-01', 'RAWG');
