@@ -443,4 +443,4 @@ Lo schema è a tre cifre; le revisioni ordinarie incrementano l'ultima. Le due p
 
 ---
 
-*Manuale riferito alla versione 1.7.31. Le specifiche di dettaglio — formule, formati dei file, motivazioni delle scelte progettuali — sono documentate in SPECIFICA.md all'interno del progetto.*
+*Manuale riferito alla versione 1.7.32. Le specifiche di dettaglio — formule, formati dei file, motivazioni delle scelte progettuali — sono documentate in SPECIFICA.md all'interno del progetto.*
