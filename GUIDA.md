@@ -77,6 +77,8 @@ La voce Wikidata del gioco è individuata tramite l'identificativo RAWG oppure, 
 
 La ricerca avviene alla prima comparsa di ciascun gioco, una richiesta alla volta, e il risultato è conservato **sul dispositivo**: nella cartella condivisa non viene scritto nulla. Un gioco privo di copertina viene ricercato nuovamente dopo tre settimane.
 
+Lo stato della ricerca è visibile. Una copertina in ricerca **pulsa leggermente** e mostra una **clessidra** nell'angolo (le miniature più piccole pulsano soltanto); al termine la clessidra scompare. In fondo alla **Raccolta** dei Videogiochi una riga riporta, per il dispositivo in uso, quante copertine sono state **trovate**, quante **non esistono** e quante sono ancora **da cercare**, insieme a quelle in ricerca. Il comando **Cerca adesso** avvia la ricerca dei giochi non ancora comparsi a schermo; **Riprova le mancanti** ripete subito la ricerca di quelle segnate come inesistenti, senza attendere le tre settimane.
+
 ---
 
 ## 4. Elenco personale
@@ -378,7 +380,7 @@ Le validazioni («serve almeno un titolo») non hanno codice: non sono guasti.
 
 **Causa.** Alla prima comparsa del gioco la copertina verticale è ancora in ricerca, oppure non è disponibile né su Steam né su Wikipedia, oppure la voce Wikidata del gioco non è stata individuata con certezza.
 
-**Soluzione.** Attendere qualche secondo: la copertina, appena trovata, sostituisce l'immagine orizzontale. Nei casi residui l'immagine rimane, intera, sullo sfondo sfocato. I giochi privi di immagine anche su RAWG mostrano il segnaposto con il titolo.
+**Soluzione.** Se la copertina mostra la clessidra, la ricerca è in corso: la copertina, appena trovata, sostituisce l'immagine orizzontale. Senza clessidra, la copertina non è stata trovata: la riga in fondo alla Raccolta dei Videogiochi la conta fra quelle che **non esistono**, e il comando **Riprova le mancanti** ripete la ricerca. Nei casi residui l'immagine rimane, intera, sullo sfondo sfocato. I giochi privi di immagine anche su RAWG mostrano il segnaposto con il titolo.
 
 #### Titolo non più presente nei risultati di ricerca
 

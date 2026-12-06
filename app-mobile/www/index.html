@@ -811,6 +811,19 @@
   }
 
 /* le copertine verticali dei giochi: l'immagine larga, intera, su sé stessa sfocata */
+/* la copertina in ricerca: pulsa piano, con la clessidra nell'angolo */
+img.copv-attesa{animation:copvPulsa 1.8s ease-in-out infinite}
+@keyframes copvPulsa{50%{opacity:.62}}
+@media (prefers-reduced-motion: reduce){ img.copv-attesa{animation:none} }
+.copv-clessidra{position:absolute; top:6px; right:6px; z-index:3; display:grid; place-items:center; width:22px; height:22px;
+  border-radius:50%; background:rgba(12,8,16,.78); color:var(--oro2); font-size:13px; pointer-events:none}
+.copv-ora{color:var(--oro2); white-space:nowrap}
+.copv-stato[hidden]{display:none}
+.copv-stato{display:flex; flex-direction:column; gap:10px; margin:22px 0 8px; padding-top:12px;
+  border-top:1px solid var(--linea); color:var(--dim); font-size:12px; line-height:1.5}
+.copv-stato b{color:var(--testo); font-weight:600}
+.copv-azioni{display:flex; flex-wrap:wrap; gap:8px}
+.copv-azioni .f-btn{min-height:36px}
 img.copv-contieni{object-fit:contain !important}
 img.copv-nuda{background-size:cover; background-position:center}
 .copv-sfoca{overflow:hidden}
@@ -974,6 +987,7 @@ img.copv-nuda{background-size:cover; background-position:center}
         <div class="rac-trofei2" id="m-rac-trofei" hidden></div>
         <div class="rec-galleria" id="m-rec-galleria"></div>
         </div>
+        <div class="copv-stato" id="copv-stato" hidden></div>
       </div>
     </section>
 
@@ -1797,23 +1811,24 @@ const normCopv = s => String(s || '').toLowerCase().normalize('NFD').replace(/[�
 let copvIndice = null, copvIndiceT = 0;
 function giocoDaImmagine(u){
   const k = rawgOriginale(u);
-  if (!copvIndice || (!copvIndice.has(k) && Date.now() - copvIndiceT > 3000)){
-    copvIndice = new Map(); copvIndiceT = Date.now();
-    const metti = (url, g) => {
-      if (!eRAWG(url) || !(g.id > 0)) return;
-      const c = rawgOriginale(url), gia = copvIndice.get(c);
-      if (!gia) copvIndice.set(c, g);
-      else { gia.slug = gia.slug || g.slug; gia.anno = gia.anno || g.anno; gia.titolo = gia.titolo || g.titolo; }
-    };
-    for (const p of (S.profili || [])) for (const v of listaDi(p))
-      metti(v.posterUrl, {id:v.tmdbId, titolo:v.titolo, anno:v.anno, slug:v.rawgSlug});
-    for (const r of [...(S.recensioni || []), ...(S.recAltre || [])]){
-      const m = r.meta || {};
-      metti(m.posterUrl, {id:r.tmdbId, titolo:m.titolo, anno:m.anno, slug:m.rawgSlug});
-    }
-    for (const v of (S.storico || [])) metti(v.posterUrl, {id:v.tmdbId, titolo:v.titolo, anno:v.anno});
-  }
+  if (!copvIndice || (!copvIndice.has(k) && Date.now() - copvIndiceT > 3000)) copvRifaiIndice();
   return copvIndice.get(k) || null;
+}
+function copvRifaiIndice(){
+  copvIndice = new Map(); copvIndiceT = Date.now();
+  const metti = (url, g) => {
+    if (!eRAWG(url) || !(g.id > 0)) return;
+    const c = rawgOriginale(url), gia = copvIndice.get(c);
+    if (!gia) copvIndice.set(c, g);
+    else { gia.slug = gia.slug || g.slug; gia.anno = gia.anno || g.anno; gia.titolo = gia.titolo || g.titolo; }
+  };
+  for (const p of (S.profili || [])) for (const v of listaDi(p))
+    metti(v.posterUrl, {id:v.tmdbId, titolo:v.titolo, anno:v.anno, slug:v.rawgSlug});
+  for (const r of [...(S.recensioni || []), ...(S.recAltre || [])]){
+    const m = r.meta || {};
+    metti(m.posterUrl, {id:r.tmdbId, titolo:m.titolo, anno:m.anno, slug:m.rawgSlug});
+  }
+  for (const v of (S.storico || [])) metti(v.posterUrl, {id:v.tmdbId, titolo:v.titolo, anno:v.anno});
 }
 
 // ── la ricerca: una alla volta, con un attimo di respiro fra una richiesta e l'altra ──
@@ -1971,7 +1986,7 @@ function copvAdatta(img){
   copvSfoca(img, img.naturalWidth / img.naturalHeight > (w / h) * 1.2);
   if (!eRAWG(src)) return;
   const g = giocoDaImmagine(src);
-  if (g && copvNota(g.id) === undefined) copvChiedi(g).then(u => { if (u) copvAggiorna(g.id, u); });
+  if (g && copvNota(g.id) === undefined){ img.dataset.copvId = g.id; copvAccoda(g); }
 }
 // La copertina appena trovata va su tutte le immagini di quel gioco ancora in pagina.
 function copvAggiorna(id, u){
@@ -1981,7 +1996,89 @@ function copvAggiorna(id, u){
     img.dataset.copvOrig = src; img.src = u;
   });
 }
+const COPV_BTN = 'f-btn';
+// ── A che punto sono le copertine ──
+// Un gioco in coda o in ricerca ha la clessidra sulla copertina (e l'immagine che pulsa
+// piano); in fondo alla Raccolta dei Videogiochi una riga conta trovate, mancanti e da
+// cercare, con i comandi per non aspettare. Tutto riguarda questo dispositivo.
+function copvAccoda(g){
+  copvSegnaAttesa(g.id, true);
+  copvStatoTra();
+  return copvChiedi(g).then(u => {
+    copvSegnaAttesa(g.id, false);
+    if (u) copvAggiorna(g.id, u);
+    copvStatoTra();
+    return u;
+  });
+}
+function copvSegnaAttesa(id, si){
+  document.querySelectorAll(`img[data-copv-id="${id}"]`).forEach(img => {
+    img.classList.toggle('copv-attesa', si);
+    const box = img.parentElement;
+    if (!box) return;
+    const vecchia = box.querySelector(':scope > .copv-clessidra');
+    if (!si){ if (vecchia) vecchia.remove(); return; }
+    // la clessidra va nell'angolo della casella, se la casella è dell'immagine
+    const sua = Math.abs(box.clientWidth - img.clientWidth) < 4 && Math.abs(box.clientHeight - img.clientHeight) < 4;
+    if (!sua || vecchia || img.clientWidth < 40) return;
+    if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
+    box.insertAdjacentHTML('beforeend', '<span class="copv-clessidra" title="Cerco la copertina verticale…">' + ico('clessidra') + '</span>');
+  });
+}
+// I giochi dell'app che hanno un'immagine RAWG, uno per titolo, divisi per esito.
+function copvConta(){
+  copvRifaiIndice();
+  const giochi = new Map();
+  for (const g of copvIndice.values()) if (!giochi.has(g.id)) giochi.set(g.id, g);
+  const n = {trovate:0, senza:[], daCercare:[], inRicerca:0};
+  for (const g of giochi.values()){
+    const c = copvNota(g.id);
+    if (copvAttesa.has(g.id)) n.inRicerca++;
+    else if (c) n.trovate++;
+    else if (c === null) n.senza.push(g);
+    else n.daCercare.push(g);
+  }
+  return n;
+}
+function copvStatoHTML(){
+  const n = copvConta(), ns = n.senza.length, nd = n.daCercare.length;
+  if (!(n.trovate + ns + nd + n.inRicerca)) return '';
+  const pz = [`<b>${n.trovate}</b> ${n.trovate === 1 ? 'trovata' : 'trovate'}`];
+  if (ns) pz.push(`<b>${ns}</b> ${ns === 1 ? 'non esiste' : 'non esistono'}`);
+  if (nd) pz.push(`<b>${nd}</b> da cercare`);
+  if (n.inRicerca) pz.push(`<span class="copv-ora">${ico('clessidra')} <b>${n.inRicerca}</b> in ricerca</span>`);
+  const az = [];
+  if (nd) az.push(`<button class="${COPV_BTN}" data-copv="cerca">${ico('cerca')} Cerca adesso</button>`);
+  if (ns) az.push(`<button class="${COPV_BTN}" data-copv="riprova">${ico('ricarica')} Riprova ${ns === 1 ? 'quella mancante' : 'le ' + ns + ' mancanti'}</button>`);
+  return `<div class="copv-testo">Copertine verticali su questo dispositivo: ${pz.join(' · ')}</div>`
+    + (az.length ? `<div class="copv-azioni">${az.join('')}</div>` : '');
+}
+function copvStato(){
+  const box = document.getElementById('copv-stato'); if (!box) return;
+  const html = inGiochi() ? copvStatoHTML() : '';
+  box.hidden = !html;
+  if (box.innerHTML !== html) box.innerHTML = html;
+}
+let copvStatoTimer = null;
+function copvStatoTra(){
+  if (!copvStatoTimer) copvStatoTimer = setTimeout(() => { copvStatoTimer = null; copvStato(); }, 700);
+}
+function copvComando(cosa){
+  const n = copvConta();
+  if (cosa === 'riprova'){
+    // si dimentica che mancavano, e si cercano di nuovo
+    for (const g of n.senza) delete copvTutte()[g.id];
+    try { localStorage.setItem(COPV_CHIAVE, JSON.stringify(copvCache)); } catch(e){}
+  }
+  for (const g of (cosa === 'riprova' ? n.senza : n.daCercare)) copvAccoda(g);
+  copvStato();
+}
+
 function avviaCopertineV(){
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('#copv-stato [data-copv]');
+    if (b) copvComando(b.dataset.copv);
+  });
   document.addEventListener('load', e => { if (e.target && e.target.tagName === 'IMG') copvAdatta(e.target); }, true);
   // la copertina trovata non arriva (offline, o tolta dal sito): torna la RAWG, e chi
   // altro aspettava l'errore (i ripieghi delle schede) non lo vede
@@ -5551,6 +5648,7 @@ async function cambiaMiaFotoM(d){
 }
 function disegnaRecMobile(){
   if(!$('#m-rec-galleria')) return;
+  copvStato();
   // da recensire / recensiti (i miei) / persone: la prima volta si apre su quello che c'è da fare
   const nr = daRecensireM();
   if (!S.racVista) S.racVista = nr.length ? 'dafare' : 'fatte';
